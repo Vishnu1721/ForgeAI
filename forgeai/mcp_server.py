@@ -184,6 +184,8 @@ def _estimate(p: Principal, sku: str, customer_id: str, quantity: int) -> dict[s
         tid = _tid(session, p)
         estimate = price(s.product_dict(s.get_product(session, tid, sku)), quantity, s.customer_dict(s.get_customer(session, tid, customer_id)),
                          s.pricing_policy(session, tid))
+    if not p.can("cost:read"):
+        estimate.pop("approval_reasons", None)  # reason texts quote margins; approval_required is kept
     return {**estimate, "binding": False, "note": "Estimate only; quotations are created and approved through the workflow."}
 
 
