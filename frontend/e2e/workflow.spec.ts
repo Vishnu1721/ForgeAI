@@ -90,3 +90,31 @@ test("pricing policy form validates and is manager-only", async ({ page }) => {
   await page.getByRole("alertdialog").getByRole("button", { name: "Save policy" }).click();
   await expect(page.getByText("Pricing policy saved")).toBeVisible();
 });
+
+test("credential login, cost redaction for sales, admin user management", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Work email").fill("sales@demo.example");
+  await page.getByLabel("Password").fill("wrong-password-123");
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page.getByText("Invalid email or password")).toBeVisible();
+  await page.getByLabel("Password").fill("ForgeAI-Demo-2026!");
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
+  await page.getByRole("link", { name: "Product catalog" }).click();
+  await expect(page.getByRole("columnheader", { name: "Stock" })).toBeVisible();
+  await expect(page.getByRole("columnheader", { name: "Unit cost" })).toHaveCount(0);
+  // Session survives a reload through the httpOnly refresh cookie.
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Product catalog" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Sign out" }).first().click();
+  await signIn(page, /Demo tenant · Administrator/);
+  await page.getByRole("link", { name: "Settings & integrations" }).click();
+  await page.getByRole("button", { name: "Add user" }).click();
+  await page.getByLabel("Name").fill("E2E Rep");
+  await page.getByLabel("Email").fill("e2e.rep@demo.example");
+  await page.getByLabel("Initial password").fill("Strong-Passw0rd!");
+  await page.getByRole("button", { name: "Create user" }).click();
+  await expect(page.getByText("User created")).toBeVisible();
+  await expect(page.getByRole("cell", { name: "e2e.rep@demo.example", exact: true })).toBeVisible();
+});

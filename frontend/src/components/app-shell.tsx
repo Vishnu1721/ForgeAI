@@ -43,7 +43,8 @@ import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useMe, useQuotes, useSession } from "@/lib/queries";
-import { writeSession } from "@/lib/session";
+import { bootstrapSession, logout } from "@/lib/session";
+import { useQuery } from "@tanstack/react-query";
 import { titleCase } from "@/lib/format";
 import { SignIn } from "@/components/sign-in";
 import { LoadingState } from "@/components/states";
@@ -93,10 +94,12 @@ function ApprovalCount() {
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const boot = useQuery({ queryKey: ["session-bootstrap"], queryFn: async () => { await bootstrapSession(); return true; }, staleTime: Infinity });
   const session = useSession();
   const me = useMe();
   const pathname = usePathname();
 
+  if (boot.isPending) return <div className="p-10"><LoadingState rows={6} label="Restoring session" /></div>;
   if (!session) return <SignIn />;
   if (me.isPending) return <div className="p-10"><LoadingState rows={6} label="Loading workspace" /></div>;
   if (me.isError) return <SignIn error={me.error instanceof Error ? me.error.message : undefined} />;
@@ -148,7 +151,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Sign out" onClick={() => writeSession(null)}>
+              <SidebarMenuButton tooltip="Sign out" onClick={() => logout()}>
                 <LogOut />
                 <span>Sign out</span>
               </SidebarMenuButton>
@@ -169,7 +172,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Badge variant="outline">Tenant: {me.data.tenant}</Badge>
             <Badge variant="secondary">{titleCase(me.data.role)}</Badge>
             <span className="hidden text-muted-foreground md:inline">{me.data.name ?? me.data.email ?? session.label}</span>
-            <Button variant="ghost" size="sm" onClick={() => writeSession(null)} className="md:hidden" aria-label="Sign out">
+            <Button variant="ghost" size="sm" onClick={() => logout()} className="md:hidden" aria-label="Sign out">
               <LogOut />
             </Button>
           </div>

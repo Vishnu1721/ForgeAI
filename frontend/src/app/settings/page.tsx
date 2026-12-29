@@ -9,6 +9,7 @@ import { QueryState } from "@/components/states";
 import { StatusBadge } from "@/components/status-badge";
 import { useIntegrations, useMe } from "@/lib/queries";
 import { titleCase } from "@/lib/format";
+import { UserAdmin } from "@/components/user-admin";
 
 export default function SettingsPage() {
   const me = useMe();
@@ -38,6 +39,11 @@ export default function SettingsPage() {
             <Label htmlFor="dark">Dark mode</Label>
           </div>
         </Section>
+        {me.data?.permissions?.includes("user:manage") && (
+          <Section title="Users & roles" description="Role changes and deactivation take effect on the user's next request; their sessions are revoked." className="lg:col-span-2">
+            <UserAdmin />
+          </Section>
+        )}
         <Section title="Integrations" description="Connectors report their actual mode. Simulated connectors do not contact external systems." className="lg:col-span-2">
           <QueryState query={integrations}>
             {(data) => (

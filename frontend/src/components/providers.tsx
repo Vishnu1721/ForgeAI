@@ -1,12 +1,13 @@
 "use client";
 
-import { use, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { browser } from "react-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { ApiError } from "@/lib/api";
+import { readSession, subscribeSession } from "@/lib/session";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   // The workspace is an authenticated, token-based client app: render it only in the browser.
@@ -23,6 +24,15 @@ export function Providers({ children }: { children: React.ReactNode }) {
         },
       }),
   );
+  // Never let one user's cached data survive into the next session (possibly another tenant).
+  useEffect(() => {
+    const unsubscribe = subscribeSession(() => {
+      if (!readSession()) client.clear();
+    });
+    return () => {
+      unsubscribe();
+    };
+  }, [client]);
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
       <QueryClientProvider client={client}>

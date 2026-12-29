@@ -2,7 +2,9 @@
 
 export type Role = "sales" | "manager" | "admin";
 
-export type Me = { tenant: string; role: Role; user?: string; email?: string; name?: string };
+export type Me = { tenant: string; role: Role; user_id?: number | null; email?: string | null; name?: string | null; demo?: boolean; permissions?: string[] };
+
+export type User = { id: number; email: string; name: string; role: Role; tenant: string; active: boolean; last_login_at?: string | null };
 
 export type PricingDetail = {
   method: string;
