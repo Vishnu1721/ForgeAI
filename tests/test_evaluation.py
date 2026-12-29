@@ -1,5 +1,5 @@
 from evaluate import evaluate
-from analytics import summarize
+from forgeai.analytics import summarize
 
 def test_baseline():
     result=evaluate()

@@ -1,6 +1,3 @@
-import os,tempfile
-os.environ['FORGE_DB']=tempfile.mktemp(suffix='.db')
-os.environ.pop('OPENAI_API_KEY',None)
 from app import app
 from fastapi.testclient import TestClient
 c=TestClient(app); h={'Authorization':'Bearer demo-sales'}

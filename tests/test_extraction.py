@@ -1,5 +1,5 @@
 import pytest
-from extraction import deterministic, extract_request
+from forgeai.extraction import deterministic, extract_request
 
 def test_valid():
     result = deterministic("500 kg of SKU-001; 200 L of SKU-002")

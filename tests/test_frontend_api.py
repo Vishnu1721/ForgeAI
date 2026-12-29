@@ -1,10 +1,4 @@
 """Contract tests for the endpoints consumed by the Next.js frontend."""
-import os
-import tempfile
-
-os.environ.setdefault('FORGE_DB', os.path.join(tempfile.mkdtemp(), 'forge.db'))
-os.environ.pop('OPENAI_API_KEY', None)
-
 from fastapi.testclient import TestClient
 from app import app
 
@@ -46,4 +40,4 @@ def test_status_filter_and_audit_metadata():
     clar = client.get('/api/quotes?status=clarification', headers=SALES).json()
     assert clar and all(q['status'] == 'clarification' for q in clar)
     audit = client.get('/api/audit?sort=-created_at', headers=SALES).json()
-    assert audit[0]['created_at'] and audit[0]['actor'] == 'sales'
+    assert audit[0]['created_at'] and audit[0]['actor'] == 'demo-sales' and audit[0]['actor_role'] == 'sales'
