@@ -233,3 +233,35 @@ test("fulfillment: sent quotation declined by the customer, workflow recorded", 
   await page.getByRole("link", { name: "Workflow monitor" }).click();
   await expect(page.getByRole("row").filter({ hasText: "Fulfillment · inline" }).first()).toContainText("Rejected");
 });
+
+test("pricing: waterfall, cost change detected, revision needs reapproval", async ({ page, request }) => {
+  const api = `http://127.0.0.1:${process.env.E2E_API_PORT ?? 8765}/api`;
+  const manager = { Authorization: "Bearer demo-manager" };
+  await signIn(page, /Demo tenant · Sales representative/);
+  await page.getByRole("link", { name: "Processing workspace" }).click();
+  await page.getByLabel("Customer account").click();
+  await page.getByRole("option", { name: /Acme Manufacturing/ }).click();
+  await page.getByLabel("Request text").fill("19 L of Ethanol 99%");
+  await page.getByRole("button", { name: "Run agent pipeline" }).click();
+  await page.getByRole("button", { name: "Approve", exact: true }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Approve", exact: true }).click();
+  await expect(page.getByText("Quote is now approved")).toBeVisible();
+  await page.getByRole("link", { name: "Open quote" }).click();
+  await expect(page.getByText("Price waterfall", { exact: true })).toBeVisible();
+  await expect(page.getByRole("cell", { name: /List price/ }).first()).toBeVisible();
+
+  const product = (await (await request.get(`${api}/products?q=SKU-002`, { headers: manager })).json()).find((p: { id: string }) => p.id === "SKU-002");
+  await request.post(`${api}/products/SKU-002/cost`, { headers: manager, data: { cost: product.cost + 50 } });
+  try {
+    await page.reload();
+    await expect(page.getByText("Prices have changed since this quotation was priced.")).toBeVisible();
+    await page.getByRole("button", { name: "Revise quotation" }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Revise quotation" }).click();
+    await expect(page.getByText(/Version 2 created/)).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: /\(v2\)/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeVisible(); // reapproval required
+    await expect(page.getByText("Superseded").first()).toBeVisible();
+  } finally {
+    await request.post(`${api}/products/SKU-002/cost`, { headers: manager, data: { cost: product.cost } });
+  }
+});

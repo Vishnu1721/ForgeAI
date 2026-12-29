@@ -19,6 +19,7 @@ const STYLES: Record<string, string> = {
   awaiting_customer: "bg-blue-100 text-blue-900",
   confirming: "bg-sky-100 text-sky-900",
   expired: "bg-zinc-200 text-zinc-700",
+  superseded: "bg-zinc-100 text-zinc-500 line-through",
   needs_customer: "bg-amber-100 text-amber-900",
   reserved: "bg-emerald-100 text-emerald-900",
   simulated: "bg-zinc-100 text-zinc-700",

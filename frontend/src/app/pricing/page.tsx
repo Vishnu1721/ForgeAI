@@ -11,18 +11,40 @@ import { apiPost } from "@/lib/api";
 import { useApiMutation, useMe, usePolicy, useQuotes } from "@/lib/queries";
 import { money, percent } from "@/lib/format";
 import type { PricingPolicy } from "@/lib/types";
+import { PolicyVersions, PriceSimulator } from "@/components/pricing-parts";
 
 type Field = { key: keyof PricingPolicy; label: string; help: string; min: number; max: number; suffix?: string; money?: boolean };
 const FIELDS: Field[] = [
   { key: "target_margin", label: "Target margin", help: "Cost-plus price is set to achieve this gross margin before discounts.", min: 1, max: 90, suffix: "%" },
   { key: "minimum_margin", label: "Minimum margin", help: "Lines below this margin require manager approval.", min: 0, max: 90, suffix: "%" },
-  { key: "volume_threshold", label: "Volume discount threshold", help: "Line quantity at which the volume discount applies.", min: 1, max: 1_000_000 },
-  { key: "volume_discount", label: "Volume discount", help: "Additional discount for lines at or above the threshold.", min: 0, max: 50, suffix: "%" },
+  { key: "volume_threshold", label: "Volume discount threshold", help: "Single volume break, used only when no volume tiers are defined.", min: 1, max: 1_000_000 },
+  { key: "volume_discount", label: "Volume discount", help: "Discount for the single volume break (when no tiers are defined).", min: 0, max: 50, suffix: "%" },
+  { key: "max_discount_percent", label: "Maximum combined discount", help: "Tier and volume discounts are capped here; capped lines need approval.", min: 0, max: 90, suffix: "%" },
+  { key: "validity_days", label: "Quote validity", help: "Days a quotation stays valid (shortened to the earliest contract expiry).", min: 1, max: 365 },
   { key: "approval_total", label: "Approval threshold", help: "Quotations above this total require manager approval.", min: 1, max: 1_000_000_000, money: true },
 ];
 
+type Tier = { min_quantity: number; discount_percent: string };
+const tiersToText = (t: unknown) => ((t as Tier[] | undefined) ?? []).map((x) => `${x.min_quantity}:${Number(x.discount_percent)}`).join(", ");
+function parseTiers(text: string): Tier[] | string {
+  if (!text.trim()) return [];
+  const tiers: Tier[] = [];
+  for (const part of text.split(",")) {
+    const m = part.trim().match(/^(\d+)\s*:\s*(\d+(?:\.\d{1,2})?)$/);
+    if (!m) return `Use quantity:percent pairs, e.g. 100:2, 500:3.5 ("${part.trim()}")`;
+    tiers.push({ min_quantity: Number(m[1]), discount_percent: m[2] });
+  }
+  const sorted = [...tiers].sort((a, b) => a.min_quantity - b.min_quantity);
+  if (new Set(sorted.map((t) => t.min_quantity)).size !== sorted.length) return "Quantities must be unique";
+  if (sorted.some((t, i) => i && Number(t.discount_percent) < Number(sorted[i - 1].discount_percent))) return "Discounts must not decrease as quantity increases";
+  if (sorted.some((t) => t.min_quantity < 1 || Number(t.discount_percent) > 50)) return "Quantity ≥ 1 and discount ≤ 50%";
+  return sorted;
+}
+
 function validate(p: Record<string, string>) {
   const errors: Record<string, string> = {};
+  const tiers = parseTiers(p.volume_tiers ?? "");
+  if (typeof tiers === "string") errors.volume_tiers = tiers;
   for (const f of FIELDS) {
     const v = Number(p[f.key as string]);
     const n = f.money ? Math.round(v * 100) : v;
@@ -36,13 +58,17 @@ function validate(p: Record<string, string>) {
 
 function PolicyForm({ policy, canEdit }: { policy: PricingPolicy; canEdit: boolean }) {
   const toForm = (p: PricingPolicy) =>
-    Object.fromEntries(FIELDS.map((f) => [f.key, f.money ? String(Number(p[f.key]) / 100) : String(p[f.key])])) as Record<string, string>;
+    ({ ...Object.fromEntries(FIELDS.map((f) => [f.key, f.money ? String(Number(p[f.key]) / 100) : String(p[f.key] ?? "")])), volume_tiers: tiersToText(p.volume_tiers) }) as Record<string, string>;
   const [form, setForm] = useState(() => toForm(policy));
   const errors = validate(form);
   const dirty = JSON.stringify(form) !== JSON.stringify(toForm(policy));
   const save = useApiMutation((p: PricingPolicy) => apiPost<PricingPolicy>("/pricing/policy", p), { invalidate: ["policy", "audit"], success: "Pricing policy saved" });
   const payload = () =>
-    ({ ...policy, ...Object.fromEntries(FIELDS.map((f) => [f.key, f.money ? Math.round(Number(form[f.key as string]) * 100) : Number(form[f.key as string])])) }) as PricingPolicy;
+    ({
+      ...policy,
+      ...Object.fromEntries(FIELDS.map((f) => [f.key, f.money ? Math.round(Number(form[f.key as string]) * 100) : Number(form[f.key as string])])),
+      volume_tiers: parseTiers(form.volume_tiers ?? ""),
+    }) as PricingPolicy;
 
   return (
     <form className="space-y-5" onSubmit={(e) => e.preventDefault()} aria-describedby={!canEdit ? "readonly-note" : undefined}>
@@ -76,6 +102,21 @@ function PolicyForm({ policy, canEdit }: { policy: PricingPolicy; canEdit: boole
             </div>
           );
         })}
+        <div className="space-y-1.5 md:col-span-2">
+          <Label htmlFor="policy-volume_tiers">Volume tiers</Label>
+          <Input
+            id="policy-volume_tiers"
+            disabled={!canEdit}
+            value={form.volume_tiers ?? ""}
+            placeholder="100:2, 500:3.5, 1000:5"
+            aria-invalid={!!errors.volume_tiers}
+            aria-describedby="policy-volume_tiers-help"
+            onChange={(e) => setForm({ ...form, volume_tiers: e.target.value })}
+          />
+          <p id="policy-volume_tiers-help" className={errors.volume_tiers ? "text-xs text-destructive" : "text-xs text-muted-foreground"}>
+            {errors.volume_tiers || "Minimum quantity : discount %. The highest matching tier applies. Leave empty to use the single volume break."}
+          </p>
+        </div>
       </div>
       {canEdit && (
         <ConfirmAction
@@ -83,7 +124,7 @@ function PolicyForm({ policy, canEdit }: { policy: PricingPolicy; canEdit: boole
           icon={<Save />}
           disabled={!dirty || Object.keys(errors).length > 0}
           title="Apply new pricing policy?"
-          description="New quotations will use these rules. Existing approved quotations are re-validated before dispatch and may need to be re-quoted."
+          description="Saved as a new policy version. New quotations use these rules; existing quotations are re-validated before dispatch and may need a revision and reapproval."
           onConfirm={() => save.mutateAsync(payload())}
         />
       )}
@@ -114,6 +155,12 @@ export default function PricingPage() {
       </div>
       <Section title="Pricing policy" description="Applies to cost-plus pricing for new quotations. Monetary values are stored as integer cents.">
         <QueryState query={policy}>{(p) => <PolicyForm key={JSON.stringify(p)} policy={p} canEdit={canEdit} />}</QueryState>
+      </Section>
+      <Section className="mt-6" title="Price simulator" description="Price waterfall for any customer, SKU and quantity. Nothing is saved.">
+        <PriceSimulator />
+      </Section>
+      <Section className="mt-6" title="Policy history" description="Every saved policy is an immutable version; quotations record the version they were priced with.">
+        <PolicyVersions />
       </Section>
     </>
   );

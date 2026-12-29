@@ -12,6 +12,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { AgentTimeline, IssuesList, QuoteActions, QuoteLinesTable } from "@/components/quote-parts";
 import { ConfidenceBadge, IntelligencePanel } from "@/components/intelligence-panel";
 import { MatchingPanel } from "@/components/matching-panel";
+import { PriceCheckBanner, QuoteWaterfalls, VersionHistory } from "@/components/pricing-parts";
 import { ErrorState, LoadingState, Spinner } from "@/components/states";
 import { useCustomers, useQuote } from "@/lib/queries";
 import { apiGet } from "@/lib/api";
@@ -58,7 +59,7 @@ export default function QuoteDetailPage() {
         </Link>
       </Button>
       <PageHeader
-        title={`Quotation ${q.number ?? q.id.slice(0, 10)}`}
+        title={`Quotation ${q.number ?? q.id.slice(0, 10)}${q.version && q.version > 1 ? ` (v${q.version})` : ""}`}
         description={`${customer?.name ?? q.customer} · created ${dateTime(q.created_at)}`}
         actions={
           <>
@@ -67,6 +68,7 @@ export default function QuoteDetailPage() {
           </>
         }
       />
+      <PriceCheckBanner quote={q} />
       <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Quote total" value={money(q.total)} />
         <StatCard label="Lines" value={q.items.length} hint={`${q.extracted_lines?.length ?? 0} extracted`} />
@@ -81,6 +83,9 @@ export default function QuoteDetailPage() {
               <IssuesList issues={q.issues} />
               <QuoteLinesTable quote={q} />
             </div>
+          </Section>
+          <Section title="Price waterfall" description={`Per-unit build-up from list price to net price. Priced with policy version ${q.pricing_policy_version ?? "n/a"}; valid until ${q.valid_until ? dateTime(q.valid_until) : "n/a"}.`}>
+            <QuoteWaterfalls items={q.items} />
           </Section>
           <Section title="Product matching" description="Hybrid search: exact SKU, keyword, fuzzy and semantic signals. Units and stated specifications must match.">
             <MatchingPanel matching={q.intelligence?.matching} alternatives={q.intelligence?.alternatives} />
@@ -133,6 +138,9 @@ export default function QuoteDetailPage() {
           </Section>
         </div>
         <div className="space-y-6">
+          <Section title="Versions" description="Revisions re-price the quotation and require approval again.">
+            <VersionHistory quote={q} />
+          </Section>
           <Section title="Request intelligence" description="Customer identification, delivery terms and clarification questions.">
             <IntelligencePanel intel={q.intelligence} />
           </Section>

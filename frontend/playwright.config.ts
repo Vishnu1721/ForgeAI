@@ -24,7 +24,8 @@ export default defineConfig({
     {
       command: `${python} -m uvicorn app:app --host 127.0.0.1 --port ${apiPort}`,
       cwd: repo,
-      env: { FORGE_DB: db, OPENAI_API_KEY: "", PYTHONPATH: repo, ...(process.env.E2E_BACKEND_ENV ? JSON.parse(process.env.E2E_BACKEND_ENV) : {}) },
+      // The suite signs in many times within a minute; failed-password lockout is still enforced and tested.
+      env: { FORGE_DB: db, OPENAI_API_KEY: "", PYTHONPATH: repo, FORGE_LOGIN_RATE_PER_IP: "1000", FORGE_LOGIN_RATE_PER_EMAIL: "1000", ...(process.env.E2E_BACKEND_ENV ? JSON.parse(process.env.E2E_BACKEND_ENV) : {}) },
       url: `http://127.0.0.1:${apiPort}/docs`,
       reuseExistingServer: false,
       timeout: 60_000,

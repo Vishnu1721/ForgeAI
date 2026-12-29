@@ -6,8 +6,11 @@ export type Me = { tenant: string; role: Role; user_id?: number | null; email?: 
 
 export type User = { id: number; email: string; name: string; role: Role; tenant: string; active: boolean; last_login_at?: string | null };
 
+export type WaterfallStep = { step: string; label: string; unit_cents: number; delta_cents: number; detail?: string };
+
 export type PricingDetail = {
   method: string;
+  waterfall?: WaterfallStep[];
   discount_percent: number;
   target_margin: number;
   minimum_margin: number;
@@ -107,6 +110,8 @@ export type Quote = {
   updated_at?: number | string;
   valid_until?: string;
   version?: number;
+  parent_quote_id?: string | null;
+  pricing_policy_version?: number | null;
   workflow?: { status?: string; attempts?: number; mode?: string } | null;
   intelligence?: Intelligence;
   sender_email?: string | null;
@@ -189,7 +194,7 @@ export type Recommendation = {
 
 export type IntegrationStatus = Record<string, { provider: string; mode: string; [k: string]: unknown }>;
 
-export const QUOTE_STATUSES = ["clarification", "review", "approval", "approved", "sent", "ordered", "rejected"];
+export const QUOTE_STATUSES = ["clarification", "review", "approval", "approved", "sent", "ordered", "rejected", "superseded", "expired"];
 
 export type WorkflowDetail = WorkflowRow & {
   last_error?: string | null;
