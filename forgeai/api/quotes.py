@@ -16,7 +16,6 @@ from forgeai import services as s
 from forgeai.api.deps import ListParams, Principal, auth, can_view_cost, list_params, require
 from forgeai.db import session_scope
 from forgeai.fulfillment.engine import EngineUnavailable, get_engine, valid_seconds
-from forgeai.quote_email import compose
 from forgeai import graph
 from forgeai.workflow import process_rfq
 
@@ -81,16 +80,6 @@ def quote_detail(quote_id: str = QuoteId(), p: Principal = Depends(auth)):
         d["workflow"] = {"status": run.status, "attempts": run.attempts, "mode": (run.state or {}).get("mode"), "engine": run.engine} \
             if run and run.tenant_id == tid else None
         return d
-
-
-@router.get("/quotes/{quote_id}/email")
-def email_preview(quote_id: str = QuoteId(), p: Principal = Depends(auth)):
-    with session_scope() as session:
-        tid = s.tenant_id(session, p.tenant)
-        q = s.get_quote(session, tid, quote_id)
-        if q.status not in ("approved", "sent", "ordered"):
-            raise HTTPException(409, "Approval required")
-        return compose(q.id, s.quote_dict(q), s.customer_dict(q.customer))
 
 
 FULFILLMENT_PERMISSION = {"send": "quote:send", "accept": "quote:accept", "reject": "quote:reject"}

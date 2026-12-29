@@ -4,6 +4,10 @@
 * ``convert_to_order``: inventory deduction and order creation in one transaction. ``orders.quote_id`` is unique,
   and an existing order is returned instead of deducting again.
 * ``send_order_confirmation``: one outbox message per order.
+* ``deliver_message``: hands an outbox message to the mailer (local SMTP capture only; a no-op in simulated mode).
+
+``send_quotation`` and ``send_order_confirmation`` render the tenant's templates and store the PDF that is attached,
+so the outbox holds exactly what the customer receives.
 * ``record_rejection`` / ``expire_quote``: terminal transitions that are no-ops when repeated.
 
 Business-rule failures raise :class:`BusinessError` and are never retried. Anything else (database or network) is
@@ -22,7 +26,8 @@ from forgeai import models as m
 from forgeai import services as s
 from forgeai.connectors import DatabaseERP
 from forgeai.db import session_scope
-from forgeai.quote_email import compose
+from forgeai.documents import mailer
+from forgeai.documents import service as docs
 
 
 class BusinessError(Exception):
@@ -72,11 +77,16 @@ def send_quotation(inp: dict[str, Any]) -> dict[str, Any]:
             raise BusinessError("StaleQuote", "Quotation expired; create new quote")
         if not prices_current(session, tid, q):
             raise BusinessError("StaleQuote", "Price changed; create new quote")
-        message = compose(q.id, s.quote_dict(q), s.customer_dict(q.customer))
+        q.status, q.sent_at = "sent", datetime.now(timezone.utc)  # rendered as sent (no draft watermark)
+        content, filename = docs.quote_pdf(session, tid, q)
+        doc = docs.store_document(session, tid, kind="quotation", reference=f"{q.number or q.id}-v{q.version}", filename=filename,
+                                  content=content, quote_id=q.id, order_id=None, actor=inp.get("actor"))
+        message = docs.quotation_message(session, tid, q)
+        status = mailer.initial_status()
         outbox = m.OutboxMessage(id=s.uid(), tenant_id=tid, quote_id=q.id, customer_id=q.customer_id, recipient=q.customer.email,
-                                 subject=message["subject"], body=message["body"], status="simulated", delivery="simulated", idempotency_key=key)
+                                 subject=message["subject"], body=message["body_text"], body_html=message["body_html"], document_id=doc.id,
+                                 kind="quotation", status=status, delivery=mailer.delivery_mode(), idempotency_key=key)
         session.add(outbox)
-        q.status, q.sent_at = "sent", datetime.now(timezone.utc)
         s.audit(session, tid, "send", q.id, inp.get("actor"), inp.get("role"), "quote", {"from": "approved", "to": "sent", "engine": inp.get("engine")})
         _set_run(session, tid, q.id, "awaiting_customer", inp.get("engine"), message_id=outbox.id)
         cache.bump(tid)
@@ -115,11 +125,14 @@ def send_order_confirmation(inp: dict[str, Any]) -> dict[str, Any]:
         key = f"order-confirm:{order.id}"
         existing = session.scalar(select(m.OutboxMessage).where(m.OutboxMessage.idempotency_key == key))
         if existing is None:
-            customer = session.get(m.Customer, order.customer_id)
-            existing = m.OutboxMessage(id=s.uid(), tenant_id=tid, quote_id=order.quote_id, customer_id=order.customer_id, recipient=customer.email,
-                                       subject=f"Order confirmation {order.number}",
-                                       body=f"Thank you. Your order {order.number} has been received and inventory is reserved.",
-                                       status="simulated", delivery="simulated", idempotency_key=key)
+            q = session.get(m.Quote, order.quote_id)
+            content = docs.pdf.render(docs.context(session, tid, q, order), kind="order_confirmation")
+            doc = docs.store_document(session, tid, kind="order_confirmation", reference=order.number or order.id, filename=f"{order.number or order.id}.pdf",
+                                      content=content, quote_id=q.id, order_id=order.id, actor=inp.get("actor"))
+            message = docs.confirmation_message(session, tid, q, order)
+            existing = m.OutboxMessage(id=s.uid(), tenant_id=tid, quote_id=order.quote_id, customer_id=order.customer_id, recipient=q.customer.email,
+                                       subject=message["subject"], body=message["body_text"], body_html=message["body_html"], document_id=doc.id,
+                                       kind="order_confirmation", status=mailer.initial_status(), delivery=mailer.delivery_mode(), idempotency_key=key)
             session.add(existing)
             duplicate = False
         else:
@@ -162,4 +175,13 @@ def mark_failed(inp: dict[str, Any], error: str) -> None:
         _set_run(session, tid, inp["quote_id"], "failed", inp.get("engine"), error=error[:500])
 
 
-STEPS = {f.__name__: f for f in (send_quotation, convert_to_order, send_order_confirmation, record_rejection, expire_quote)}
+def deliver_message(inp: dict[str, Any]) -> dict[str, Any]:
+    """Deliver an outbox message (idempotent: the mailer claims the message atomically). Raises on a transient SMTP failure
+    so the engine retries; ``blocked``/``dead`` are final and returned."""
+    result = mailer.deliver(inp["message_id"])
+    if result["status"] == "failed":
+        raise RuntimeError(f"email delivery failed: {result.get('error')}")
+    return result
+
+
+STEPS = {f.__name__: f for f in (send_quotation, convert_to_order, send_order_confirmation, record_rejection, expire_quote, deliver_message)}

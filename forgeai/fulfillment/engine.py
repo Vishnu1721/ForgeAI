@@ -64,11 +64,19 @@ class InlineEngine:
             steps.mark_failed(inp, f"{error['kind']}: {error['message']}")
         return {"state": "failed", "error": error, "order": None, "engine": self.name}
 
+    def _deliver(self, result: dict | None) -> None:
+        """Best effort: a delivery failure never undoes the business step; the dispatcher retries later."""
+        if result and result.get("message_id"):
+            _, error = self._run(steps.deliver_message, {"message_id": result["message_id"]})
+            if error:
+                log.warning("email delivery deferred to the dispatcher: %s", error["kind"])
+
     def start(self, inp: dict[str, Any]) -> dict[str, Any]:
         inp = {**inp, "engine": self.name}
-        _, error = self._run(steps.send_quotation, inp)
+        sent, error = self._run(steps.send_quotation, inp)
         if error:
             return self._fail(inp, error)
+        self._deliver(sent)
         return {"state": "awaiting_customer", "error": None, "order": None, "engine": self.name}
 
     def decide(self, inp: dict[str, Any], decision: dict[str, Any]) -> dict[str, Any]:
@@ -85,9 +93,10 @@ class InlineEngine:
             return {"state": "expired", "error": error, "order": None, "engine": self.name}
         if error:
             return self._fail(inp, error)
-        _, error = self._run(steps.send_order_confirmation, inp)
+        confirmation, error = self._run(steps.send_order_confirmation, inp)
         if error:
             return self._fail(inp, error)
+        self._deliver(confirmation)
         return {"state": "completed", "error": None, "order": order, "engine": self.name}
 
 

@@ -76,11 +76,24 @@ class QuoteFulfillmentWorkflow:
                                             start_to_close_timeout=timedelta(seconds=30), retry_policy=RetryPolicy(maximum_attempts=3))
             return None
 
+    async def _deliver(self, sent: dict[str, Any] | None) -> None:
+        """Email delivery (added after v1 workflows existed, hence the patch marker). A delivery failure doesn't fail
+        the fulfillment: the message stays in the outbox for the dispatcher."""
+        if not sent or not sent.get("message_id") or not workflow.patched("email-delivery-v1"):
+            return
+        try:
+            await workflow.execute_activity("deliver_message", {"message_id": sent["message_id"]}, start_to_close_timeout=timedelta(seconds=60),
+                                            retry_policy=RetryPolicy(initial_interval=timedelta(seconds=2), maximum_attempts=4))
+        except ActivityError:
+            workflow.logger.warning("email delivery deferred to the dispatcher")
+
     @workflow.run
     async def run(self, inp: dict[str, Any]) -> dict[str, Any]:
         self._move("sending")
-        if await self._step("send_quotation", inp) is None:
+        sent = await self._step("send_quotation", inp)
+        if sent is None:
             return self.status()
+        await self._deliver(sent)
         self._move("awaiting_customer")
         try:
             await workflow.wait_condition(lambda: self.decision is not None, timeout=timedelta(seconds=max(1, int(inp["valid_seconds"]))))
@@ -102,8 +115,10 @@ class QuoteFulfillmentWorkflow:
             return self.status()
         self.order = order
         self._move("confirming")
-        if await self._step("send_order_confirmation", decided) is None:
+        confirmation = await self._step("send_order_confirmation", decided)
+        if confirmation is None:
             return self.status()
+        await self._deliver(confirmation)
         self._move("completed")
         return self.status()
 

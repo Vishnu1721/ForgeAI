@@ -83,7 +83,8 @@ def outbox(response: Response, p: Principal = Depends(auth), lp: ListParams = De
         return [{"id": r.id, "customer": codes.get(r.customer_id), "delivery": r.delivery, "status": r.status, "attempts": r.attempts,
                  "created_at": s.ts(r.created_at), "sent_at": s.ts(r.sent_at), "quote_id": r.quote_id,
                  "quote": s.quote_dict(quotes[r.quote_id], can_view_cost(p)) if r.quote_id in quotes else None,
-                 "message": {"subject": r.subject, "body": r.body, "to": r.recipient}} for r in rows]
+                 "kind": r.kind, "last_error": r.last_error, "document_id": r.document_id, "provider_message_id": r.provider_message_id,
+                 "message": {"subject": r.subject, "body": r.body, "body_html": r.body_html, "to": r.recipient}} for r in rows]
 
 
 @router.get("/api/analytics/summary")
