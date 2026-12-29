@@ -60,7 +60,8 @@ def policy_versions(p: Principal = Depends(require("policy:read"))):
         tid = s.tenant_id(session, p.tenant)
         rows = session.scalars(select(m.PricingPolicyVersion).where(m.PricingPolicyVersion.tenant_id == tid)
                                .order_by(m.PricingPolicyVersion.version.desc()).limit(50)).all()
-        return [{"version": r.version, "policy": r.policy, "created_by": r.created_by, "created_at": s.ts(r.created_at), "note": r.note} for r in rows]
+        return [{"version": r.version, "policy": s.visible(r.policy, can_view_cost(p)), "created_by": r.created_by, "created_at": s.ts(r.created_at),
+                 "note": r.note} for r in rows]
 
 
 @router.get("/pricing/history")

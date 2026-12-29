@@ -97,8 +97,9 @@ def product_search(q: str = Query(..., min_length=1, max_length=300), unit: str 
 
 @router.get("/pricing/policy")
 def read_policy(p: Principal = Depends(auth)):
+    """The tenant pricing policy. Margin targets are hidden from roles without cost:read (with list prices they reveal cost)."""
     with session_scope() as session:
-        return s.pricing_policy(session, s.tenant_id(session, p.tenant))
+        return s.visible(s.pricing_policy(session, s.tenant_id(session, p.tenant)).model_dump(mode="json"), can_view_cost(p))
 
 
 @router.post("/pricing/policy")

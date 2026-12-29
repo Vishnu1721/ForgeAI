@@ -78,7 +78,8 @@ function PolicyForm({ policy, canEdit }: { policy: PricingPolicy; canEdit: boole
         </p>
       )}
       <div className="grid gap-5 md:grid-cols-2">
-        {FIELDS.map((f) => {
+        {/* Margin targets are withheld from roles without cost access; show only the fields the API returned. */}
+        {FIELDS.filter((f) => policy[f.key] !== undefined).map((f) => {
           const id = `policy-${String(f.key)}`;
           const err = errors[f.key as string];
           return (

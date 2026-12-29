@@ -337,7 +337,7 @@ def apply_list(session: Session, stmt: Select, *, q: str, search: list, sort: st
 
 
 COST_KEYS = {"cost", "margin", "margin_bp", "floor_unit_price", "target_margin", "minimum_margin", "old_cost", "new_cost", "quoted_cost",
-             "current_cost", "current_margin"}
+             "current_cost", "current_margin", "approval_reasons"}  # approval reason texts quote margins
 
 
 def strip_cost(obj: Any) -> Any:
