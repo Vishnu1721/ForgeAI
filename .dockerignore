@@ -11,3 +11,7 @@ __pycache__
 *.key
 credentials.json
 token.json
+node_modules
+frontend/node_modules
+frontend/.next
+frontend/test-results

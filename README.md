@@ -5,12 +5,21 @@ Independent Poka Labs-inspired demo, not affiliated with Poka Labs.
 ## Run locally (macOS/Linux)
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+uvicorn app:app --reload            # SQLite at ./forgeai.db, migrated and seeded automatically
+```
+
+PostgreSQL + pgvector + Redis (recommended):
+
+```sh
+docker compose up -d db redis
+export DATABASE_URL=postgresql://forgeai:forgeai-local-only@127.0.0.1:5432/forgeai REDIS_URL=redis://127.0.0.1:6379/0 FORGE_SEED=demo
 uvicorn app:app --reload
 ```
-Open http://localhost:8000 and API documentation at http://localhost:8000/docs. Windows activation: `.venv\Scripts\activate`. Docker alternative: `docker build -t forgeai . && docker run -p 127.0.0.1:8000:8000 forgeai`.
+
+Open http://localhost:8000/docs for the API. See [docs/DATABASE.md](docs/DATABASE.md) for the schema, seed data,
+SQLite→PostgreSQL migration and backup/recovery. Copy `.env.example` for configuration.
 
 Optional AI: export OPENAI_API_KEY before launching; OPENAI_MODEL defaults to gpt-4o-mini. Without a key, a limited regex parser accepts semicolon-separated lines like `500 kg of Sodium chloride industrial grade; 200 L of Ethanol 99%`. Do not submit confidential data. AI extraction is not verified against live API in this package.
 
@@ -39,7 +48,7 @@ The original single-file UI at http://localhost:8000 is kept until the new front
 6. Switch to other-sales to see a separate tenant. Inspect audit, orders and outbox.
 
 ## Tests
-`PYTHONPATH=. pytest -q` (Windows PowerShell: `$env:PYTHONPATH='.'; pytest -q`). Three automated API tests cover happy path, repeated RFQ, duplicate acceptance, tenant separation, unknown product and missing authentication.
+`pytest -q` runs on an isolated SQLite database. PostgreSQL + Redis integration: `FORGE_TEST_DATABASE_URL=postgresql://... FORGE_TEST_REDIS_URL=redis://... pytest -q` (the schema is dropped and recreated). Tests cover the quote lifecycle, tenant isolation, constraints, rollback, concurrent order conversion, inventory races, seed reproducibility, migrations and the legacy importer.
 
 ## Architecture and limitations
-FastAPI serves a browser UI and REST API; SQLite persists tenant-scoped records and serializes inventory reservation transactions. Optional OpenAI extraction uses validated Pydantic output. Product matching uses exact SKU/name and fuzzy string matching, not embeddings. Pricing uses integer cents and Decimal rounding, with seeded discounts and contract overrides. Quote lifecycle is explicit and persistent; send is simulated, not email. Catalog and customer data are mock ERP/CRM records. Five products and three customers per tenant are seeded. Guidance is a rule-based candidate list, not a validated substitute recommendation. No real email, ERP/CRM connectors, document uploads, PDF quote export, Temporal, LangGraph, MCP, PostgreSQL, Redis, vector search, production authentication, comprehensive evaluations or cloud deployment are implemented. The browser exposes demo credentials intentionally; do not deploy publicly. No quote editing/versioning or full extraction completeness validation; human review is mandatory. Production work must add robust identity, authorization, audit timestamps, secure secrets, connector retries/outbox delivery, document ingestion, validation and expanded testing. This is a runnable vertical slice, not full feature parity.
+FastAPI (package `forgeai/`) serves the REST API and the legacy UI; SQLAlchemy 2 models with Alembic migrations persist tenant-scoped relational data in PostgreSQL (pgvector) or SQLite; Redis caches tenant-scoped reads. Optional OpenAI extraction uses validated Pydantic output. Product matching uses exact SKU/name and fuzzy string matching, not embeddings. Pricing uses integer cents and Decimal rounding, with seeded discounts and contract overrides. Quote lifecycle is explicit and persistent; send is simulated, not email. Catalog and customer data are mock ERP/CRM records. The `minimal` seed has five products and three customers per tenant; the `demo` seed has 300+ products, 30+ accounts and history across three tenants. Guidance is a rule-based candidate list, not a validated substitute recommendation. No real email, ERP/CRM connectors, document uploads, PDF quote export, Temporal, LangGraph, MCP, vector search, production authentication, comprehensive evaluations or cloud deployment are implemented. The browser exposes demo credentials intentionally; do not deploy publicly. No quote editing/versioning or full extraction completeness validation; human review is mandatory. Production work must add robust identity, authorization, audit timestamps, secure secrets, connector retries/outbox delivery, document ingestion, validation and expanded testing. This is a runnable vertical slice, not full feature parity.

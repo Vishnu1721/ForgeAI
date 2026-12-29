@@ -15,11 +15,35 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r requirements.txt
-      - run: python -m compileall -q .
+      - run: pip install -r requirements-dev.txt
+      - run: python -m compileall -q forgeai tests app.py evaluate.py
       - run: python -m pytest -v
       - run: python evaluate.py
       - run: docker build -t forgeai:ci .
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: forgeai
+          POSTGRES_PASSWORD: forgeai-ci
+          POSTGRES_DB: forgeai
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U forgeai" --health-interval 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+    env:
+      FORGE_TEST_DATABASE_URL: postgresql://forgeai:forgeai-ci@localhost:5432/forgeai
+      FORGE_TEST_REDIS_URL: redis://localhost:6379/0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -v
   frontend:
     runs-on: ubuntu-latest
     defaults:
@@ -49,7 +73,7 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements-dev.txt
       - run: npm ci && npx playwright install --with-deps chromium && npm run build
         working-directory: frontend
       - run: npx playwright test
