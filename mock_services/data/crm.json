@@ -1,0 +1,876 @@
+{
+ "accounts": [
+  {
+   "account_id": "ACC-0001",
+   "contacts": [
+    {
+     "email": "purchasing@acme-manufacturing.example",
+     "name": "Purchasing Desk",
+     "title": "Buyer"
+    },
+    {
+     "email": "ap@acme-manufacturing.example",
+     "name": "Accounts Payable",
+     "title": "Accounts Payable"
+    }
+   ],
+   "domain": "acme-manufacturing.example",
+   "external_code": "C1",
+   "industry_segment": "OEM",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Acme Manufacturing",
+   "primary_email": "purchasing@acme-manufacturing.example",
+   "status": "active",
+   "territory": "Midwest",
+   "tier": "Bronze"
+  },
+  {
+   "account_id": "ACC-0002",
+   "contacts": [
+    {
+     "email": "sam.schmidt@ridgeway-machining.example",
+     "name": "Sam Schmidt",
+     "title": "Procurement Manager"
+    },
+    {
+     "email": "alex.novak@ridgeway-machining.example",
+     "name": "Alex Novak",
+     "title": "Maintenance Lead"
+    },
+    {
+     "email": "casey.haddad@ridgeway-machining.example",
+     "name": "Casey Haddad",
+     "title": "Maintenance Lead"
+    }
+   ],
+   "domain": "ridgeway-machining.example",
+   "external_code": "C10",
+   "industry_segment": "OEM",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Ridgeway Machining",
+   "primary_email": "rfq@ridgeway-machining.example",
+   "status": "active",
+   "territory": "Northeast",
+   "tier": "Platinum"
+  },
+  {
+   "account_id": "ACC-0003",
+   "contacts": [
+    {
+     "email": "sam.patel@pinnacle-water-treatment.example",
+     "name": "Sam Patel",
+     "title": "Buyer"
+    },
+    {
+     "email": "avery.novak@pinnacle-water-treatment.example",
+     "name": "Avery Novak",
+     "title": "Plant Engineer"
+    }
+   ],
+   "domain": "pinnacle-water-treatment.example",
+   "external_code": "C11",
+   "industry_segment": "Contractor",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Pinnacle Water Treatment",
+   "primary_email": "rfq@pinnacle-water-treatment.example",
+   "status": "active",
+   "territory": "Pacific Northwest",
+   "tier": "Platinum"
+  },
+  {
+   "account_id": "ACC-0004",
+   "contacts": [
+    {
+     "email": "riley.schmidt@riverside-automation.example",
+     "name": "Riley Schmidt",
+     "title": "Procurement Manager"
+    },
+    {
+     "email": "riley.patel@riverside-automation.example",
+     "name": "Riley Patel",
+     "title": "Procurement Manager"
+    }
+   ],
+   "domain": "riverside-automation.example",
+   "external_code": "C12",
+   "industry_segment": "Utility",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Riverside Automation",
+   "primary_email": "rfq@riverside-automation.example",
+   "status": "active",
+   "territory": "Midwest",
+   "tier": "Bronze"
+  },
+  {
+   "account_id": "ACC-0005",
+   "contacts": [
+    {
+     "email": "morgan.chen@evergreen-construction.example",
+     "name": "Morgan Chen",
+     "title": "Procurement Manager"
+    }
+   ],
+   "domain": "evergreen-construction.example",
+   "external_code": "C13",
+   "industry_segment": "Contractor",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Evergreen Construction",
+   "primary_email": "rfq@evergreen-construction.example",
+   "status": "active",
+   "territory": "West",
+   "tier": "Gold"
+  },
+  {
+   "account_id": "ACC-0006",
+   "contacts": [
+    {
+     "email": "jamie.larsen@titan-energy-services.example",
+     "name": "Jamie Larsen",
+     "title": "Procurement Manager"
+    },
+    {
+     "email": "alex.novak@titan-energy-services.example",
+     "name": "Alex Novak",
+     "title": "Maintenance Lead"
+    },
+    {
+     "email": "ap@titan-energy-services.example",
+     "name": "Accounts Payable",
+     "title": "Accounts Payable"
+    }
+   ],
+   "domain": "titan-energy-services.example",
+   "external_code": "C14",
+   "industry_segment": "OEM",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Titan Energy Services",
+   "primary_email": "rfq@titan-energy-services.example",
+   "status": "active",
+   "territory": "West",
+   "tier": "Silver"
+  },
+  {
+   "account_id": "ACC-0007",
+   "contacts": [
+    {
+     "email": "quinn.okafor@titan-construction.example",
+     "name": "Quinn Okafor",
+     "title": "Procurement Manager"
+    },
+    {
+     "email": "quinn.okafor@titan-construction.example",
+     "name": "Quinn Okafor",
+     "title": "Procurement Manager"
+    },
+    {
+     "email": "jamie.novak@titan-construction.example",
+     "name": "Jamie Novak",
+     "title": "Maintenance Lead"
+    }
+   ],
+   "domain": "titan-construction.example",
+   "external_code": "C15",
+   "industry_segment": "Maintenance & Repair",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Titan Construction",
+   "primary_email": "rfq@titan-construction.example",
+   "status": "active",
+   "territory": "South",
+   "tier": "Silver"
+  },
+  {
+   "account_id": "ACC-0008",
+   "contacts": [
+    {
+     "email": "sam.larsen@prairie-industries.example",
+     "name": "Sam Larsen",
+     "title": "Procurement Manager"
+    }
+   ],
+   "domain": "prairie-industries.example",
+   "external_code": "C16",
+   "industry_segment": "Utility",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Prairie Industries Inc.",
+   "primary_email": "rfq@prairie-industries.example",
+   "status": "active",
+   "territory": "Pacific Northwest",
+   "tier": "Gold"
+  },
+  {
+   "account_id": "ACC-0009",
+   "contacts": [
+    {
+     "email": "robin.silva@riverside-plastics.example",
+     "name": "Robin Silva",
+     "title": "Buyer"
+    }
+   ],
+   "domain": "riverside-plastics.example",
+   "external_code": "C17",
+   "industry_segment": "OEM",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Riverside Plastics",
+   "primary_email": "rfq@riverside-plastics.example",
+   "status": "active",
+   "territory": "South",
+   "tier": "Platinum"
+  },
+  {
+   "account_id": "ACC-0010",
+   "contacts": [
+    {
+     "email": "avery.schmidt@prairie-automation.example",
+     "name": "Avery Schmidt",
+     "title": "Buyer"
+    },
+    {
+     "email": "morgan.haddad@prairie-automation.example",
+     "name": "Morgan Haddad",
+     "title": "Procurement Manager"
+    }
+   ],
+   "domain": "prairie-automation.example",
+   "external_code": "C18",
+   "industry_segment": "Contractor",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Prairie Automation",
+   "primary_email": "rfq@prairie-automation.example",
+   "status": "active",
+   "territory": "Midwest",
+   "tier": "Bronze"
+  },
+  {
+   "account_id": "ACC-0011",
+   "contacts": [
+    {
+     "email": "jordan.novak@liberty-foods.example",
+     "name": "Jordan Novak",
+     "title": "Buyer"
+    },
+    {
+     "email": "taylor.okafor@liberty-foods.example",
+     "name": "Taylor Okafor",
+     "title": "Plant Engineer"
+    },
+    {
+     "email": "sam.schmidt@liberty-foods.example",
+     "name": "Sam Schmidt",
+     "title": "Plant Engineer"
+    },
+    {
+     "email": "ap@liberty-foods.example",
+     "name": "Accounts Payable",
+     "title": "Accounts Payable"
+    }
+   ],
+   "domain": "liberty-foods.example",
+   "external_code": "C19",
+   "industry_segment": "Food & Beverage",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Liberty Foods",
+   "primary_email": "rfq@liberty-foods.example",
+   "status": "active",
+   "territory": "Northeast",
+   "tier": "Bronze"
+  },
+  {
+   "account_id": "ACC-0012",
+   "contacts": [
+    {
+     "email": "purchasing@midwest-chemicals.example",
+     "name": "Purchasing Desk",
+     "title": "Buyer"
+    }
+   ],
+   "domain": "midwest-chemicals.example",
+   "external_code": "C2",
+   "industry_segment": "Distributor",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Midwest Chemicals",
+   "primary_email": "purchasing@midwest-chemicals.example",
+   "status": "active",
+   "territory": "Midwest",
+   "tier": "Silver"
+  },
+  {
+   "account_id": "ACC-0013",
+   "contacts": [
+    {
+     "email": "morgan.larsen@ironclad-foods.example",
+     "name": "Morgan Larsen",
+     "title": "Procurement Manager"
+    },
+    {
+     "email": "robin.novak@ironclad-foods.example",
+     "name": "Robin Novak",
+     "title": "Buyer"
+    },
+    {
+     "email": "jordan.larsen@ironclad-foods.example",
+     "name": "Jordan Larsen",
+     "title": "Maintenance Lead"
+    }
+   ],
+   "domain": "ironclad-foods.example",
+   "external_code": "C20",
+   "industry_segment": "Distributor",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Ironclad Foods",
+   "primary_email": "rfq@ironclad-foods.example",
+   "status": "active",
+   "territory": "West",
+   "tier": "Gold"
+  },
+  {
+   "account_id": "ACC-0014",
+   "contacts": [
+    {
+     "email": "morgan.chen@crescent-foods.example",
+     "name": "Morgan Chen",
+     "title": "Procurement Manager"
+    }
+   ],
+   "domain": "crescent-foods.example",
+   "external_code": "C21",
+   "industry_segment": "OEM",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Crescent Foods",
+   "primary_email": "rfq@crescent-foods.example",
+   "status": "active",
+   "territory": "Northeast",
+   "tier": "Standard"
+  },
+  {
+   "account_id": "ACC-0015",
+   "contacts": [
+    {
+     "email": "morgan.patel@pinnacle-foods.example",
+     "name": "Morgan Patel",
+     "title": "Buyer"
+    },
+    {
+     "email": "taylor.schmidt@pinnacle-foods.example",
+     "name": "Taylor Schmidt",
+     "title": "Procurement Manager"
+    }
+   ],
+   "domain": "pinnacle-foods.example",
+   "external_code": "C22",
+   "industry_segment": "Maintenance & Repair",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Pinnacle Foods",
+   "primary_email": "rfq@pinnacle-foods.example",
+   "status": "active",
+   "territory": "Midwest",
+   "tier": "Bronze"
+  },
+  {
+   "account_id": "ACC-0016",
+   "contacts": [
+    {
+     "email": "alex.moreau@redwood-chemical-co.example",
+     "name": "Alex Moreau",
+     "title": "Maintenance Lead"
+    },
+    {
+     "email": "ap@redwood-chemical-co.example",
+     "name": "Accounts Payable",
+     "title": "Accounts Payable"
+    }
+   ],
+   "domain": "redwood-chemical-co.example",
+   "external_code": "C23",
+   "industry_segment": "Contractor",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Redwood Chemical Co.",
+   "primary_email": "rfq@redwood-chemical-co.example",
+   "status": "active",
+   "territory": "Northeast",
+   "tier": "Silver"
+  },
+  {
+   "account_id": "ACC-0017",
+   "contacts": [
+    {
+     "email": "morgan.chen@copperline-automation.example",
+     "name": "Morgan Chen",
+     "title": "Plant Engineer"
+    },
+    {
+     "email": "casey.larsen@copperline-automation.example",
+     "name": "Casey Larsen",
+     "title": "Plant Engineer"
+    }
+   ],
+   "domain": "copperline-automation.example",
+   "external_code": "C24",
+   "industry_segment": "Contractor",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Copperline Automation",
+   "primary_email": "rfq@copperline-automation.example",
+   "status": "active",
+   "territory": "Pacific Northwest",
+   "tier": "Bronze"
+  },
+  {
+   "account_id": "ACC-0018",
+   "contacts": [
+    {
+     "email": "riley.chen@crescent-automation.example",
+     "name": "Riley Chen",
+     "title": "Plant Engineer"
+    },
+    {
+     "email": "drew.novak@crescent-automation.example",
+     "name": "Drew Novak",
+     "title": "Maintenance Lead"
+    }
+   ],
+   "domain": "crescent-automation.example",
+   "external_code": "C25",
+   "industry_segment": "Food & Beverage",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Crescent Automation",
+   "primary_email": "rfq@crescent-automation.example",
+   "status": "active",
+   "territory": "Midwest",
+   "tier": "Bronze"
+  },
+  {
+   "account_id": "ACC-0019",
+   "contacts": [
+    {
+     "email": "quinn.ito@northstar-water-treatment.example",
+     "name": "Quinn Ito",
+     "title": "Maintenance Lead"
+    }
+   ],
+   "domain": "northstar-water-treatment.example",
+   "external_code": "C26",
+   "industry_segment": "Food & Beverage",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Northstar Water Treatment",
+   "primary_email": "rfq@northstar-water-treatment.example",
+   "status": "active",
+   "territory": "Midwest",
+   "tier": "Bronze"
+  },
+  {
+   "account_id": "ACC-0020",
+   "contacts": [
+    {
+     "email": "jamie.ito@bayview-chemical-co.example",
+     "name": "Jamie Ito",
+     "title": "Plant Engineer"
+    },
+    {
+     "email": "jamie.rivera@bayview-chemical-co.example",
+     "name": "Jamie Rivera",
+     "title": "Maintenance Lead"
+    },
+    {
+     "email": "jordan.haddad@bayview-chemical-co.example",
+     "name": "Jordan Haddad",
+     "title": "Procurement Manager"
+    }
+   ],
+   "domain": "bayview-chemical-co.example",
+   "external_code": "C27",
+   "industry_segment": "Food & Beverage",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Bayview Chemical Co.",
+   "primary_email": "rfq@bayview-chemical-co.example",
+   "status": "active",
+   "territory": "West",
+   "tier": "Bronze"
+  },
+  {
+   "account_id": "ACC-0021",
+   "contacts": [
+    {
+     "email": "riley.moreau@frontier-machining.example",
+     "name": "Riley Moreau",
+     "title": "Buyer"
+    },
+    {
+     "email": "avery.novak@frontier-machining.example",
+     "name": "Avery Novak",
+     "title": "Buyer"
+    },
+    {
+     "email": "ap@frontier-machining.example",
+     "name": "Accounts Payable",
+     "title": "Accounts Payable"
+    }
+   ],
+   "domain": "frontier-machining.example",
+   "external_code": "C28",
+   "industry_segment": "Food & Beverage",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Frontier Machining",
+   "primary_email": "rfq@frontier-machining.example",
+   "status": "active",
+   "territory": "Northeast",
+   "tier": "Platinum"
+  },
+  {
+   "account_id": "ACC-0022",
+   "contacts": [
+    {
+     "email": "quinn.chen@apex-construction.example",
+     "name": "Quinn Chen",
+     "title": "Maintenance Lead"
+    },
+    {
+     "email": "robin.haddad@apex-construction.example",
+     "name": "Robin Haddad",
+     "title": "Plant Engineer"
+    }
+   ],
+   "domain": "apex-construction.example",
+   "external_code": "C29",
+   "industry_segment": "Maintenance & Repair",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Apex Construction",
+   "primary_email": "rfq@apex-construction.example",
+   "status": "active",
+   "territory": "West",
+   "tier": "Gold"
+  },
+  {
+   "account_id": "ACC-0023",
+   "contacts": [
+    {
+     "email": "purchasing@globex-industries.example",
+     "name": "Purchasing Desk",
+     "title": "Buyer"
+    }
+   ],
+   "domain": "globex-industries.example",
+   "external_code": "C3",
+   "industry_segment": "OEM",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Globex Industries",
+   "primary_email": "purchasing@globex-industries.example",
+   "status": "active",
+   "territory": "Northeast",
+   "tier": "Gold"
+  },
+  {
+   "account_id": "ACC-0024",
+   "contacts": [
+    {
+     "email": "sam.schmidt@vanguard-construction.example",
+     "name": "Sam Schmidt",
+     "title": "Plant Engineer"
+    },
+    {
+     "email": "morgan.silva@vanguard-construction.example",
+     "name": "Morgan Silva",
+     "title": "Buyer"
+    }
+   ],
+   "domain": "vanguard-construction.example",
+   "external_code": "C30",
+   "industry_segment": "Distributor",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Vanguard Construction",
+   "primary_email": "rfq@vanguard-construction.example",
+   "status": "active",
+   "territory": "Pacific Northwest",
+   "tier": "Bronze"
+  },
+  {
+   "account_id": "ACC-0025",
+   "contacts": [
+    {
+     "email": "sam.rivera@sterling-foods.example",
+     "name": "Sam Rivera",
+     "title": "Buyer"
+    },
+    {
+     "email": "avery.moreau@sterling-foods.example",
+     "name": "Avery Moreau",
+     "title": "Plant Engineer"
+    }
+   ],
+   "domain": "sterling-foods.example",
+   "external_code": "C31",
+   "industry_segment": "Distributor",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Sterling Foods",
+   "primary_email": "rfq@sterling-foods.example",
+   "status": "active",
+   "territory": "Midwest",
+   "tier": "Standard"
+  },
+  {
+   "account_id": "ACC-0026",
+   "contacts": [
+    {
+     "email": "robin.kowalski@apex-chemical-co.example",
+     "name": "Robin Kowalski",
+     "title": "Plant Engineer"
+    },
+    {
+     "email": "jordan.haddad@apex-chemical-co.example",
+     "name": "Jordan Haddad",
+     "title": "Procurement Manager"
+    },
+    {
+     "email": "morgan.schmidt@apex-chemical-co.example",
+     "name": "Morgan Schmidt",
+     "title": "Maintenance Lead"
+    },
+    {
+     "email": "ap@apex-chemical-co.example",
+     "name": "Accounts Payable",
+     "title": "Accounts Payable"
+    }
+   ],
+   "domain": "apex-chemical-co.example",
+   "external_code": "C32",
+   "industry_segment": "Contractor",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Apex Chemical Co.",
+   "primary_email": "rfq@apex-chemical-co.example",
+   "status": "active",
+   "territory": "Pacific Northwest",
+   "tier": "Platinum"
+  },
+  {
+   "account_id": "ACC-0027",
+   "contacts": [
+    {
+     "email": "avery.kowalski@pinnacle-packaging.example",
+     "name": "Avery Kowalski",
+     "title": "Buyer"
+    },
+    {
+     "email": "casey.kowalski@pinnacle-packaging.example",
+     "name": "Casey Kowalski",
+     "title": "Buyer"
+    },
+    {
+     "email": "avery.moreau@pinnacle-packaging.example",
+     "name": "Avery Moreau",
+     "title": "Maintenance Lead"
+    }
+   ],
+   "domain": "pinnacle-packaging.example",
+   "external_code": "C33",
+   "industry_segment": "Contractor",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Pinnacle Packaging",
+   "primary_email": "rfq@pinnacle-packaging.example",
+   "status": "active",
+   "territory": "Pacific Northwest",
+   "tier": "Bronze"
+  },
+  {
+   "account_id": "ACC-0028",
+   "contacts": [
+    {
+     "email": "robin.novak@beacon-water-treatment.example",
+     "name": "Robin Novak",
+     "title": "Plant Engineer"
+    },
+    {
+     "email": "jamie.patel@beacon-water-treatment.example",
+     "name": "Jamie Patel",
+     "title": "Maintenance Lead"
+    }
+   ],
+   "domain": "beacon-water-treatment.example",
+   "external_code": "C4",
+   "industry_segment": "Utility",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Beacon Water Treatment",
+   "primary_email": "rfq@beacon-water-treatment.example",
+   "status": "active",
+   "territory": "West",
+   "tier": "Bronze"
+  },
+  {
+   "account_id": "ACC-0029",
+   "contacts": [
+    {
+     "email": "drew.larsen@ridgeway-water-treatment.example",
+     "name": "Drew Larsen",
+     "title": "Plant Engineer"
+    },
+    {
+     "email": "avery.chen@ridgeway-water-treatment.example",
+     "name": "Avery Chen",
+     "title": "Procurement Manager"
+    },
+    {
+     "email": "jamie.ito@ridgeway-water-treatment.example",
+     "name": "Jamie Ito",
+     "title": "Procurement Manager"
+    }
+   ],
+   "domain": "ridgeway-water-treatment.example",
+   "external_code": "C5",
+   "industry_segment": "Contractor",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Ridgeway Water Treatment",
+   "primary_email": "rfq@ridgeway-water-treatment.example",
+   "status": "active",
+   "territory": "West",
+   "tier": "Platinum"
+  },
+  {
+   "account_id": "ACC-0030",
+   "contacts": [
+    {
+     "email": "morgan.haddad@keystone-fabrication.example",
+     "name": "Morgan Haddad",
+     "title": "Plant Engineer"
+    },
+    {
+     "email": "avery.moreau@keystone-fabrication.example",
+     "name": "Avery Moreau",
+     "title": "Buyer"
+    }
+   ],
+   "domain": "keystone-fabrication.example",
+   "external_code": "C6",
+   "industry_segment": "OEM",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Keystone Fabrication",
+   "primary_email": "rfq@keystone-fabrication.example",
+   "status": "active",
+   "territory": "Northeast",
+   "tier": "Bronze"
+  },
+  {
+   "account_id": "ACC-0031",
+   "contacts": [
+    {
+     "email": "avery.ito@titan-packaging.example",
+     "name": "Avery Ito",
+     "title": "Maintenance Lead"
+    },
+    {
+     "email": "taylor.moreau@titan-packaging.example",
+     "name": "Taylor Moreau",
+     "title": "Buyer"
+    },
+    {
+     "email": "robin.moreau@titan-packaging.example",
+     "name": "Robin Moreau",
+     "title": "Buyer"
+    },
+    {
+     "email": "ap@titan-packaging.example",
+     "name": "Accounts Payable",
+     "title": "Accounts Payable"
+    }
+   ],
+   "domain": "titan-packaging.example",
+   "external_code": "C7",
+   "industry_segment": "Utility",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Titan Packaging",
+   "primary_email": "rfq@titan-packaging.example",
+   "status": "active",
+   "territory": "Midwest",
+   "tier": "Bronze"
+  },
+  {
+   "account_id": "ACC-0032",
+   "contacts": [
+    {
+     "email": "jamie.chen@copperline-fabrication.example",
+     "name": "Jamie Chen",
+     "title": "Maintenance Lead"
+    },
+    {
+     "email": "morgan.ito@copperline-fabrication.example",
+     "name": "Morgan Ito",
+     "title": "Procurement Manager"
+    },
+    {
+     "email": "robin.ito@copperline-fabrication.example",
+     "name": "Robin Ito",
+     "title": "Buyer"
+    }
+   ],
+   "domain": "copperline-fabrication.example",
+   "external_code": "C8",
+   "industry_segment": "Maintenance & Repair",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Copperline Fabrication",
+   "primary_email": "rfq@copperline-fabrication.example",
+   "status": "active",
+   "territory": "Midwest",
+   "tier": "Platinum"
+  },
+  {
+   "account_id": "ACC-0033",
+   "contacts": [
+    {
+     "email": "alex.chen@redwood-machining.example",
+     "name": "Alex Chen",
+     "title": "Procurement Manager"
+    },
+    {
+     "email": "robin.okafor@redwood-machining.example",
+     "name": "Robin Okafor",
+     "title": "Buyer"
+    }
+   ],
+   "domain": "redwood-machining.example",
+   "external_code": "C9",
+   "industry_segment": "Distributor",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Redwood Machining",
+   "primary_email": "rfq@redwood-machining.example",
+   "status": "active",
+   "territory": "Midwest",
+   "tier": "Standard"
+  },
+  {
+   "account_id": "ACC-0101",
+   "contacts": [
+    {
+     "email": "lee.park@riverside-water.example",
+     "name": "Lee Park",
+     "title": "Procurement Lead"
+    }
+   ],
+   "domain": "riverside-water.example",
+   "external_code": "C9101",
+   "industry_segment": "Utilities",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Riverside Water Treatment",
+   "primary_email": "purchasing@riverside-water.example",
+   "status": "active",
+   "territory": "Southeast",
+   "tier": "Silver"
+  },
+  {
+   "account_id": "ACC-0102",
+   "contacts": [
+    {
+     "email": "sam.reyes@northwind-fab.example",
+     "name": "Sam Reyes",
+     "title": "Buyer"
+    }
+   ],
+   "domain": "northwind-fab.example",
+   "external_code": "C9102",
+   "industry_segment": "Contract Manufacturer",
+   "modified_at": "2026-01-01T00:00:00+00:00",
+   "name": "Northwind Fabrication",
+   "primary_email": "purchasing@northwind-fab.example",
+   "status": "active",
+   "territory": "West",
+   "tier": "Standard"
+  }
+ ],
+ "activities": [],
+ "idempotency": {}
+}

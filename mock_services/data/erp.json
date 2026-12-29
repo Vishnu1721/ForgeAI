@@ -1,0 +1,9199 @@
+{
+ "idempotency": {},
+ "items": [
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Sodium chloride industrial grade",
+   "item_number": "SKU-001",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.20",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "concentration_pct": 99
+   },
+   "category": "Solvents",
+   "description": "Ethanol 99%",
+   "item_number": "SKU-002",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.40",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "304"
+   },
+   "category": "Metals",
+   "description": "Steel sheet 304",
+   "item_number": "SKU-003",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.50",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Solvents",
+   "description": "Acetone technical grade",
+   "item_number": "SKU-004",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.88",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "copper"
+   },
+   "category": "Electrical",
+   "description": "Copper wire",
+   "item_number": "SKU-005",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.20",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Potassium hydroxide technical grade",
+   "item_number": "SKU-1001",
+   "list_price": {
+    "amount": "11.13",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "7.12",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Potassium hydroxide industrial grade",
+   "item_number": "SKU-1002",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.05",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Potassium hydroxide food grade",
+   "item_number": "SKU-1003",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.83",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Potassium hydroxide reagent grade",
+   "item_number": "SKU-1004",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "9.00",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Potassium hydroxide USP grade",
+   "item_number": "SKU-1005",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.26",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Citric acid technical grade",
+   "item_number": "SKU-1006",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.86",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Citric acid industrial grade",
+   "item_number": "SKU-1007",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.28",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Citric acid food grade",
+   "item_number": "SKU-1008",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.59",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Citric acid reagent grade",
+   "item_number": "SKU-1009",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.28",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Citric acid USP grade",
+   "item_number": "SKU-1010",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.60",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Sodium bicarbonate technical grade",
+   "item_number": "SKU-1011",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.67",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Sodium bicarbonate industrial grade",
+   "item_number": "SKU-1012",
+   "list_price": {
+    "amount": "14.05",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "8.99",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Sodium bicarbonate food grade",
+   "item_number": "SKU-1013",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "8.09",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Sodium bicarbonate reagent grade",
+   "item_number": "SKU-1014",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.27",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Sodium bicarbonate USP grade",
+   "item_number": "SKU-1015",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.29",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Calcium carbonate technical grade",
+   "item_number": "SKU-1016",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.98",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Calcium carbonate industrial grade",
+   "item_number": "SKU-1017",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.44",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Calcium carbonate food grade",
+   "item_number": "SKU-1018",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "8.33",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Calcium carbonate reagent grade",
+   "item_number": "SKU-1019",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.31",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Calcium carbonate USP grade",
+   "item_number": "SKU-1020",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.52",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Sodium hydroxide technical grade",
+   "item_number": "SKU-1021",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.96",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Sodium hydroxide industrial grade",
+   "item_number": "SKU-1022",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.16",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Sodium hydroxide food grade",
+   "item_number": "SKU-1023",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "8.31",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Sodium hydroxide reagent grade",
+   "item_number": "SKU-1024",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.27",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Sodium hydroxide USP grade",
+   "item_number": "SKU-1025",
+   "list_price": {
+    "amount": "9.69",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "6.20",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Magnesium sulfate technical grade",
+   "item_number": "SKU-1026",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.18",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Magnesium sulfate industrial grade",
+   "item_number": "SKU-1027",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.52",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Magnesium sulfate food grade",
+   "item_number": "SKU-1028",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.35",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Magnesium sulfate reagent grade",
+   "item_number": "SKU-1029",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.09",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Magnesium sulfate USP grade",
+   "item_number": "SKU-1030",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.76",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Sodium carbonate technical grade",
+   "item_number": "SKU-1031",
+   "list_price": {
+    "amount": "11.75",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "7.52",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Sodium carbonate industrial grade",
+   "item_number": "SKU-1032",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.62",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Sodium carbonate food grade",
+   "item_number": "SKU-1033",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.68",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Sodium carbonate reagent grade",
+   "item_number": "SKU-1034",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "8.85",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Sodium carbonate USP grade",
+   "item_number": "SKU-1035",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.52",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Ammonium sulfate technical grade",
+   "item_number": "SKU-1036",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.47",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Ammonium sulfate industrial grade",
+   "item_number": "SKU-1037",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.84",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Ammonium sulfate food grade",
+   "item_number": "SKU-1038",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.75",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Ammonium sulfate reagent grade",
+   "item_number": "SKU-1039",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.50",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Ammonium sulfate USP grade",
+   "item_number": "SKU-1040",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.44",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Zinc oxide technical grade",
+   "item_number": "SKU-1041",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.56",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Zinc oxide industrial grade",
+   "item_number": "SKU-1042",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.84",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Zinc oxide food grade",
+   "item_number": "SKU-1043",
+   "list_price": {
+    "amount": "3.25",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "2.08",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Zinc oxide reagent grade",
+   "item_number": "SKU-1044",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.03",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Zinc oxide USP grade",
+   "item_number": "SKU-1045",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.91",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Titanium dioxide technical grade",
+   "item_number": "SKU-1046",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "8.02",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Titanium dioxide industrial grade",
+   "item_number": "SKU-1047",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.52",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Titanium dioxide food grade",
+   "item_number": "SKU-1048",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.39",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Titanium dioxide reagent grade",
+   "item_number": "SKU-1049",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.69",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Titanium dioxide USP grade",
+   "item_number": "SKU-1050",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.11",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Calcium chloride technical grade",
+   "item_number": "SKU-1051",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.52",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Calcium chloride industrial grade",
+   "item_number": "SKU-1052",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.99",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Calcium chloride food grade",
+   "item_number": "SKU-1053",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.98",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Calcium chloride reagent grade",
+   "item_number": "SKU-1054",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.31",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Calcium chloride USP grade",
+   "item_number": "SKU-1055",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.28",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Sodium sulfate technical grade",
+   "item_number": "SKU-1056",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.49",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Sodium sulfate industrial grade",
+   "item_number": "SKU-1057",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.56",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Sodium sulfate food grade",
+   "item_number": "SKU-1058",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "8.01",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Sodium sulfate reagent grade",
+   "item_number": "SKU-1059",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.75",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Sodium sulfate USP grade",
+   "item_number": "SKU-1060",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "8.24",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Potassium chloride technical grade",
+   "item_number": "SKU-1061",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.16",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Potassium chloride industrial grade",
+   "item_number": "SKU-1062",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.97",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Potassium chloride food grade",
+   "item_number": "SKU-1063",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.82",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Potassium chloride reagent grade",
+   "item_number": "SKU-1064",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.24",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Potassium chloride USP grade",
+   "item_number": "SKU-1065",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.97",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Boric acid technical grade",
+   "item_number": "SKU-1066",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.75",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "industrial"
+   },
+   "category": "Chemicals",
+   "description": "Boric acid industrial grade",
+   "item_number": "SKU-1067",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.76",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Boric acid food grade",
+   "item_number": "SKU-1068",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.01",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Boric acid reagent grade",
+   "item_number": "SKU-1069",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.69",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Boric acid USP grade",
+   "item_number": "SKU-1070",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.71",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "technical"
+   },
+   "category": "Chemicals",
+   "description": "Sodium chloride technical grade",
+   "item_number": "SKU-1071",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.61",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "food"
+   },
+   "category": "Chemicals",
+   "description": "Sodium chloride food grade",
+   "item_number": "SKU-1072",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.92",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "reagent"
+   },
+   "category": "Chemicals",
+   "description": "Sodium chloride reagent grade",
+   "item_number": "SKU-1073",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.30",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "grade": "usp"
+   },
+   "category": "Chemicals",
+   "description": "Sodium chloride USP grade",
+   "item_number": "SKU-1074",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.78",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "304",
+    "thickness_mm": 1.0
+   },
+   "category": "Metals",
+   "description": "Steel sheet 304 1mm",
+   "item_number": "SKU-1075",
+   "list_price": {
+    "amount": "13.44",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "8.60",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "304",
+    "thickness_mm": 1.5
+   },
+   "category": "Metals",
+   "description": "Steel sheet 304 1.5mm",
+   "item_number": "SKU-1076",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "12.10",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "304",
+    "thickness_mm": 2.0
+   },
+   "category": "Metals",
+   "description": "Steel sheet 304 2mm",
+   "item_number": "SKU-1077",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "13.24",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "304",
+    "thickness_mm": 3.0
+   },
+   "category": "Metals",
+   "description": "Steel sheet 304 3mm",
+   "item_number": "SKU-1078",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "9.03",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "304",
+    "thickness_mm": 5.0
+   },
+   "category": "Metals",
+   "description": "Steel sheet 304 5mm",
+   "item_number": "SKU-1079",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.44",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "316",
+    "thickness_mm": 1.0
+   },
+   "category": "Metals",
+   "description": "Steel sheet 316 1mm",
+   "item_number": "SKU-1080",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "8.97",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "316",
+    "thickness_mm": 1.5
+   },
+   "category": "Metals",
+   "description": "Steel sheet 316 1.5mm",
+   "item_number": "SKU-1081",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.75",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "316",
+    "thickness_mm": 2.0
+   },
+   "category": "Metals",
+   "description": "Steel sheet 316 2mm",
+   "item_number": "SKU-1082",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.18",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "316",
+    "thickness_mm": 3.0
+   },
+   "category": "Metals",
+   "description": "Steel sheet 316 3mm",
+   "item_number": "SKU-1083",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.16",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "316",
+    "thickness_mm": 5.0
+   },
+   "category": "Metals",
+   "description": "Steel sheet 316 5mm",
+   "item_number": "SKU-1084",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "12.83",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "6061",
+    "thickness_mm": 1.0
+   },
+   "category": "Metals",
+   "description": "Aluminum sheet 6061 1mm",
+   "item_number": "SKU-1085",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "8.23",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "6061",
+    "thickness_mm": 1.5
+   },
+   "category": "Metals",
+   "description": "Aluminum sheet 6061 1.5mm",
+   "item_number": "SKU-1086",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.02",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "6061",
+    "thickness_mm": 2.0
+   },
+   "category": "Metals",
+   "description": "Aluminum sheet 6061 2mm",
+   "item_number": "SKU-1087",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.25",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "6061",
+    "thickness_mm": 3.0
+   },
+   "category": "Metals",
+   "description": "Aluminum sheet 6061 3mm",
+   "item_number": "SKU-1088",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "11.63",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "6061",
+    "thickness_mm": 5.0
+   },
+   "category": "Metals",
+   "description": "Aluminum sheet 6061 5mm",
+   "item_number": "SKU-1089",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.83",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "sheet",
+    "thickness_mm": 1.0
+   },
+   "category": "Metals",
+   "description": "Galvanized steel sheet 1mm",
+   "item_number": "SKU-1090",
+   "list_price": {
+    "amount": "5.20",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "3.33",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "sheet",
+    "thickness_mm": 1.5
+   },
+   "category": "Metals",
+   "description": "Galvanized steel sheet 1.5mm",
+   "item_number": "SKU-1091",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "13.69",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "sheet",
+    "thickness_mm": 2.0
+   },
+   "category": "Metals",
+   "description": "Galvanized steel sheet 2mm",
+   "item_number": "SKU-1092",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "9.73",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "sheet",
+    "thickness_mm": 3.0
+   },
+   "category": "Metals",
+   "description": "Galvanized steel sheet 3mm",
+   "item_number": "SKU-1093",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.25",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "sheet",
+    "thickness_mm": 5.0
+   },
+   "category": "Metals",
+   "description": "Galvanized steel sheet 5mm",
+   "item_number": "SKU-1094",
+   "list_price": {
+    "amount": "10.98",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "7.03",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "C260",
+    "thickness_mm": 1.0
+   },
+   "category": "Metals",
+   "description": "Brass sheet C260 1mm",
+   "item_number": "SKU-1095",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.68",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "C260",
+    "thickness_mm": 1.5
+   },
+   "category": "Metals",
+   "description": "Brass sheet C260 1.5mm",
+   "item_number": "SKU-1096",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.11",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "C260",
+    "thickness_mm": 2.0
+   },
+   "category": "Metals",
+   "description": "Brass sheet C260 2mm",
+   "item_number": "SKU-1097",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "10.50",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "C260",
+    "thickness_mm": 3.0
+   },
+   "category": "Metals",
+   "description": "Brass sheet C260 3mm",
+   "item_number": "SKU-1098",
+   "list_price": {
+    "amount": "15.63",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "10.00",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "C260",
+    "thickness_mm": 5.0
+   },
+   "category": "Metals",
+   "description": "Brass sheet C260 5mm",
+   "item_number": "SKU-1099",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.76",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "5052",
+    "thickness_mm": 1.0
+   },
+   "category": "Metals",
+   "description": "Aluminum sheet 5052 1mm",
+   "item_number": "SKU-1100",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "11.60",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "5052",
+    "thickness_mm": 1.5
+   },
+   "category": "Metals",
+   "description": "Aluminum sheet 5052 1.5mm",
+   "item_number": "SKU-1101",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "11.65",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "5052",
+    "thickness_mm": 2.0
+   },
+   "category": "Metals",
+   "description": "Aluminum sheet 5052 2mm",
+   "item_number": "SKU-1102",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.26",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "5052",
+    "thickness_mm": 3.0
+   },
+   "category": "Metals",
+   "description": "Aluminum sheet 5052 3mm",
+   "item_number": "SKU-1103",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "8.57",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "5052",
+    "thickness_mm": 5.0
+   },
+   "category": "Metals",
+   "description": "Aluminum sheet 5052 5mm",
+   "item_number": "SKU-1104",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "10.83",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 10.0,
+    "material": "6061"
+   },
+   "category": "Metals",
+   "description": "Aluminum round bar 6061 10mm",
+   "item_number": "SKU-1105",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.93",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 20.0,
+    "material": "6061"
+   },
+   "category": "Metals",
+   "description": "Aluminum round bar 6061 20mm",
+   "item_number": "SKU-1106",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "14.70",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 25.0,
+    "material": "6061"
+   },
+   "category": "Metals",
+   "description": "Aluminum round bar 6061 25mm",
+   "item_number": "SKU-1107",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "8.00",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 40.0,
+    "material": "6061"
+   },
+   "category": "Metals",
+   "description": "Aluminum round bar 6061 40mm",
+   "item_number": "SKU-1108",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.81",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 50.0,
+    "material": "6061"
+   },
+   "category": "Metals",
+   "description": "Aluminum round bar 6061 50mm",
+   "item_number": "SKU-1109",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.64",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 10.0,
+    "material": "1045"
+   },
+   "category": "Metals",
+   "description": "Steel round bar 1045 10mm",
+   "item_number": "SKU-1110",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "15.06",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 20.0,
+    "material": "1045"
+   },
+   "category": "Metals",
+   "description": "Steel round bar 1045 20mm",
+   "item_number": "SKU-1111",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.12",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 25.0,
+    "material": "1045"
+   },
+   "category": "Metals",
+   "description": "Steel round bar 1045 25mm",
+   "item_number": "SKU-1112",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.95",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 40.0,
+    "material": "1045"
+   },
+   "category": "Metals",
+   "description": "Steel round bar 1045 40mm",
+   "item_number": "SKU-1113",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "13.60",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 50.0,
+    "material": "1045"
+   },
+   "category": "Metals",
+   "description": "Steel round bar 1045 50mm",
+   "item_number": "SKU-1114",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "8.36",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 10.0,
+    "material": "304"
+   },
+   "category": "Metals",
+   "description": "Stainless round bar 304 10mm",
+   "item_number": "SKU-1115",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.78",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 20.0,
+    "material": "304"
+   },
+   "category": "Metals",
+   "description": "Stainless round bar 304 20mm",
+   "item_number": "SKU-1116",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.66",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 25.0,
+    "material": "304"
+   },
+   "category": "Metals",
+   "description": "Stainless round bar 304 25mm",
+   "item_number": "SKU-1117",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "8.04",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 40.0,
+    "material": "304"
+   },
+   "category": "Metals",
+   "description": "Stainless round bar 304 40mm",
+   "item_number": "SKU-1118",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "16.00",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 50.0,
+    "material": "304"
+   },
+   "category": "Metals",
+   "description": "Stainless round bar 304 50mm",
+   "item_number": "SKU-1119",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "11.95",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 10.0,
+    "material": "C360"
+   },
+   "category": "Metals",
+   "description": "Brass round bar C360 10mm",
+   "item_number": "SKU-1120",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "15.18",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 20.0,
+    "material": "C360"
+   },
+   "category": "Metals",
+   "description": "Brass round bar C360 20mm",
+   "item_number": "SKU-1121",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.72",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 25.0,
+    "material": "C360"
+   },
+   "category": "Metals",
+   "description": "Brass round bar C360 25mm",
+   "item_number": "SKU-1122",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "12.28",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 40.0,
+    "material": "C360"
+   },
+   "category": "Metals",
+   "description": "Brass round bar C360 40mm",
+   "item_number": "SKU-1123",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.71",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 50.0,
+    "material": "C360"
+   },
+   "category": "Metals",
+   "description": "Brass round bar C360 50mm",
+   "item_number": "SKU-1124",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.54",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 1.5
+   },
+   "category": "Electrical",
+   "description": "Copper wire 1.5mm2",
+   "item_number": "SKU-1125",
+   "list_price": {
+    "amount": "17.86",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "11.43",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 2.5
+   },
+   "category": "Electrical",
+   "description": "Copper wire 2.5mm2",
+   "item_number": "SKU-1126",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.59",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 4.0
+   },
+   "category": "Electrical",
+   "description": "Copper wire 4mm2",
+   "item_number": "SKU-1127",
+   "list_price": {
+    "amount": "10.80",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "6.91",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 6.0
+   },
+   "category": "Electrical",
+   "description": "Copper wire 6mm2",
+   "item_number": "SKU-1128",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.32",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 10.0
+   },
+   "category": "Electrical",
+   "description": "Copper wire 10mm2",
+   "item_number": "SKU-1129",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.10",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 1.5
+   },
+   "category": "Electrical",
+   "description": "Aluminum wire 1.5mm2",
+   "item_number": "SKU-1130",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.84",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 2.5
+   },
+   "category": "Electrical",
+   "description": "Aluminum wire 2.5mm2",
+   "item_number": "SKU-1131",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.41",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 4.0
+   },
+   "category": "Electrical",
+   "description": "Aluminum wire 4mm2",
+   "item_number": "SKU-1132",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "9.16",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 6.0
+   },
+   "category": "Electrical",
+   "description": "Aluminum wire 6mm2",
+   "item_number": "SKU-1133",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.82",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 10.0
+   },
+   "category": "Electrical",
+   "description": "Aluminum wire 10mm2",
+   "item_number": "SKU-1134",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.98",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 1.5
+   },
+   "category": "Electrical",
+   "description": "Tinned copper wire 1.5mm2",
+   "item_number": "SKU-1135",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.16",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 2.5
+   },
+   "category": "Electrical",
+   "description": "Tinned copper wire 2.5mm2",
+   "item_number": "SKU-1136",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "8.83",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 4.0
+   },
+   "category": "Electrical",
+   "description": "Tinned copper wire 4mm2",
+   "item_number": "SKU-1137",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.17",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 6.0
+   },
+   "category": "Electrical",
+   "description": "Tinned copper wire 6mm2",
+   "item_number": "SKU-1138",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.93",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 10.0
+   },
+   "category": "Electrical",
+   "description": "Tinned copper wire 10mm2",
+   "item_number": "SKU-1139",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.68",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 1.5
+   },
+   "category": "Electrical",
+   "description": "Power cable 3-core 1.5mm2",
+   "item_number": "SKU-1140",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.09",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 2.5
+   },
+   "category": "Electrical",
+   "description": "Power cable 3-core 2.5mm2",
+   "item_number": "SKU-1141",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.62",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 4.0
+   },
+   "category": "Electrical",
+   "description": "Power cable 3-core 4mm2",
+   "item_number": "SKU-1142",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.95",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 6.0
+   },
+   "category": "Electrical",
+   "description": "Power cable 3-core 6mm2",
+   "item_number": "SKU-1143",
+   "list_price": {
+    "amount": "13.08",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "8.37",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 10.0
+   },
+   "category": "Electrical",
+   "description": "Power cable 3-core 10mm2",
+   "item_number": "SKU-1144",
+   "list_price": {
+    "amount": "13.39",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "8.57",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 1.5
+   },
+   "category": "Electrical",
+   "description": "Control cable 12-core 1.5mm2",
+   "item_number": "SKU-1145",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.62",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 2.5
+   },
+   "category": "Electrical",
+   "description": "Control cable 12-core 2.5mm2",
+   "item_number": "SKU-1146",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.55",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 4.0
+   },
+   "category": "Electrical",
+   "description": "Control cable 12-core 4mm2",
+   "item_number": "SKU-1147",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "10.85",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 6.0
+   },
+   "category": "Electrical",
+   "description": "Control cable 12-core 6mm2",
+   "item_number": "SKU-1148",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.57",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 10.0
+   },
+   "category": "Electrical",
+   "description": "Control cable 12-core 10mm2",
+   "item_number": "SKU-1149",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "9.87",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 1.5
+   },
+   "category": "Electrical",
+   "description": "Welding cable 1.5mm2",
+   "item_number": "SKU-1150",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "9.26",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 2.5
+   },
+   "category": "Electrical",
+   "description": "Welding cable 2.5mm2",
+   "item_number": "SKU-1151",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.91",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 4.0
+   },
+   "category": "Electrical",
+   "description": "Welding cable 4mm2",
+   "item_number": "SKU-1152",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.84",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 6.0
+   },
+   "category": "Electrical",
+   "description": "Welding cable 6mm2",
+   "item_number": "SKU-1153",
+   "list_price": {
+    "amount": "8.03",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "5.14",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "cross_section_mm2": 10.0
+   },
+   "category": "Electrical",
+   "description": "Welding cable 10mm2",
+   "item_number": "SKU-1154",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.19",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "zinc plated",
+    "thread": "M8"
+   },
+   "category": "Fasteners",
+   "description": "Hex bolt M8 zinc plated",
+   "item_number": "SKU-1155",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.90",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 304",
+    "thread": "M8"
+   },
+   "category": "Fasteners",
+   "description": "Hex bolt M8 stainless 304",
+   "item_number": "SKU-1156",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.17",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 316",
+    "thread": "M8"
+   },
+   "category": "Fasteners",
+   "description": "Hex bolt M8 stainless 316",
+   "item_number": "SKU-1157",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.70",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "hot-dip galvanized",
+    "thread": "M8"
+   },
+   "category": "Fasteners",
+   "description": "Hex bolt M8 hot-dip galvanized",
+   "item_number": "SKU-1158",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.32",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "zinc plated",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Hex bolt M10 zinc plated",
+   "item_number": "SKU-1159",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.24",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 304",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Hex bolt M10 stainless 304",
+   "item_number": "SKU-1160",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.27",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 316",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Hex bolt M10 stainless 316",
+   "item_number": "SKU-1161",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.47",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "hot-dip galvanized",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Hex bolt M10 hot-dip galvanized",
+   "item_number": "SKU-1162",
+   "list_price": {
+    "amount": "0.64",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "0.41",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "zinc plated",
+    "thread": "M12"
+   },
+   "category": "Fasteners",
+   "description": "Hex bolt M12 zinc plated",
+   "item_number": "SKU-1163",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.82",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 304",
+    "thread": "M12"
+   },
+   "category": "Fasteners",
+   "description": "Hex bolt M12 stainless 304",
+   "item_number": "SKU-1164",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.01",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 316",
+    "thread": "M12"
+   },
+   "category": "Fasteners",
+   "description": "Hex bolt M12 stainless 316",
+   "item_number": "SKU-1165",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.35",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "hot-dip galvanized",
+    "thread": "M12"
+   },
+   "category": "Fasteners",
+   "description": "Hex bolt M12 hot-dip galvanized",
+   "item_number": "SKU-1166",
+   "list_price": {
+    "amount": "0.94",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "0.60",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "zinc plated",
+    "thread": "M8"
+   },
+   "category": "Fasteners",
+   "description": "Hex nut M8 zinc plated",
+   "item_number": "SKU-1167",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.66",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 304",
+    "thread": "M8"
+   },
+   "category": "Fasteners",
+   "description": "Hex nut M8 stainless 304",
+   "item_number": "SKU-1168",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.85",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 316",
+    "thread": "M8"
+   },
+   "category": "Fasteners",
+   "description": "Hex nut M8 stainless 316",
+   "item_number": "SKU-1169",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.22",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "hot-dip galvanized",
+    "thread": "M8"
+   },
+   "category": "Fasteners",
+   "description": "Hex nut M8 hot-dip galvanized",
+   "item_number": "SKU-1170",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.26",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "zinc plated",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Hex nut M10 zinc plated",
+   "item_number": "SKU-1171",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.01",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 304",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Hex nut M10 stainless 304",
+   "item_number": "SKU-1172",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.16",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 316",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Hex nut M10 stainless 316",
+   "item_number": "SKU-1173",
+   "list_price": {
+    "amount": "1.61",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "1.03",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "hot-dip galvanized",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Hex nut M10 hot-dip galvanized",
+   "item_number": "SKU-1174",
+   "list_price": {
+    "amount": "3.03",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "1.94",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "zinc plated",
+    "thread": "M12"
+   },
+   "category": "Fasteners",
+   "description": "Hex nut M12 zinc plated",
+   "item_number": "SKU-1175",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.01",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 304",
+    "thread": "M12"
+   },
+   "category": "Fasteners",
+   "description": "Hex nut M12 stainless 304",
+   "item_number": "SKU-1176",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.22",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 316",
+    "thread": "M12"
+   },
+   "category": "Fasteners",
+   "description": "Hex nut M12 stainless 316",
+   "item_number": "SKU-1177",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.14",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "hot-dip galvanized",
+    "thread": "M12"
+   },
+   "category": "Fasteners",
+   "description": "Hex nut M12 hot-dip galvanized",
+   "item_number": "SKU-1178",
+   "list_price": {
+    "amount": "3.48",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "2.23",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "zinc plated",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Flat washer M10 zinc plated",
+   "item_number": "SKU-1179",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.37",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 304",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Flat washer M10 stainless 304",
+   "item_number": "SKU-1180",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.33",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 316",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Flat washer M10 stainless 316",
+   "item_number": "SKU-1181",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.60",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "hot-dip galvanized",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Flat washer M10 hot-dip galvanized",
+   "item_number": "SKU-1182",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.13",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "zinc plated",
+    "thread": "M6"
+   },
+   "category": "Fasteners",
+   "description": "Socket cap screw M6 zinc plated",
+   "item_number": "SKU-1183",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.31",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 304",
+    "thread": "M6"
+   },
+   "category": "Fasteners",
+   "description": "Socket cap screw M6 stainless 304",
+   "item_number": "SKU-1184",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.02",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 316",
+    "thread": "M6"
+   },
+   "category": "Fasteners",
+   "description": "Socket cap screw M6 stainless 316",
+   "item_number": "SKU-1185",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.47",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "hot-dip galvanized",
+    "thread": "M6"
+   },
+   "category": "Fasteners",
+   "description": "Socket cap screw M6 hot-dip galvanized",
+   "item_number": "SKU-1186",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.01",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "zinc plated",
+    "thread": "M12"
+   },
+   "category": "Fasteners",
+   "description": "Anchor bolt M12 zinc plated",
+   "item_number": "SKU-1187",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.17",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 304",
+    "thread": "M12"
+   },
+   "category": "Fasteners",
+   "description": "Anchor bolt M12 stainless 304",
+   "item_number": "SKU-1188",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.27",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 316",
+    "thread": "M12"
+   },
+   "category": "Fasteners",
+   "description": "Anchor bolt M12 stainless 316",
+   "item_number": "SKU-1189",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.26",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "hot-dip galvanized",
+    "thread": "M12"
+   },
+   "category": "Fasteners",
+   "description": "Anchor bolt M12 hot-dip galvanized",
+   "item_number": "SKU-1190",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.82",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "zinc plated",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Threaded rod M10 zinc plated",
+   "item_number": "SKU-1191",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.52",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 304",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Threaded rod M10 stainless 304",
+   "item_number": "SKU-1192",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "1.54",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "stainless 316",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Threaded rod M10 stainless 316",
+   "item_number": "SKU-1193",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.87",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "finish": "hot-dip galvanized",
+    "thread": "M10"
+   },
+   "category": "Fasteners",
+   "description": "Threaded rod M10 hot-dip galvanized",
+   "item_number": "SKU-1194",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.00",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "natural"
+   },
+   "category": "Polymers",
+   "description": "HDPE pellets natural",
+   "item_number": "SKU-1195",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.06",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": false,
+   "attributes": {
+    "variant": "black"
+   },
+   "category": "Polymers",
+   "description": "HDPE pellets black",
+   "item_number": "SKU-1196",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.75",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "UV stabilized"
+   },
+   "category": "Polymers",
+   "description": "HDPE pellets UV stabilized",
+   "item_number": "SKU-1197",
+   "list_price": {
+    "amount": "8.97",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "5.74",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "food contact"
+   },
+   "category": "Polymers",
+   "description": "HDPE pellets food contact",
+   "item_number": "SKU-1198",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.90",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "natural"
+   },
+   "category": "Polymers",
+   "description": "LDPE pellets natural",
+   "item_number": "SKU-1199",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.70",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "black"
+   },
+   "category": "Polymers",
+   "description": "LDPE pellets black",
+   "item_number": "SKU-1200",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.66",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "UV stabilized"
+   },
+   "category": "Polymers",
+   "description": "LDPE pellets UV stabilized",
+   "item_number": "SKU-1201",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.96",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "food contact"
+   },
+   "category": "Polymers",
+   "description": "LDPE pellets food contact",
+   "item_number": "SKU-1202",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.32",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "natural"
+   },
+   "category": "Polymers",
+   "description": "PVC resin natural",
+   "item_number": "SKU-1203",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.17",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "black"
+   },
+   "category": "Polymers",
+   "description": "PVC resin black",
+   "item_number": "SKU-1204",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.75",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "UV stabilized"
+   },
+   "category": "Polymers",
+   "description": "PVC resin UV stabilized",
+   "item_number": "SKU-1205",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.51",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "food contact"
+   },
+   "category": "Polymers",
+   "description": "PVC resin food contact",
+   "item_number": "SKU-1206",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.27",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "natural"
+   },
+   "category": "Polymers",
+   "description": "Polypropylene pellets natural",
+   "item_number": "SKU-1207",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.82",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "black"
+   },
+   "category": "Polymers",
+   "description": "Polypropylene pellets black",
+   "item_number": "SKU-1208",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.97",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "UV stabilized"
+   },
+   "category": "Polymers",
+   "description": "Polypropylene pellets UV stabilized",
+   "item_number": "SKU-1209",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.13",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "food contact"
+   },
+   "category": "Polymers",
+   "description": "Polypropylene pellets food contact",
+   "item_number": "SKU-1210",
+   "list_price": {
+    "amount": "4.39",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "2.81",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "natural"
+   },
+   "category": "Polymers",
+   "description": "Nylon 6 pellets natural",
+   "item_number": "SKU-1211",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.80",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "black"
+   },
+   "category": "Polymers",
+   "description": "Nylon 6 pellets black",
+   "item_number": "SKU-1212",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.61",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "UV stabilized"
+   },
+   "category": "Polymers",
+   "description": "Nylon 6 pellets UV stabilized",
+   "item_number": "SKU-1213",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.04",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "food contact"
+   },
+   "category": "Polymers",
+   "description": "Nylon 6 pellets food contact",
+   "item_number": "SKU-1214",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.76",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "natural"
+   },
+   "category": "Polymers",
+   "description": "ABS pellets natural",
+   "item_number": "SKU-1215",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.55",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "black"
+   },
+   "category": "Polymers",
+   "description": "ABS pellets black",
+   "item_number": "SKU-1216",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.08",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "UV stabilized"
+   },
+   "category": "Polymers",
+   "description": "ABS pellets UV stabilized",
+   "item_number": "SKU-1217",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.85",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "food contact"
+   },
+   "category": "Polymers",
+   "description": "ABS pellets food contact",
+   "item_number": "SKU-1218",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.22",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "natural"
+   },
+   "category": "Polymers",
+   "description": "Polycarbonate pellets natural",
+   "item_number": "SKU-1219",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.12",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "black"
+   },
+   "category": "Polymers",
+   "description": "Polycarbonate pellets black",
+   "item_number": "SKU-1220",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.47",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "UV stabilized"
+   },
+   "category": "Polymers",
+   "description": "Polycarbonate pellets UV stabilized",
+   "item_number": "SKU-1221",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.19",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "food contact"
+   },
+   "category": "Polymers",
+   "description": "Polycarbonate pellets food contact",
+   "item_number": "SKU-1222",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.26",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "natural"
+   },
+   "category": "Polymers",
+   "description": "PET flakes natural",
+   "item_number": "SKU-1223",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.71",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "black"
+   },
+   "category": "Polymers",
+   "description": "PET flakes black",
+   "item_number": "SKU-1224",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.46",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "UV stabilized"
+   },
+   "category": "Polymers",
+   "description": "PET flakes UV stabilized",
+   "item_number": "SKU-1225",
+   "list_price": {
+    "amount": "3.33",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "2.13",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "variant": "food contact"
+   },
+   "category": "Polymers",
+   "description": "PET flakes food contact",
+   "item_number": "SKU-1226",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.43",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "bulk"
+   },
+   "category": "Lubricants",
+   "description": "Hydraulic oil ISO 32 bulk",
+   "item_number": "SKU-1227",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.98",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "drum"
+   },
+   "category": "Lubricants",
+   "description": "Hydraulic oil ISO 32 drum",
+   "item_number": "SKU-1228",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "11.74",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "bulk"
+   },
+   "category": "Lubricants",
+   "description": "Hydraulic oil ISO 46 bulk",
+   "item_number": "SKU-1229",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.40",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "drum"
+   },
+   "category": "Lubricants",
+   "description": "Hydraulic oil ISO 46 drum",
+   "item_number": "SKU-1230",
+   "list_price": {
+    "amount": "7.59",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "4.86",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "bulk"
+   },
+   "category": "Lubricants",
+   "description": "Hydraulic oil ISO 68 bulk",
+   "item_number": "SKU-1231",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "9.68",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "drum"
+   },
+   "category": "Lubricants",
+   "description": "Hydraulic oil ISO 68 drum",
+   "item_number": "SKU-1232",
+   "list_price": {
+    "amount": "9.02",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "5.77",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "bulk"
+   },
+   "category": "Lubricants",
+   "description": "Gear oil 80W-90 bulk",
+   "item_number": "SKU-1233",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "10.63",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "drum"
+   },
+   "category": "Lubricants",
+   "description": "Gear oil 80W-90 drum",
+   "item_number": "SKU-1234",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "9.13",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "bulk"
+   },
+   "category": "Lubricants",
+   "description": "Compressor oil ISO 100 bulk",
+   "item_number": "SKU-1235",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.94",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "drum"
+   },
+   "category": "Lubricants",
+   "description": "Compressor oil ISO 100 drum",
+   "item_number": "SKU-1236",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "9.51",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "bulk"
+   },
+   "category": "Lubricants",
+   "description": "Cutting fluid semi-synthetic bulk",
+   "item_number": "SKU-1237",
+   "list_price": {
+    "amount": "18.47",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "11.82",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "drum"
+   },
+   "category": "Lubricants",
+   "description": "Cutting fluid semi-synthetic drum",
+   "item_number": "SKU-1238",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "7.27",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "bulk"
+   },
+   "category": "Lubricants",
+   "description": "Turbine oil ISO 32 bulk",
+   "item_number": "SKU-1239",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "14.01",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "drum"
+   },
+   "category": "Lubricants",
+   "description": "Turbine oil ISO 32 drum",
+   "item_number": "SKU-1240",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.34",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "bulk"
+   },
+   "category": "Lubricants",
+   "description": "Way oil ISO 68 bulk",
+   "item_number": "SKU-1241",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.87",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "drum"
+   },
+   "category": "Lubricants",
+   "description": "Way oil ISO 68 drum",
+   "item_number": "SKU-1242",
+   "list_price": {
+    "amount": "9.48",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "6.07",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "bulk"
+   },
+   "category": "Lubricants",
+   "description": "Heat transfer fluid bulk",
+   "item_number": "SKU-1243",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.77",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "drum"
+   },
+   "category": "Lubricants",
+   "description": "Heat transfer fluid drum",
+   "item_number": "SKU-1244",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "11.14",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "bulk"
+   },
+   "category": "Lubricants",
+   "description": "Food grade lubricant H1 bulk",
+   "item_number": "SKU-1245",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "9.25",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "packaging": "drum"
+   },
+   "category": "Lubricants",
+   "description": "Food grade lubricant H1 drum",
+   "item_number": "SKU-1246",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "12.99",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "S"
+   },
+   "category": "Safety",
+   "description": "Nitrile gloves size S",
+   "item_number": "SKU-1247",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "42.76",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "M"
+   },
+   "category": "Safety",
+   "description": "Nitrile gloves size M",
+   "item_number": "SKU-1248",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "20.07",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "L"
+   },
+   "category": "Safety",
+   "description": "Nitrile gloves size L",
+   "item_number": "SKU-1249",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "23.84",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "XL"
+   },
+   "category": "Safety",
+   "description": "Nitrile gloves size XL",
+   "item_number": "SKU-1250",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "38.20",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "S"
+   },
+   "category": "Safety",
+   "description": "Cut-resistant gloves size S",
+   "item_number": "SKU-1251",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "38.58",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "M"
+   },
+   "category": "Safety",
+   "description": "Cut-resistant gloves size M",
+   "item_number": "SKU-1252",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.33",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "L"
+   },
+   "category": "Safety",
+   "description": "Cut-resistant gloves size L",
+   "item_number": "SKU-1253",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "40.45",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "XL"
+   },
+   "category": "Safety",
+   "description": "Cut-resistant gloves size XL",
+   "item_number": "SKU-1254",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "22.80",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "S"
+   },
+   "category": "Safety",
+   "description": "Safety goggles size S",
+   "item_number": "SKU-1255",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "31.07",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "M"
+   },
+   "category": "Safety",
+   "description": "Safety goggles size M",
+   "item_number": "SKU-1256",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "21.85",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "L"
+   },
+   "category": "Safety",
+   "description": "Safety goggles size L",
+   "item_number": "SKU-1257",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "44.38",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "XL"
+   },
+   "category": "Safety",
+   "description": "Safety goggles size XL",
+   "item_number": "SKU-1258",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "26.65",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "S"
+   },
+   "category": "Safety",
+   "description": "Hearing protection earmuffs size S",
+   "item_number": "SKU-1259",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.77",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "M"
+   },
+   "category": "Safety",
+   "description": "Hearing protection earmuffs size M",
+   "item_number": "SKU-1260",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.88",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "L"
+   },
+   "category": "Safety",
+   "description": "Hearing protection earmuffs size L",
+   "item_number": "SKU-1261",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "18.92",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "XL"
+   },
+   "category": "Safety",
+   "description": "Hearing protection earmuffs size XL",
+   "item_number": "SKU-1262",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.93",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "S"
+   },
+   "category": "Safety",
+   "description": "Hard hat size S",
+   "item_number": "SKU-1263",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "41.18",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "M"
+   },
+   "category": "Safety",
+   "description": "Hard hat size M",
+   "item_number": "SKU-1264",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "26.60",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "L"
+   },
+   "category": "Safety",
+   "description": "Hard hat size L",
+   "item_number": "SKU-1265",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "23.13",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "XL"
+   },
+   "category": "Safety",
+   "description": "Hard hat size XL",
+   "item_number": "SKU-1266",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "11.79",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "S"
+   },
+   "category": "Safety",
+   "description": "High-visibility vest size S",
+   "item_number": "SKU-1267",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "12.43",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "M"
+   },
+   "category": "Safety",
+   "description": "High-visibility vest size M",
+   "item_number": "SKU-1268",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "22.97",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "L"
+   },
+   "category": "Safety",
+   "description": "High-visibility vest size L",
+   "item_number": "SKU-1269",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "16.60",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "XL"
+   },
+   "category": "Safety",
+   "description": "High-visibility vest size XL",
+   "item_number": "SKU-1270",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "43.63",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 15.0
+   },
+   "category": "Piping",
+   "description": "PVC pipe schedule 40 15mm",
+   "item_number": "SKU-1271",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "32.09",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 25.0
+   },
+   "category": "Piping",
+   "description": "PVC pipe schedule 40 25mm",
+   "item_number": "SKU-1272",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "46.67",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 32.0
+   },
+   "category": "Piping",
+   "description": "PVC pipe schedule 40 32mm",
+   "item_number": "SKU-1273",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "41.31",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 50.0
+   },
+   "category": "Piping",
+   "description": "PVC pipe schedule 40 50mm",
+   "item_number": "SKU-1274",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "55.29",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 80.0
+   },
+   "category": "Piping",
+   "description": "PVC pipe schedule 40 80mm",
+   "item_number": "SKU-1275",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "39.53",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 100.0
+   },
+   "category": "Piping",
+   "description": "PVC pipe schedule 40 100mm",
+   "item_number": "SKU-1276",
+   "list_price": {
+    "amount": "52.41",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "33.54",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 15.0
+   },
+   "category": "Piping",
+   "description": "HDPE pipe PE100 15mm",
+   "item_number": "SKU-1277",
+   "list_price": {
+    "amount": "40.00",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "25.60",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 25.0
+   },
+   "category": "Piping",
+   "description": "HDPE pipe PE100 25mm",
+   "item_number": "SKU-1278",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "42.32",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 32.0
+   },
+   "category": "Piping",
+   "description": "HDPE pipe PE100 32mm",
+   "item_number": "SKU-1279",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "33.94",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 50.0
+   },
+   "category": "Piping",
+   "description": "HDPE pipe PE100 50mm",
+   "item_number": "SKU-1280",
+   "list_price": {
+    "amount": "30.86",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "19.75",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 80.0
+   },
+   "category": "Piping",
+   "description": "HDPE pipe PE100 80mm",
+   "item_number": "SKU-1281",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.78",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 100.0
+   },
+   "category": "Piping",
+   "description": "HDPE pipe PE100 100mm",
+   "item_number": "SKU-1282",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "27.72",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 15.0
+   },
+   "category": "Piping",
+   "description": "Carbon steel pipe schedule 40 15mm",
+   "item_number": "SKU-1283",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "22.23",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 25.0
+   },
+   "category": "Piping",
+   "description": "Carbon steel pipe schedule 40 25mm",
+   "item_number": "SKU-1284",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "10.98",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 32.0
+   },
+   "category": "Piping",
+   "description": "Carbon steel pipe schedule 40 32mm",
+   "item_number": "SKU-1285",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "24.51",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 50.0
+   },
+   "category": "Piping",
+   "description": "Carbon steel pipe schedule 40 50mm",
+   "item_number": "SKU-1286",
+   "list_price": {
+    "amount": "32.08",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "20.53",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 80.0
+   },
+   "category": "Piping",
+   "description": "Carbon steel pipe schedule 40 80mm",
+   "item_number": "SKU-1287",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "44.89",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 100.0
+   },
+   "category": "Piping",
+   "description": "Carbon steel pipe schedule 40 100mm",
+   "item_number": "SKU-1288",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.97",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 15.0
+   },
+   "category": "Piping",
+   "description": "Copper tube type L 15mm",
+   "item_number": "SKU-1289",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "29.33",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 25.0
+   },
+   "category": "Piping",
+   "description": "Copper tube type L 25mm",
+   "item_number": "SKU-1290",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "4.82",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 32.0
+   },
+   "category": "Piping",
+   "description": "Copper tube type L 32mm",
+   "item_number": "SKU-1291",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "49.96",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 50.0
+   },
+   "category": "Piping",
+   "description": "Copper tube type L 50mm",
+   "item_number": "SKU-1292",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "27.65",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 80.0
+   },
+   "category": "Piping",
+   "description": "Copper tube type L 80mm",
+   "item_number": "SKU-1293",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "3.44",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "diameter_mm": 100.0
+   },
+   "category": "Piping",
+   "description": "Copper tube type L 100mm",
+   "item_number": "SKU-1294",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "23.68",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN25"
+   },
+   "category": "Seals",
+   "description": "EPDM gasket DN25",
+   "item_number": "SKU-1295",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "23.22",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN50"
+   },
+   "category": "Seals",
+   "description": "EPDM gasket DN50",
+   "item_number": "SKU-1296",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "16.73",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN80"
+   },
+   "category": "Seals",
+   "description": "EPDM gasket DN80",
+   "item_number": "SKU-1297",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "24.63",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN100"
+   },
+   "category": "Seals",
+   "description": "EPDM gasket DN100",
+   "item_number": "SKU-1298",
+   "list_price": {
+    "amount": "48.03",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "30.74",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN25"
+   },
+   "category": "Seals",
+   "description": "Viton O-ring DN25",
+   "item_number": "SKU-1299",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "31.71",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN50"
+   },
+   "category": "Seals",
+   "description": "Viton O-ring DN50",
+   "item_number": "SKU-1300",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "10.69",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN80"
+   },
+   "category": "Seals",
+   "description": "Viton O-ring DN80",
+   "item_number": "SKU-1301",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "13.50",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN100"
+   },
+   "category": "Seals",
+   "description": "Viton O-ring DN100",
+   "item_number": "SKU-1302",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "18.56",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN25"
+   },
+   "category": "Seals",
+   "description": "PTFE gasket DN25",
+   "item_number": "SKU-1303",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "15.65",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN50"
+   },
+   "category": "Seals",
+   "description": "PTFE gasket DN50",
+   "item_number": "SKU-1304",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "27.26",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN80"
+   },
+   "category": "Seals",
+   "description": "PTFE gasket DN80",
+   "item_number": "SKU-1305",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "6.88",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN100"
+   },
+   "category": "Seals",
+   "description": "PTFE gasket DN100",
+   "item_number": "SKU-1306",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "34.67",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN25"
+   },
+   "category": "Seals",
+   "description": "Spiral wound gasket DN25",
+   "item_number": "SKU-1307",
+   "list_price": {
+    "amount": "10.73",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "6.87",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN50"
+   },
+   "category": "Seals",
+   "description": "Spiral wound gasket DN50",
+   "item_number": "SKU-1308",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "12.29",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN80"
+   },
+   "category": "Seals",
+   "description": "Spiral wound gasket DN80",
+   "item_number": "SKU-1309",
+   "list_price": {
+    "amount": "7.95",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "5.09",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN100"
+   },
+   "category": "Seals",
+   "description": "Spiral wound gasket DN100",
+   "item_number": "SKU-1310",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "28.08",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN25"
+   },
+   "category": "Seals",
+   "description": "Nitrile O-ring DN25",
+   "item_number": "SKU-1311",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "31.45",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN50"
+   },
+   "category": "Seals",
+   "description": "Nitrile O-ring DN50",
+   "item_number": "SKU-1312",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "19.71",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN80"
+   },
+   "category": "Seals",
+   "description": "Nitrile O-ring DN80",
+   "item_number": "SKU-1313",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "5.80",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "size": "DN100"
+   },
+   "category": "Seals",
+   "description": "Nitrile O-ring DN100",
+   "item_number": "SKU-1314",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "13.79",
+    "currency": "USD"
+   },
+   "uom": "PCS",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "concentration_pct": 70
+   },
+   "category": "Solvents",
+   "description": "Isopropyl alcohol 70% solution",
+   "item_number": "SKU-9001",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "2.10",
+    "currency": "USD"
+   },
+   "uom": "L",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "5052"
+   },
+   "category": "Metals",
+   "description": "Aluminium sheet 5052",
+   "item_number": "SKU-9002",
+   "list_price": {
+    "amount": "5.95",
+    "currency": "USD"
+   },
+   "standard_cost": {
+    "amount": "3.80",
+    "currency": "USD"
+   },
+   "uom": "KG",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "active": true,
+   "attributes": {
+    "material": "316"
+   },
+   "category": "Metals",
+   "description": "Stainless steel wire 316",
+   "item_number": "SKU-9003",
+   "list_price": null,
+   "standard_cost": {
+    "amount": "0.95",
+    "currency": "USD"
+   },
+   "uom": "M",
+   "updated_at": "2026-01-01T00:00:00+00:00"
+  }
+ ],
+ "orders": [],
+ "sequence": 0,
+ "stock": [
+  {
+   "allocated": 0,
+   "item_number": "SKU-001",
+   "on_hand": 7500,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-001",
+   "on_hand": 2500,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-002",
+   "on_hand": 7500,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-002",
+   "on_hand": 2500,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-003",
+   "on_hand": 7500,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-003",
+   "on_hand": 2500,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-004",
+   "on_hand": 7500,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-004",
+   "on_hand": 2500,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-005",
+   "on_hand": 7500,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-005",
+   "on_hand": 2500,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1001",
+   "on_hand": 25813,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1001",
+   "on_hand": 8605,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1002",
+   "on_hand": 24105,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1002",
+   "on_hand": 8035,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1003",
+   "on_hand": 143,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1003",
+   "on_hand": 48,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1004",
+   "on_hand": 2661,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1004",
+   "on_hand": 888,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1005",
+   "on_hand": 18597,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1005",
+   "on_hand": 6199,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1006",
+   "on_hand": 6637,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1006",
+   "on_hand": 2213,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1007",
+   "on_hand": 8,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1007",
+   "on_hand": 3,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1008",
+   "on_hand": 8045,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1008",
+   "on_hand": 2682,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1009",
+   "on_hand": 27642,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1009",
+   "on_hand": 9215,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1010",
+   "on_hand": 8949,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1010",
+   "on_hand": 2984,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1011",
+   "on_hand": 22492,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1011",
+   "on_hand": 7498,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1012",
+   "on_hand": 36364,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1012",
+   "on_hand": 12122,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1013",
+   "on_hand": 23292,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1013",
+   "on_hand": 7765,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1014",
+   "on_hand": 14288,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1014",
+   "on_hand": 4763,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1015",
+   "on_hand": 21192,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1015",
+   "on_hand": 7065,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1016",
+   "on_hand": 7501,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1016",
+   "on_hand": 2501,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1017",
+   "on_hand": 12604,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1017",
+   "on_hand": 4202,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1018",
+   "on_hand": 58,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1018",
+   "on_hand": 20,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1019",
+   "on_hand": 20975,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1019",
+   "on_hand": 6992,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1020",
+   "on_hand": 8863,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1020",
+   "on_hand": 2955,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1021",
+   "on_hand": 14560,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1021",
+   "on_hand": 4854,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1022",
+   "on_hand": 16010,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1022",
+   "on_hand": 5337,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1023",
+   "on_hand": 21520,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1023",
+   "on_hand": 7174,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1024",
+   "on_hand": 5659,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1024",
+   "on_hand": 1887,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1025",
+   "on_hand": 51,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1025",
+   "on_hand": 18,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1026",
+   "on_hand": 25980,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1026",
+   "on_hand": 8660,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1027",
+   "on_hand": 23259,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1027",
+   "on_hand": 7753,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1028",
+   "on_hand": 26949,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1028",
+   "on_hand": 8984,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1029",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1029",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1030",
+   "on_hand": 13334,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1030",
+   "on_hand": 4445,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1031",
+   "on_hand": 6824,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1031",
+   "on_hand": 2275,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1032",
+   "on_hand": 2395,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1032",
+   "on_hand": 799,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1033",
+   "on_hand": 31794,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1033",
+   "on_hand": 10598,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1034",
+   "on_hand": 5493,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1034",
+   "on_hand": 1832,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1035",
+   "on_hand": 34004,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1035",
+   "on_hand": 11335,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1036",
+   "on_hand": 1917,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1036",
+   "on_hand": 640,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1037",
+   "on_hand": 2923,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1037",
+   "on_hand": 975,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1038",
+   "on_hand": 8526,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1038",
+   "on_hand": 2843,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1039",
+   "on_hand": 14357,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1039",
+   "on_hand": 4786,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1040",
+   "on_hand": 13941,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1040",
+   "on_hand": 4648,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1041",
+   "on_hand": 2463,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1041",
+   "on_hand": 822,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1042",
+   "on_hand": 15584,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1042",
+   "on_hand": 5195,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1043",
+   "on_hand": 83,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1043",
+   "on_hand": 28,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1044",
+   "on_hand": 85,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1044",
+   "on_hand": 29,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1045",
+   "on_hand": 25995,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1045",
+   "on_hand": 8666,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1046",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1046",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1047",
+   "on_hand": 2504,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1047",
+   "on_hand": 835,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1048",
+   "on_hand": 19667,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1048",
+   "on_hand": 6556,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1049",
+   "on_hand": 17746,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1049",
+   "on_hand": 5916,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1050",
+   "on_hand": 51,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1050",
+   "on_hand": 18,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1051",
+   "on_hand": 36888,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1051",
+   "on_hand": 12296,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1052",
+   "on_hand": 26261,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1052",
+   "on_hand": 8754,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1053",
+   "on_hand": 19628,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1053",
+   "on_hand": 6543,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1054",
+   "on_hand": 23585,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1054",
+   "on_hand": 7862,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1055",
+   "on_hand": 117,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1055",
+   "on_hand": 39,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1056",
+   "on_hand": 16287,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1056",
+   "on_hand": 5429,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1057",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1057",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1058",
+   "on_hand": 11149,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1058",
+   "on_hand": 3717,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1059",
+   "on_hand": 26511,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1059",
+   "on_hand": 8838,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1060",
+   "on_hand": 35292,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1060",
+   "on_hand": 11764,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1061",
+   "on_hand": 3211,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1061",
+   "on_hand": 1071,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1062",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1062",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1063",
+   "on_hand": 126,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1063",
+   "on_hand": 42,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1064",
+   "on_hand": 34536,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1064",
+   "on_hand": 11512,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1065",
+   "on_hand": 2678,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1065",
+   "on_hand": 893,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1066",
+   "on_hand": 17580,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1066",
+   "on_hand": 5861,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1067",
+   "on_hand": 13968,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1067",
+   "on_hand": 4656,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1068",
+   "on_hand": 891,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1068",
+   "on_hand": 297,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1069",
+   "on_hand": 29304,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1069",
+   "on_hand": 9768,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1070",
+   "on_hand": 23024,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1070",
+   "on_hand": 7675,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1071",
+   "on_hand": 6888,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1071",
+   "on_hand": 2297,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1072",
+   "on_hand": 28954,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1072",
+   "on_hand": 9652,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1073",
+   "on_hand": 8058,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1073",
+   "on_hand": 2686,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1074",
+   "on_hand": 20862,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1074",
+   "on_hand": 6954,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1075",
+   "on_hand": 2255,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1075",
+   "on_hand": 752,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1076",
+   "on_hand": 10031,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1076",
+   "on_hand": 3344,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1077",
+   "on_hand": 15461,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1077",
+   "on_hand": 5154,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1078",
+   "on_hand": 19313,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1078",
+   "on_hand": 6438,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1079",
+   "on_hand": 37397,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1079",
+   "on_hand": 12466,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1080",
+   "on_hand": 27658,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1080",
+   "on_hand": 9220,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1081",
+   "on_hand": 5754,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1081",
+   "on_hand": 1919,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1082",
+   "on_hand": 41,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1082",
+   "on_hand": 14,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1083",
+   "on_hand": 21171,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1083",
+   "on_hand": 7057,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1084",
+   "on_hand": 84,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1084",
+   "on_hand": 28,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1085",
+   "on_hand": 31545,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1085",
+   "on_hand": 10515,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1086",
+   "on_hand": 32590,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1086",
+   "on_hand": 10864,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1087",
+   "on_hand": 19473,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1087",
+   "on_hand": 6492,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1088",
+   "on_hand": 7,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1088",
+   "on_hand": 3,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1089",
+   "on_hand": 13330,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1089",
+   "on_hand": 4444,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1090",
+   "on_hand": 1081,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1090",
+   "on_hand": 361,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1091",
+   "on_hand": 6243,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1091",
+   "on_hand": 2081,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1092",
+   "on_hand": 20190,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1092",
+   "on_hand": 6731,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1093",
+   "on_hand": 24333,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1093",
+   "on_hand": 8112,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1094",
+   "on_hand": 8880,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1094",
+   "on_hand": 2961,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1095",
+   "on_hand": 4084,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1095",
+   "on_hand": 1362,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1096",
+   "on_hand": 35363,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1096",
+   "on_hand": 11788,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1097",
+   "on_hand": 4486,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1097",
+   "on_hand": 1496,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1098",
+   "on_hand": 30128,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1098",
+   "on_hand": 10043,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1099",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1099",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1100",
+   "on_hand": 120,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1100",
+   "on_hand": 41,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1101",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1101",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1102",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1102",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1103",
+   "on_hand": 21313,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1103",
+   "on_hand": 7105,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1104",
+   "on_hand": 5109,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1104",
+   "on_hand": 1703,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1105",
+   "on_hand": 24597,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1105",
+   "on_hand": 8200,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1106",
+   "on_hand": 35,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1106",
+   "on_hand": 12,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1107",
+   "on_hand": 4673,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1107",
+   "on_hand": 1558,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1108",
+   "on_hand": 33755,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1108",
+   "on_hand": 11252,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1109",
+   "on_hand": 6507,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1109",
+   "on_hand": 2170,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1110",
+   "on_hand": 10341,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1110",
+   "on_hand": 3448,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1111",
+   "on_hand": 11750,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1111",
+   "on_hand": 3917,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1112",
+   "on_hand": 34841,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1112",
+   "on_hand": 11614,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1113",
+   "on_hand": 6790,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1113",
+   "on_hand": 2264,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1114",
+   "on_hand": 27066,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1114",
+   "on_hand": 9023,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1115",
+   "on_hand": 6342,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1115",
+   "on_hand": 2115,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1116",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1116",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1117",
+   "on_hand": 15056,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1117",
+   "on_hand": 5019,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1118",
+   "on_hand": 20622,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1118",
+   "on_hand": 6874,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1119",
+   "on_hand": 17223,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1119",
+   "on_hand": 5741,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1120",
+   "on_hand": 5646,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1120",
+   "on_hand": 1882,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1121",
+   "on_hand": 147,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1121",
+   "on_hand": 50,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1122",
+   "on_hand": 18740,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1122",
+   "on_hand": 6247,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1123",
+   "on_hand": 25192,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1123",
+   "on_hand": 8398,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1124",
+   "on_hand": 13818,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1124",
+   "on_hand": 4607,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1125",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1125",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1126",
+   "on_hand": 13994,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1126",
+   "on_hand": 4665,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1127",
+   "on_hand": 11473,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1127",
+   "on_hand": 3825,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1128",
+   "on_hand": 16098,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1128",
+   "on_hand": 5367,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1129",
+   "on_hand": 21608,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1129",
+   "on_hand": 7203,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1130",
+   "on_hand": 32166,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1130",
+   "on_hand": 10722,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1131",
+   "on_hand": 117,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1131",
+   "on_hand": 39,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1132",
+   "on_hand": 4580,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1132",
+   "on_hand": 1527,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1133",
+   "on_hand": 34794,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1133",
+   "on_hand": 11599,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1134",
+   "on_hand": 31743,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1134",
+   "on_hand": 10581,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1135",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1135",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1136",
+   "on_hand": 24003,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1136",
+   "on_hand": 8001,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1137",
+   "on_hand": 4764,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1137",
+   "on_hand": 1588,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1138",
+   "on_hand": 8901,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1138",
+   "on_hand": 2968,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1139",
+   "on_hand": 36027,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1139",
+   "on_hand": 12009,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1140",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1140",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1141",
+   "on_hand": 24510,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1141",
+   "on_hand": 8171,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1142",
+   "on_hand": 26678,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1142",
+   "on_hand": 8893,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1143",
+   "on_hand": 30312,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1143",
+   "on_hand": 10105,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1144",
+   "on_hand": 19623,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1144",
+   "on_hand": 6541,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1145",
+   "on_hand": 29933,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1145",
+   "on_hand": 9978,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1146",
+   "on_hand": 7377,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1146",
+   "on_hand": 2460,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1147",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1147",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1148",
+   "on_hand": 2421,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1148",
+   "on_hand": 808,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1149",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1149",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1150",
+   "on_hand": 3705,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1150",
+   "on_hand": 1235,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1151",
+   "on_hand": 8634,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1151",
+   "on_hand": 2879,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1152",
+   "on_hand": 35790,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1152",
+   "on_hand": 11930,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1153",
+   "on_hand": 13653,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1153",
+   "on_hand": 4552,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1154",
+   "on_hand": 25299,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1154",
+   "on_hand": 8434,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1155",
+   "on_hand": 22939,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1155",
+   "on_hand": 7647,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1156",
+   "on_hand": 36503,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1156",
+   "on_hand": 12168,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1157",
+   "on_hand": 24637,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1157",
+   "on_hand": 8213,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1158",
+   "on_hand": 119,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1158",
+   "on_hand": 40,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1159",
+   "on_hand": 15340,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1159",
+   "on_hand": 5114,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1160",
+   "on_hand": 34974,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1160",
+   "on_hand": 11658,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1161",
+   "on_hand": 14337,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1161",
+   "on_hand": 4780,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1162",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1162",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1163",
+   "on_hand": 28261,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1163",
+   "on_hand": 9421,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1164",
+   "on_hand": 26823,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1164",
+   "on_hand": 8942,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1165",
+   "on_hand": 32797,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1165",
+   "on_hand": 10933,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1166",
+   "on_hand": 25,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1166",
+   "on_hand": 9,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1167",
+   "on_hand": 18977,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1167",
+   "on_hand": 6326,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1168",
+   "on_hand": 80,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1168",
+   "on_hand": 27,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1169",
+   "on_hand": 11467,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1169",
+   "on_hand": 3823,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1170",
+   "on_hand": 56,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1170",
+   "on_hand": 19,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1171",
+   "on_hand": 15,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1171",
+   "on_hand": 6,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1172",
+   "on_hand": 36331,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1172",
+   "on_hand": 12111,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1173",
+   "on_hand": 19657,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1173",
+   "on_hand": 6553,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1174",
+   "on_hand": 12343,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1174",
+   "on_hand": 4115,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1175",
+   "on_hand": 36467,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1175",
+   "on_hand": 12156,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1176",
+   "on_hand": 13383,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1176",
+   "on_hand": 4462,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1177",
+   "on_hand": 128,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1177",
+   "on_hand": 43,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1178",
+   "on_hand": 18441,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1178",
+   "on_hand": 6148,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1179",
+   "on_hand": 20064,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1179",
+   "on_hand": 6689,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1180",
+   "on_hand": 9923,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1180",
+   "on_hand": 3308,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1181",
+   "on_hand": 15165,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1181",
+   "on_hand": 5056,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1182",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1182",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1183",
+   "on_hand": 15894,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1183",
+   "on_hand": 5299,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1184",
+   "on_hand": 13267,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1184",
+   "on_hand": 4423,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1185",
+   "on_hand": 39,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1185",
+   "on_hand": 13,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1186",
+   "on_hand": 2919,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1186",
+   "on_hand": 974,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1187",
+   "on_hand": 59,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1187",
+   "on_hand": 20,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1188",
+   "on_hand": 2073,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1188",
+   "on_hand": 691,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1189",
+   "on_hand": 14518,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1189",
+   "on_hand": 4840,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1190",
+   "on_hand": 14604,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1190",
+   "on_hand": 4869,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1191",
+   "on_hand": 12430,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1191",
+   "on_hand": 4144,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1192",
+   "on_hand": 33978,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1192",
+   "on_hand": 11327,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1193",
+   "on_hand": 28378,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1193",
+   "on_hand": 9460,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1194",
+   "on_hand": 31047,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1194",
+   "on_hand": 10349,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1195",
+   "on_hand": 36624,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1195",
+   "on_hand": 12208,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1196",
+   "on_hand": 2937,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1196",
+   "on_hand": 979,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1197",
+   "on_hand": 25932,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1197",
+   "on_hand": 8644,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1198",
+   "on_hand": 147,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1198",
+   "on_hand": 49,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1199",
+   "on_hand": 15630,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1199",
+   "on_hand": 5211,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1200",
+   "on_hand": 30201,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1200",
+   "on_hand": 10068,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1201",
+   "on_hand": 16120,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1201",
+   "on_hand": 5374,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1202",
+   "on_hand": 829,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1202",
+   "on_hand": 277,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1203",
+   "on_hand": 7380,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1203",
+   "on_hand": 2461,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1204",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1204",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1205",
+   "on_hand": 10582,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1205",
+   "on_hand": 3528,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1206",
+   "on_hand": 10749,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1206",
+   "on_hand": 3584,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1207",
+   "on_hand": 11431,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1207",
+   "on_hand": 3811,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1208",
+   "on_hand": 27983,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1208",
+   "on_hand": 9328,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1209",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1209",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1210",
+   "on_hand": 77,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1210",
+   "on_hand": 26,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1211",
+   "on_hand": 16085,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1211",
+   "on_hand": 5362,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1212",
+   "on_hand": 35036,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1212",
+   "on_hand": 11679,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1213",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1213",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1214",
+   "on_hand": 134,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1214",
+   "on_hand": 45,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1215",
+   "on_hand": 17985,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1215",
+   "on_hand": 5995,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1216",
+   "on_hand": 2091,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1216",
+   "on_hand": 697,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1217",
+   "on_hand": 34413,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1217",
+   "on_hand": 11471,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1218",
+   "on_hand": 18097,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1218",
+   "on_hand": 6033,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1219",
+   "on_hand": 19284,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1219",
+   "on_hand": 6429,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1220",
+   "on_hand": 960,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1220",
+   "on_hand": 320,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1221",
+   "on_hand": 78,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1221",
+   "on_hand": 27,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1222",
+   "on_hand": 78,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1222",
+   "on_hand": 26,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1223",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1223",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1224",
+   "on_hand": 5903,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1224",
+   "on_hand": 1968,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1225",
+   "on_hand": 28222,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1225",
+   "on_hand": 9408,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1226",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1226",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1227",
+   "on_hand": 2232,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1227",
+   "on_hand": 744,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1228",
+   "on_hand": 4827,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1228",
+   "on_hand": 1610,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1229",
+   "on_hand": 7605,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1229",
+   "on_hand": 2535,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1230",
+   "on_hand": 117,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1230",
+   "on_hand": 40,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1231",
+   "on_hand": 10972,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1231",
+   "on_hand": 3658,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1232",
+   "on_hand": 31941,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1232",
+   "on_hand": 10647,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1233",
+   "on_hand": 13108,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1233",
+   "on_hand": 4370,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1234",
+   "on_hand": 131,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1234",
+   "on_hand": 44,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1235",
+   "on_hand": 17089,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1235",
+   "on_hand": 5697,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1236",
+   "on_hand": 5255,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1236",
+   "on_hand": 1752,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1237",
+   "on_hand": 1150,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1237",
+   "on_hand": 384,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1238",
+   "on_hand": 7412,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1238",
+   "on_hand": 2471,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1239",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1239",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1240",
+   "on_hand": 22061,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1240",
+   "on_hand": 7354,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1241",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1241",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1242",
+   "on_hand": 81,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1242",
+   "on_hand": 28,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1243",
+   "on_hand": 18284,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1243",
+   "on_hand": 6095,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1244",
+   "on_hand": 28545,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1244",
+   "on_hand": 9516,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1245",
+   "on_hand": 13812,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1245",
+   "on_hand": 4604,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1246",
+   "on_hand": 24048,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1246",
+   "on_hand": 8017,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1247",
+   "on_hand": 141,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1247",
+   "on_hand": 48,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1248",
+   "on_hand": 23487,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1248",
+   "on_hand": 7830,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1249",
+   "on_hand": 30648,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1249",
+   "on_hand": 10216,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1250",
+   "on_hand": 24120,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1250",
+   "on_hand": 8041,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1251",
+   "on_hand": 56,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1251",
+   "on_hand": 19,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1252",
+   "on_hand": 3000,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1252",
+   "on_hand": 1000,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1253",
+   "on_hand": 22482,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1253",
+   "on_hand": 7495,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1254",
+   "on_hand": 6966,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1254",
+   "on_hand": 2322,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1255",
+   "on_hand": 11908,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1255",
+   "on_hand": 3970,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1256",
+   "on_hand": 5610,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1256",
+   "on_hand": 1870,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1257",
+   "on_hand": 93,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1257",
+   "on_hand": 32,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1258",
+   "on_hand": 18197,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1258",
+   "on_hand": 6066,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1259",
+   "on_hand": 46,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1259",
+   "on_hand": 16,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1260",
+   "on_hand": 36119,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1260",
+   "on_hand": 12040,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1261",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1261",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1262",
+   "on_hand": 2571,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1262",
+   "on_hand": 858,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1263",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1263",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1264",
+   "on_hand": 24966,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1264",
+   "on_hand": 8323,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1265",
+   "on_hand": 116,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1265",
+   "on_hand": 39,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1266",
+   "on_hand": 36882,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1266",
+   "on_hand": 12294,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1267",
+   "on_hand": 16838,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1267",
+   "on_hand": 5613,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1268",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1268",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1269",
+   "on_hand": 13412,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1269",
+   "on_hand": 4471,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1270",
+   "on_hand": 16316,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1270",
+   "on_hand": 5439,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1271",
+   "on_hand": 2224,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1271",
+   "on_hand": 742,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1272",
+   "on_hand": 34258,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1272",
+   "on_hand": 11420,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1273",
+   "on_hand": 10914,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1273",
+   "on_hand": 3639,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1274",
+   "on_hand": 9,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1274",
+   "on_hand": 3,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1275",
+   "on_hand": 18787,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1275",
+   "on_hand": 6263,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1276",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1276",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1277",
+   "on_hand": 37272,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1277",
+   "on_hand": 12425,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1278",
+   "on_hand": 16853,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1278",
+   "on_hand": 5618,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1279",
+   "on_hand": 33354,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1279",
+   "on_hand": 11118,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1280",
+   "on_hand": 11520,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1280",
+   "on_hand": 3841,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1281",
+   "on_hand": 25466,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1281",
+   "on_hand": 8489,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1282",
+   "on_hand": 17502,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1282",
+   "on_hand": 5835,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1283",
+   "on_hand": 5121,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1283",
+   "on_hand": 1707,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1284",
+   "on_hand": 87,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1284",
+   "on_hand": 30,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1285",
+   "on_hand": 33883,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1285",
+   "on_hand": 11295,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1286",
+   "on_hand": 4063,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1286",
+   "on_hand": 1355,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1287",
+   "on_hand": 5136,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1287",
+   "on_hand": 1712,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1288",
+   "on_hand": 2820,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1288",
+   "on_hand": 941,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1289",
+   "on_hand": 1867,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1289",
+   "on_hand": 623,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1290",
+   "on_hand": 28813,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1290",
+   "on_hand": 9605,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1291",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1291",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1292",
+   "on_hand": 17099,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1292",
+   "on_hand": 5700,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1293",
+   "on_hand": 17665,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1293",
+   "on_hand": 5889,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1294",
+   "on_hand": 6450,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1294",
+   "on_hand": 2151,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1295",
+   "on_hand": 34513,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1295",
+   "on_hand": 11505,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1296",
+   "on_hand": 32588,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1296",
+   "on_hand": 10863,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1297",
+   "on_hand": 2478,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1297",
+   "on_hand": 827,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1298",
+   "on_hand": 29764,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1298",
+   "on_hand": 9922,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1299",
+   "on_hand": 113,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1299",
+   "on_hand": 38,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1300",
+   "on_hand": 5799,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1300",
+   "on_hand": 1934,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1301",
+   "on_hand": 25965,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1301",
+   "on_hand": 8656,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1302",
+   "on_hand": 16455,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1302",
+   "on_hand": 5485,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1303",
+   "on_hand": 33568,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1303",
+   "on_hand": 11190,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1304",
+   "on_hand": 29106,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1304",
+   "on_hand": 9702,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1305",
+   "on_hand": 1542,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1305",
+   "on_hand": 514,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1306",
+   "on_hand": 1648,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1306",
+   "on_hand": 550,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1307",
+   "on_hand": 13500,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1307",
+   "on_hand": 4500,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1308",
+   "on_hand": 24587,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1308",
+   "on_hand": 8196,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1309",
+   "on_hand": 11525,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1309",
+   "on_hand": 3842,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1310",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1310",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1311",
+   "on_hand": 7086,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1311",
+   "on_hand": 2363,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1312",
+   "on_hand": 22871,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1312",
+   "on_hand": 7624,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1313",
+   "on_hand": 8928,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1313",
+   "on_hand": 2976,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1314",
+   "on_hand": 0,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-1314",
+   "on_hand": 0,
+   "warehouse": "HOU-2"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-9001",
+   "on_hand": 2500,
+   "warehouse": "CHI-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-9002",
+   "on_hand": 1200,
+   "warehouse": "PIT-1"
+  },
+  {
+   "allocated": 0,
+   "item_number": "SKU-9003",
+   "on_hand": 30000,
+   "warehouse": "PIT-1"
+  }
+ ]
+}
