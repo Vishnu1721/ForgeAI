@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import os
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from forgeai.api import auth, catalog, ops, quotes
+from forgeai.api import agent, auth, catalog, ops, quotes
 from forgeai.config import ROOT, get_settings
 
 MAX_BODY_BYTES = 3 * 1024 * 1024  # uploads are limited to 2 MiB; allow multipart overhead
@@ -35,10 +36,18 @@ def production_guard() -> None:
         raise RuntimeError("Insecure production configuration: " + "; ".join(problems))
 
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    from forgeai.mcp_server import http_app
+
+    async with http_app.lifespan():
+        yield
+
+
 def create_app() -> FastAPI:
     production_guard()
     app = FastAPI(title="ForgeAI", version="2.1.0", description="Agentic industrial sales automation API. Money values are integer USD cents.",
-                  docs_url=None if get_settings().is_production and os.getenv("FORGE_PUBLIC_DOCS") != "true" else "/docs")
+                  docs_url=None if get_settings().is_production and os.getenv("FORGE_PUBLIC_DOCS") != "true" else "/docs", lifespan=lifespan)
 
     @app.middleware("http")
     async def security_middleware(request: Request, call_next):
@@ -65,6 +74,11 @@ def create_app() -> FastAPI:
     app.include_router(auth.router)
     app.include_router(quotes.router)
     app.include_router(catalog.router)
+    app.include_router(agent.router)
+    from forgeai.mcp_server import http_app
+
+    # Model Context Protocol (streamable HTTP, bearer-authenticated, stateless JSON responses).
+    app.mount("/mcp", http_app, name="mcp")
     # Legacy single-file UI, kept until the Next.js frontend is accepted.
     app.mount("/", StaticFiles(directory=ROOT / "static", html=True), name="ui")
     return app

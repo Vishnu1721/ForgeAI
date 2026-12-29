@@ -82,7 +82,11 @@ def _principal_from_jwt(token: str) -> Principal:
                          token_jti=claims.jti, token_exp=claims.exp)
 
 
-def auth(request: Request, authorization: str = Header("")) -> Principal:
+def resolve_principal(authorization: str) -> Principal:
+    """Authenticate an ``Authorization`` header value (JWT or development demo token) and apply the rate limit.
+
+    Shared by the REST API and the MCP HTTP transport. Raises HTTPException(401/429).
+    """
     ensure_ready()
     if not authorization.startswith("Bearer "):
         raise HTTPException(401, "Invalid token", headers={"WWW-Authenticate": "Bearer"})
@@ -100,6 +104,11 @@ def auth(request: Request, authorization: str = Header("")) -> Principal:
     allowed, retry = rate_limit(f"user:{principal.tenant}:{principal.actor}", int(os.getenv("FORGE_RATE_LIMIT_PER_MINUTE", "600")), 60)
     if not allowed:
         raise HTTPException(429, "Rate limit exceeded", headers={"Retry-After": str(retry)})
+    return principal
+
+
+def auth(request: Request, authorization: str = Header("")) -> Principal:
+    principal = resolve_principal(authorization)
     request.state.principal = principal
     return principal
 
