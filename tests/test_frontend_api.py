@@ -18,7 +18,7 @@ def test_quote_detail_and_workflow_list():
     detail = client.get(f"/api/quotes/{q['id']}", headers=SALES)
     assert detail.status_code == 200
     body = detail.json()
-    assert body['id'] == q['id'] and body['workflow']['status'] == 'completed' and body['created_at']
+    assert body['id'] == q['id'] and body['workflow']['status'] == 'awaiting_approval' and body['workflow']['engine'] == 'langgraph' and body['created_at']
     assert client.get(f"/api/quotes/{q['id']}", headers=OTHER).status_code == 404
     runs = client.get('/api/workflows', headers=SALES)
     assert any(r['id'] == q['id'] and r['items'] == 1 for r in runs.json())

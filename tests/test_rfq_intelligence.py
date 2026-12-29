@@ -276,5 +276,5 @@ def test_unmatched_product_question_and_real_trace():
     assert q["status"] == "clarification"
     assert any("could not uniquely identify 'Unobtainium'" in x for x in q["intelligence"]["questions"])
     nodes = [step["node"] for step in q["agent_trace"]]
-    assert nodes == ["extraction", "catalog_resolution", "pricing", "inventory_validation", "approval_routing"]
+    assert nodes == ["extract", "identify_customer", "match_products", "price_quote", "validate_inventory", "route_and_persist"]
     assert all("duration_ms" in step for step in q["agent_trace"])
