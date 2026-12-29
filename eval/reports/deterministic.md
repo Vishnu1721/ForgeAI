@@ -1,6 +1,6 @@
 # Evaluation report (deterministic mode)
 
-Generated 2026-12-29T21:31:56+00:00 · commit `c69426d` · dataset hashes rfq `009edf4147090811`, rfq_holdout `7d36d5afb5817a70`, assistant `b5d0bec8301631d3` · 319 demo products
+Generated 2026-12-29T21:50:37+00:00 · commit `c653dbd` · dataset hashes rfq `009edf4147090811`, rfq_holdout `7d36d5afb5817a70`, assistant `b5d0bec8301631d3` · 319 demo products
 
 ## RFQ pipeline: development set
 
@@ -21,7 +21,7 @@ Scenarios used while fixing the issues this evaluation found (optimistic).
 | Delivery date accuracy | 100.0% |
 | Approval routing accuracy | 100.0% |
 | Errors | 0 |
-| Latency p50 / p95 / max | 77.1 / 142.9 / 253.5 ms |
+| Latency p50 / p95 / max | 75.7 / 139.8 / 255.4 ms |
 
 ### By category
 
@@ -71,7 +71,7 @@ Written after those fixes and run without further tuning.
 | Delivery date accuracy | 100.0% |
 | Approval routing accuracy | 100.0% |
 | Errors | 0 |
-| Latency p50 / p95 / max | 79.4 / 146.2 / 272.9 ms |
+| Latency p50 / p95 / max | 79.3 / 141.2 / 151.6 ms |
 
 ### By category
 
@@ -111,7 +111,7 @@ Written by the developer of the parser; likely optimistic.
 | Intent accuracy | 100.0% |
 | Slot accuracy (customer, SKU, quantity, quote, lines) | 100.0% |
 | Read-only tool use | 100.0% |
-| Latency p50 / p95 | 5.1 / 188.3 ms |
+| Latency p50 / p95 | 5.3 / 184.9 ms |
 
 ### Failures
 

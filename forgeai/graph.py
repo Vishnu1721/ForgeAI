@@ -172,6 +172,16 @@ def match_products(state: QuoteState) -> dict[str, Any]:
             matched.append({"sku": result["selected"], "quantity": line.quantity, "description": line.description,
                             "specifications": line.specifications})
         else:
+            # The closest product by name may have been rejected for a stated specification (schedule 80 requested, only
+            # schedule 40 stocked). Say so rather than suggesting unrelated products; a human decides, nothing is substituted.
+            conflict = next((r for r in result["rejected"] if r["reason"].startswith("Specification conflict")), None)
+            best = result["candidates"][0]["score"] if result["candidates"] else 0.0
+            if conflict and conflict["score"] >= best:
+                detail = conflict["reason"].removeprefix("Specification conflict: ")
+                issues.append(f"Clarify product: {line.description} (closest product {conflict['name']} differs: {detail})")
+                questions.append(f"We don't stock '{line.description}' as specified. The closest product is '{conflict['name']}' ({detail}). "
+                                 "Would that be acceptable, or must it match the requested specification?")
+                continue
             issues.append(f"Clarify product: {line.description} ({result['reason']})")
             names = [c["product"]["name"] for c in result["candidates"][:2]]
             questions.append(f"We could not uniquely identify '{line.description}'. "

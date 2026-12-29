@@ -307,3 +307,24 @@ def test_rating_specs_conflict_instead_of_substituting():
     pipe = {"id": "P", "name": "PVC pipe schedule 40 25mm", "unit": "m", "specs": {"diameter_mm": 25.0}}
     comp = compatibility(specifications("PVC pipe schedule 80 25mm"), "PVC pipe schedule 80 25mm", pipe)
     assert not comp["verified"] and comp["conflicts"][0]["spec"] == "schedule"
+
+
+def test_spec_conflict_question_names_the_closest_product(monkeypatch):
+    """Requested schedule 80 where only schedule 40 is stocked: ask about that product, never substitute it."""
+    from forgeai import graph
+    from forgeai.extraction import Extraction
+
+    def pipe(sku, name, specs):
+        return {"id": sku, "name": name, "description": name, "unit": "m", "category": "Pipe", "specs": specs, "stock": 500}
+
+    products = [pipe("P-40-50", "Carbon steel pipe schedule 40 50mm", {"diameter_mm": 50.0}),
+                pipe("P-40-25", "Carbon steel pipe schedule 40 25mm", {"diameter_mm": 25.0}),
+                pipe("H-50", "HDPE pipe PE100 50mm", {"diameter_mm": 50.0})]
+    monkeypatch.setattr(graph.s, "tenant_id", lambda session, slug: 1)
+    monkeypatch.setattr(graph.s, "catalog", lambda session, tid: products)
+    monkeypatch.setattr(graph, "make_semantic", lambda *a, **k: None)
+    extraction = deterministic("45 m Carbon steel pipe schedule 80 50mm")
+    out = graph.match_products({"tenant": "demo", "extraction": Extraction.model_dump(extraction), "trace": []})
+    assert out["matched"] == []
+    assert "Carbon steel pipe schedule 40 50mm" in out["questions"][0] and "schedule requested 80 vs catalog 40" in out["questions"][0]
+    assert "HDPE" not in out["questions"][0]
