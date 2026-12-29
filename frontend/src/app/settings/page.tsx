@@ -10,6 +10,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { useIntegrations, useMe } from "@/lib/queries";
 import { titleCase } from "@/lib/format";
 import { UserAdmin } from "@/components/user-admin";
+import { McpConsole } from "@/components/mcp-console";
 
 export default function SettingsPage() {
   const me = useMe();
@@ -44,6 +45,9 @@ export default function SettingsPage() {
             <UserAdmin />
           </Section>
         )}
+        <Section title="Agent tools (MCP)" description="Tools discovered from the ForgeAI MCP server and invoked through the MCP client with your permissions." className="lg:col-span-2">
+          <McpConsole />
+        </Section>
         <Section title="Integrations" description="Connectors report their actual mode. Simulated connectors do not contact external systems." className="lg:col-span-2">
           <QueryState query={integrations}>
             {(data) => (

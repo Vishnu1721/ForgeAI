@@ -197,3 +197,19 @@ test("LangGraph run pauses for manager approval and resumes on approval", async 
   await page.getByRole("row").filter({ hasText: "Completed" }).first().click();
   await expect(page.getByText("Apply Decision", { exact: true })).toBeVisible();
 });
+
+test("MCP tool console: discovery, permitted call and forbidden call", async ({ page }) => {
+  await signIn(page, /Demo tenant · Sales representative/);
+  await page.getByRole("link", { name: "Settings & integrations" }).click();
+  const tools = page.getByLabel("Discovered MCP tools");
+  await expect(tools.getByText("create_rfq_draft")).toBeVisible();
+  await expect(tools.getByRole("listitem").filter({ hasText: "list_pending_approvals" })).toContainText("not permitted");
+  await page.getByRole("button", { name: "Call over MCP" }).click();
+  await expect(page.getByText(/^Success · /)).toBeVisible();
+  await expect(page.locator("pre").filter({ hasText: "SKU-002" })).toBeVisible();
+
+  await page.getByRole("combobox", { name: "Tool" }).click();
+  await page.getByRole("option", { name: "list_pending_approvals" }).click();
+  await page.getByRole("button", { name: "Call over MCP" }).click();
+  await expect(page.getByText(/Error: Forbidden: list_pending_approvals requires permission quote:approve/)).toBeVisible();
+});
