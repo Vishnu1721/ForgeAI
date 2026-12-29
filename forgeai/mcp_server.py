@@ -9,7 +9,7 @@ from mcp.server.fastmcp import FastMCP
 from forgeai import services as s
 from forgeai.api.deps import ensure_ready
 from forgeai.db import session_scope
-from forgeai.matching import rank
+from forgeai.search import hybrid_search, make_semantic
 from forgeai.pricing import price
 
 server = FastMCP("ForgeAI")
@@ -21,8 +21,10 @@ def search_catalog(description: str, unit: str):
     """Find compatible catalog products; suggestions require verification."""
     ensure_ready()
     with session_scope() as session:
-        products = s.catalog(session, s.tenant_id(session, TENANT))
-    return rank(description, unit, products)[:5]
+        tid = s.tenant_id(session, TENANT)
+        products = s.catalog(session, tid)
+    result = hybrid_search(description, unit, products, make_semantic(products, session_scope, tid), limit=5)
+    return s.visible(result, False)
 
 
 @server.tool()

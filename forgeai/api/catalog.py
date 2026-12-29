@@ -8,9 +8,9 @@ from sqlalchemy import select
 from forgeai import cache
 from forgeai import models as m
 from forgeai import services as s
-from forgeai.api.deps import ListParams, Principal, auth, can_view_cost, list_params, require, require_manager
+from forgeai.api.deps import ListParams, Principal, auth, can_view_cost, list_params, require
 from forgeai.db import session_scope
-from forgeai.matching import rank
+from forgeai.search import hybrid_search, make_semantic
 from forgeai.pricing import PricingPolicy, price
 
 router = APIRouter(prefix="/api")
@@ -77,14 +77,29 @@ def customers(response: Response, p: Principal = Depends(auth), lp: ListParams =
         return [s.customer_dict(c) for c in rows]
 
 
+def _search(tid: int, description: str, unit: str, limit: int = 10) -> dict:
+    with session_scope() as session:
+        products = s.catalog(session, tid)
+    key = cache.tenant_key(tid, "hybrid-search", description.casefold(), unit.casefold(), str(limit))
+    return cache.cached(key, lambda: hybrid_search(description, unit, products, make_semantic(products, session_scope, tid), limit=limit), ttl=120)
+
+
 @router.get("/catalog/search")
 def catalog_search(description: str = Query(..., min_length=1, max_length=300), unit: str = Query(..., min_length=1, max_length=16),
                    p: Principal = Depends(auth)):
+    """Compatible candidates only (legacy shape: list of {product, score, method, ...})."""
     with session_scope() as session:
         tid = s.tenant_id(session, p.tenant)
-        key = cache.tenant_key(tid, "search", description.casefold(), unit.casefold())
-        result = cache.cached(key, lambda: rank(description, unit, s.catalog(session, tid))[:10], ttl=120)
-        return s.visible(result, can_view_cost(p))
+    return s.visible(_search(tid, description, unit)["candidates"], can_view_cost(p))
+
+
+@router.get("/search/products")
+def product_search(q: str = Query(..., min_length=1, max_length=300), unit: str = Query(..., min_length=1, max_length=16),
+                   limit: int = Query(10, ge=1, le=25), p: Principal = Depends(auth)):
+    """Explainable hybrid search: per-signal scores, specification checks, rejections and the selection decision."""
+    with session_scope() as session:
+        tid = s.tenant_id(session, p.tenant)
+    return s.visible(_search(tid, q, unit, limit), can_view_cost(p))
 
 
 @router.get("/pricing/policy")
@@ -116,12 +131,15 @@ def recommendations(description: str = Query(..., min_length=1, max_length=300),
         products = s.catalog(session, tid)
         customer = s.customer_dict(s.get_customer(session, tid, customer_id))
         policy = s.pricing_policy(session, tid)
+    found = hybrid_search(description, unit, products, make_semantic(products, session_scope, tid), limit=5)
     result = []
-    for candidate in rank(description, unit, products)[:5]:
+    for candidate in found["candidates"]:
         prod = candidate["product"]
-        result.append(dict(sku=prod["id"], name=prod["name"], score=candidate["score"], available=prod["stock"] >= quantity, stock=prod["stock"],
-                           estimate=price(prod, quantity, customer, policy), requires_specification_review=True))
-    return s.visible({"recommendations": result, "warning": "Suggestions are not approved substitutes or binding quotations"}, can_view_cost(p))
+        result.append(dict(sku=prod["id"], name=prod["name"], score=candidate["score"], method=candidate["method"], available=prod["stock"] >= quantity,
+                           stock=prod["stock"], estimate=price(prod, quantity, customer, policy), verified=candidate["compatibility"]["verified"],
+                           explanation=candidate["explanation"], requires_specification_review=not candidate["compatibility"]["verified"]))
+    return s.visible({"recommendations": result, "rejected": found["rejected"], "decision": found["decision"], "reason": found["reason"],
+                      "corrections": found["corrections"], "warning": "Suggestions are not approved substitutes or binding quotations"}, can_view_cost(p))
 
 
 @router.get("/guidance/{sku}")

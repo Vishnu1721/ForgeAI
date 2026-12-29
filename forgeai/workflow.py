@@ -21,6 +21,7 @@ from forgeai.agents import orchestrate
 from forgeai.db import session_scope
 from forgeai.extraction import Extraction, extract_request
 from forgeai.intelligence import customer_directory, find_duplicate, identify_customer
+from forgeai.search import make_semantic
 
 LEASE_SECONDS = 300
 QUOTE_VALIDITY_DAYS = 30
@@ -106,7 +107,8 @@ def process_rfq(tenant: str, request: dict[str, Any], actor: str | None = None, 
                 extracted.warnings.append(f"Repeat of RFQ {duplicate.get('quote_number') or duplicate['rfq_id']} confirmed as intentional by {actor}")
                 duplicate = None
         quote = orchestrate(extracted, mode, code, request["text"], customer, products, policy,
-                            {"customer_identification": identification, "duplicate_of": duplicate})
+                            {"customer_identification": identification, "duplicate_of": duplicate,
+                             "semantic": make_semantic(products, session_scope, tid)})
     except HTTPException as exc:
         if exc.status_code == 422:
             _release(rid, owner, "needs_customer", "customer not identified")
