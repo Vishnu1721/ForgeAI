@@ -18,6 +18,7 @@ from forgeai.connectors import DatabaseERP
 from forgeai.db import session_scope
 from forgeai.pricing import price
 from forgeai.quote_email import compose
+from forgeai import graph
 from forgeai.workflow import process_rfq
 
 router = APIRouter(prefix="/api")
@@ -77,7 +78,9 @@ def quote_detail(quote_id: str = QuoteId(), p: Principal = Depends(auth)):
         q = s.get_quote(session, tid, quote_id)
         run = session.get(m.WorkflowRun, quote_id)
         d = s.quote_dict(q, can_view_cost(p))
-        d["workflow"] = {"status": run.status, "attempts": run.attempts, "mode": (run.state or {}).get("mode")} if run and run.tenant_id == tid else None
+        d["agent_trace"] = s.live_trace(session, q)
+        d["workflow"] = {"status": run.status, "attempts": run.attempts, "mode": (run.state or {}).get("mode"), "engine": run.engine} \
+            if run and run.tenant_id == tid else None
         return d
 
 
@@ -102,8 +105,50 @@ def _prices_current(session, tid: int, q: m.Quote) -> bool:
     return True
 
 
+def _authorize_decision(q: m.Quote, action: str, p: Principal) -> None:
+    """Deterministic authorization for approve/reject; the graph never makes this decision."""
+    if action == "approve":
+        if not p.can("quote:review"):
+            raise HTTPException(403, "Missing permission: quote:review")
+        if q.status == "approval":
+            if not p.can("quote:approve"):
+                raise HTTPException(403, "Manager required")
+            if q.created_by and q.created_by == p.actor:
+                raise HTTPException(403, "Four-eyes rule: you cannot approve a quotation you submitted")
+
+
+def _graph_decision(quote_id: str, action: str, p: Principal):
+    """Resume a paused LangGraph run with a signed human grant. Returns None when the quote isn't graph-managed."""
+    with session_scope() as session:
+        tid = s.tenant_id(session, p.tenant)
+        q = s.get_quote(session, tid, quote_id)
+        if q.status not in ("approval", "review") or not (q.intelligence or {}).get("graph"):
+            return None
+        _authorize_decision(q, action, p)
+    if not graph.pending_interrupt(quote_id):
+        return None
+    try:
+        graph.resume(quote_id, graph.mint_grant(quote_id, action, p.actor, p.role))
+    except PermissionError as exc:
+        raise HTTPException(403, str(exc)) from exc
+    with session_scope() as session:
+        tid = s.tenant_id(session, p.tenant)
+        run = session.get(m.WorkflowRun, quote_id)
+        if run is not None and run.tenant_id == tid:
+            run.status = "completed"
+        q = s.get_quote(session, tid, quote_id)
+        cache.bump(tid)
+        d = s.quote_dict(q, can_view_cost(p))
+        d["agent_trace"] = s.live_trace(session, q)
+        return d
+
+
 @router.post("/quotes/{quote_id}/{action}")
 def transition(action: str = Path(..., pattern=r"^(approve|send|accept|reject)$"), quote_id: str = QuoteId(), p: Principal = Depends(auth)):
+    if action in ("approve", "reject"):
+        result = _graph_decision(quote_id, action, p)
+        if result is not None:
+            return result
     try:
         with session_scope() as session:
             tid = s.tenant_id(session, p.tenant)
@@ -111,13 +156,8 @@ def transition(action: str = Path(..., pattern=r"^(approve|send|accept|reject)$"
             status = q.status
             now = datetime.now(timezone.utc)
             if action == "approve" and status in ("approval", "review"):
-                if not p.can("quote:review"):
-                    raise HTTPException(403, "Missing permission: quote:review")
+                _authorize_decision(q, action, p)
                 if status == "approval":
-                    if not p.can("quote:approve"):
-                        raise HTTPException(403, "Manager required")
-                    if q.created_by and q.created_by == p.actor:
-                        raise HTTPException(403, "Four-eyes rule: you cannot approve a quotation you submitted")
                     approval = session.scalars(select(m.Approval).where(m.Approval.quote_id == q.id, m.Approval.decision.is_(None))).first()
                     if approval:
                         approval.decision, approval.decided_by, approval.decided_at = "approved", p.actor, now
@@ -191,6 +231,12 @@ def workflows(response: Response, p: Principal = Depends(auth), lp: ListParams =
         return [_run_dict(r) for r in rows]
 
 
+@router.get("/workflows/graph")
+def workflow_graph(p: Principal = Depends(auth)):
+    """The compiled RFQ graph as Mermaid (for documentation and the workflow monitor)."""
+    return {"version": graph.GRAPH_VERSION, "mermaid": graph.mermaid()}
+
+
 @router.get("/workflows/{run_id}")
 def workflow_status(run_id: str = QuoteId(), p: Principal = Depends(auth)):
     with session_scope() as session:
@@ -198,4 +244,12 @@ def workflow_status(run_id: str = QuoteId(), p: Principal = Depends(auth)):
         run = session.get(m.WorkflowRun, run_id)
         if run is None or run.tenant_id != tid:
             raise HTTPException(404, "workflows record not found")
-        return _run_dict(run)
+        d = _run_dict(run)
+        d["steps"] = [{"attempt": x.attempt, "seq": x.seq, "node": x.node, "status": x.status, "duration_ms": x.duration_ms,
+                       "summary": x.summary, "tool_calls": x.tool_calls, "started_at": s.ts(x.started_at)}
+                      for x in session.scalars(select(m.AgentStep).where(m.AgentStep.run_id == run_id, m.AgentStep.tenant_id == tid)
+                                               .order_by(m.AgentStep.attempt, m.AgentStep.seq))]
+    if d["engine"] == "langgraph":
+        d["pending"] = graph.pending_interrupt(run_id)
+        d["checkpoints"] = graph.history(run_id, limit=30)
+    return d

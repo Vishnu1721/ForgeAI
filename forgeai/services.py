@@ -266,6 +266,16 @@ def strip_cost(obj: Any) -> Any:
     return obj
 
 
+def live_trace(session: Session, q: m.Quote) -> list[dict[str, Any]]:
+    """Recorded node executions for a quote's workflow run (falls back to the stored snapshot)."""
+    steps = session.scalars(select(m.AgentStep).where(m.AgentStep.run_id == q.id, m.AgentStep.tenant_id == q.tenant_id)
+                            .order_by(m.AgentStep.attempt, m.AgentStep.seq)).all()
+    if not steps:
+        return list(q.agent_trace or [])
+    return [{"node": x.node, "status": x.status, "duration_ms": x.duration_ms, "summary": x.summary, "tool_calls": x.tool_calls,
+             "attempt": x.attempt, "started_at": ts(x.started_at)} for x in steps]
+
+
 def visible(obj: Any, can_view_cost: bool) -> Any:
     return obj if can_view_cost else strip_cost(obj)
 
