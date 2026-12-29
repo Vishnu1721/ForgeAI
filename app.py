@@ -2,7 +2,7 @@ import time
 import os, sqlite3, json, re, uuid, hmac, hashlib, urllib.request, difflib
 from decimal import Decimal, ROUND_HALF_UP
 from contextlib import contextmanager
-from fastapi import FastAPI, Depends, HTTPException, Header, UploadFile, File
+from fastapi import FastAPI, Depends, HTTPException, Header, UploadFile, File, Query, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from pathlib import Path
@@ -52,7 +52,7 @@ def pricing_policy(c,t):
     return PricingPolicy.model_validate_json(row[0]) if row else PricingPolicy()
 
 def uid(): return uuid.uuid4().hex[:16]
-def audit(c,t,action,record): put(c,'audit',t,uid(),dict(action=action,record=record))
+def audit(c,t,action,record,actor=None): put(c,'audit',t,uid(),dict(action=action,record=record,actor=actor,created_at=time.time()))
 init()
 def auth(authorization:str=Header('')):
     tokens={os.getenv('SALES_TOKEN','demo-sales'):('demo','sales'),os.getenv('MANAGER_TOKEN','demo-manager'):('demo','manager'),os.getenv('OTHER_TOKEN','other-sales'):('other','sales')}
@@ -112,7 +112,7 @@ def rfq(body:RFQ,a=Depends(auth)):
         existing=c.execute('SELECT data FROM quotes WHERE tenant=? AND id=?',(t,id)).fetchone()
         if existing: raise HTTPException(409,'Concurrent request; retry')
         if get(c,'workflows',t,id).get('owner')!=state['owner']: raise HTTPException(409,'Workflow lease lost')
-        put(c,'inbox',t,id,body.model_dump()); put(c,'quotes',t,id,q); audit(c,t,'draft',id)
+        q['created_at']=time.time(); put(c,'inbox',t,id,dict(**body.model_dump(),created_at=q['created_at'],status=q['status'])); put(c,'quotes',t,id,q); audit(c,t,'draft',id,a[1])
         state['status']='completed'; state['lease_until']=0; put(c,'workflows',t,id,state)
     return dict(id=id,**q)
 @app.get('/api/workflows/{id}')
@@ -135,7 +135,7 @@ def update_policy(policy:PricingPolicy,a=Depends(auth)):
     if policy.minimum_margin>policy.target_margin: raise HTTPException(422,'Minimum exceeds target margin')
     with db() as c:
         put(c,'settings',a[0],'pricing',policy.model_dump())
-        audit(c,a[0],'pricing_policy_change','pricing')
+        audit(c,a[0],'pricing_policy_change','pricing',a[1])
     return policy
 
 @app.get('/api/catalog/search')
@@ -149,10 +149,41 @@ def analytics_summary(a=Depends(auth)):
     with db() as c:
         return summarize(rows(c,'quotes',a[0]))
 
+@app.get('/api/me')
+def me(a=Depends(auth)):
+    return {"tenant":a[0],"role":a[1]}
+
+@app.get('/api/quotes/{id}')
+def quote_detail(id:str,a=Depends(auth)):
+    with db() as c:
+        q=get(c,'quotes',a[0],id)
+        wf=c.execute('SELECT data FROM workflows WHERE tenant=? AND id=?',(a[0],id)).fetchone()
+    return dict(id=id,**q,workflow={k:v for k,v in json.loads(wf[0]).items() if k in ('status','attempts','mode')} if wf else None)
+
+@app.get('/api/workflows')
+def workflow_list(response:Response,a=Depends(auth),q:str='',status:str='',sort:str='',page:int=Query(1,ge=1),page_size:int=Query(1000,ge=1,le=1000)):
+    with db() as c:
+        data=[dict(id=r['id'],status=r.get('status'),attempts=r.get('attempts',0),mode=r.get('mode'),customer=r.get('request',{}).get('customer'),items=len(r.get('extraction',{}).get('items',[]))) for r in rows(c,'workflows',a[0])]
+    return paginate(data,response,q,status,sort,page,page_size)
+
+def paginate(data,response,q='',status='',sort='',page=1,page_size=1000):
+    """Server-side search, status filter, sort and pagination. Total count is returned in X-Total-Count."""
+    if q:
+        needle=q.casefold()[:200]
+        data=[r for r in data if needle in json.dumps(r,default=str).casefold()]
+    if status:
+        data=[r for r in data if r.get('status')==status]
+    if sort:
+        key=sort.lstrip('-')
+        data=sorted(data,key=lambda r:(r.get(key) is None,r.get(key) if not isinstance(r.get(key),(dict,list)) else str(r.get(key))),reverse=sort.startswith('-'))
+    response.headers['X-Total-Count']=str(len(data))
+    return data[(page-1)*page_size:page*page_size]
+
 @app.get('/api/{table}')
-def listing(table:str,a=Depends(auth)):
+def listing(table:str,response:Response,a=Depends(auth),q:str=Query('',max_length=200),status:str=Query('',max_length=40),sort:str=Query('',max_length=40,pattern=r'^-?[a-z_]*$'),page:int=Query(1,ge=1),page_size:int=Query(1000,ge=1,le=1000)):
     if table not in ['products','customers','quotes','audit','orders','inbox','outbox']: raise HTTPException(404)
-    with db() as c: return rows(c,table,a[0])
+    with db() as c: data=rows(c,table,a[0])
+    return paginate(data,response,q,status,sort,page,page_size)
 @app.get('/api/quotes/{id}/email')
 def email_preview(id:str,a=Depends(auth)):
     with db() as c:
@@ -172,19 +203,19 @@ def transition(id:str,action:str,a=Depends(auth)):
             for i in q['items']:
                 p=erp(c,t).product(i['sku']); customer=crm(c,t).account(q['customer'])
                 if any(price(dict(id=i['sku'],**p),i['quantity'],customer,pricing_policy(c,t)).get(k)!=v for k,v in i.items()): raise HTTPException(409,'Price changed; create new quote')
-            q['status']='sent'; put(c,'outbox',t,id,dict(customer=q['customer'],quote=q,delivery='simulated',message=compose(id,q,crm(c,t).account(q['customer']))))
+            q['status']='sent'; put(c,'outbox',t,id,dict(customer=q['customer'],quote=q,delivery='simulated',created_at=time.time(),message=compose(id,q,crm(c,t).account(q['customer']))))
         elif action=='accept' and status=='sent':
             erp(c,t).reserve(id,q['items'],q['total'])
             q['status']='ordered'
         elif action=='reject' and status in ['review','approval','approved']: q['status']='rejected'
         else: raise HTTPException(409,'Invalid state transition')
-        put(c,'quotes',t,id,q); audit(c,t,action,id); return q
+        q['updated_at']=time.time(); put(c,'quotes',t,id,q); audit(c,t,action,id,role); return dict(id=id,**q)
 class Cost(BaseModel): cost:int=Field(gt=0)
 @app.post('/api/products/{sku}/cost')
 def change_cost(sku:str,b:Cost,a=Depends(auth)):
     if a[1]!='manager': raise HTTPException(403)
     with db() as c:
-        p=get(c,'products',a[0],sku); old=p['cost']; p['cost']=b.cost; put(c,'products',a[0],sku,p); audit(c,a[0],'cost_change',sku)
+        p=get(c,'products',a[0],sku); old=p['cost']; p['cost']=b.cost; put(c,'products',a[0],sku,p); audit(c,a[0],'cost_change',sku,a[1])
         return dict(old=old,new=b.cost,recommended_unit_price=round(b.cost/(1-pricing_policy(c,a[0]).target_margin/100)),affected_quotes=[q['id'] for q in rows(c,'quotes',a[0]) if any(i['sku']==sku for i in q['items'])])
 @app.get('/api/selling/recommendations')
 def recommendations(description:str,unit:str,customer_id:str,quantity:int=1,a=Depends(auth)):

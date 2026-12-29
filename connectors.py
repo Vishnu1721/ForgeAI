@@ -28,7 +28,7 @@ class SQLiteERP:
                 raise HTTPException(409,"Insufficient inventory")
             product["stock"]-=qty
             self.put(self.c,"products",self.tenant,sku,product)
-        self.put(self.c,"orders",self.tenant,quote_id,dict(quote_id=quote_id,total=total,status="reserved"))
+        self.put(self.c,"orders",self.tenant,quote_id,dict(quote_id=quote_id,total=total,status="reserved",created_at=__import__("time").time()))
 
 class SQLiteCRM:
     def __init__(self,connection,tenant,get,rows):
