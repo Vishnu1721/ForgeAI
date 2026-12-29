@@ -101,7 +101,7 @@ def test_access_log_is_structured_and_correlated(captured):
 
 
 def test_secrets_are_redacted_in_messages_extras_and_tracebacks(captured):
-    jwt = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U"
+    jwt = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U"  # gitleaks:allow (sample token)
     log = logging.getLogger("forgeai.test")
     log.info("calling with Bearer abcdef123456 and %s, key sk-proj-ABCDEFGHIJKLMNOPQRST, db postgresql://forgeai:hunter2@db:5432/x", jwt,
              extra={"password": "hunter2", "headers": {"Authorization": "Bearer zzz999888", "accept": "json"}, "api_key": "k-1",

@@ -1,0 +1,19 @@
+# Weekly dependency update PRs (grouped to keep the noise down). Security updates are also raised as they appear.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule: {interval: weekly}
+    groups:
+      python: {patterns: ["*"], update-types: [minor, patch]}
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: {interval: weekly}
+    groups:
+      npm: {patterns: ["*"], update-types: [minor, patch]}
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+  - package-ecosystem: docker
+    directories: [/, /frontend]
+    schedule: {interval: monthly}
