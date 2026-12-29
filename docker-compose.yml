@@ -1,12 +1,72 @@
-# Local infrastructure. `docker compose up -d db redis` for development dependencies;
-# `docker compose up --build` for API + PostgreSQL (pgvector) + Redis.
-# `docker compose --profile full up --build` adds the Temporal dev server (UI on :8233), the fulfillment worker and the
-# mock ERP/CRM services (local stand-ins). Point the API at them with FORGE_ERP_URL=http://mock-erp:8101 and
-# FORGE_CRM_URL=http://mock-crm:8102 in .env. Mailpit (local SMTP capture, UI on :8025) receives quotation emails
-# when FORGE_EMAIL_MODE=smtp and FORGE_SMTP_HOST=mailpit; nothing is ever sent to real recipients.
+# ForgeAI local stack. One command: ./scripts/start.sh [lite|full] (see docs/DEPLOYMENT.md).
+#
+#   lite  API (SQLite, in-process cache, inline workflow engine, simulated ERP/CRM/email) + web UI.        ~0.2 GB RAM
+#   full  PostgreSQL (pgvector) + Redis + API + web + Temporal + fulfillment worker + mock ERP/CRM + Mailpit. ~0.6 GB RAM
+#   observability (add to either) Jaeger (:16686) + Prometheus (:9090); set OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318
+#
+# Web UI http://localhost:3000 · API http://localhost:8000 · everything binds to 127.0.0.1 only.
+# The mock ERP/CRM are local stand-ins, not vendor systems; Mailpit captures email, nothing reaches real recipients.
+# Development dependencies only: `docker compose up -d db redis` (explicitly named services start regardless of profile).
 name: forgeai
+
+x-api-common: &api-common
+  build: .
+  ports: ["127.0.0.1:${FORGE_API_PORT:-8000}:8000"]
+  networks:
+    default:
+      aliases: [api]
+  restart: unless-stopped
+  # /readyz applies migrations and the seed on first call, so "healthy" means ready (the worker depends on it).
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=120).status == 200 else 1)"]
+    interval: 10s
+    timeout: 130s
+    start_period: 180s
+    start_interval: 3s
+    retries: 3
+
+x-api-env: &api-env
+  FORGE_ENV: ${FORGE_ENV:-development}
+  FORGE_SEED: ${FORGE_SEED:-demo}
+  FORGE_DEMO_AUTH: ${FORGE_DEMO_AUTH:-true}
+  FORGE_SEED_PASSWORD: ${FORGE_SEED_PASSWORD:-}
+  JWT_SECRET: ${JWT_SECRET:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+  FORGE_LOG_FORMAT: ${FORGE_LOG_FORMAT:-json}
+  FORGE_LOG_LEVEL: ${FORGE_LOG_LEVEL:-INFO}
+  FORGE_METRICS_TOKEN: ${FORGE_METRICS_TOKEN:-}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+  OTEL_SERVICE_NAME: forgeai-api
+
+x-pg-url: &pg-url postgresql://${POSTGRES_USER:-forgeai}:${POSTGRES_PASSWORD:-forgeai-local-only}@db:5432/${POSTGRES_DB:-forgeai}
+
 services:
+  # ------------------------------------------------------------------ lite
+  api-lite:
+    <<: *api-common
+    profiles: [lite]
+    environment:
+      <<: *api-env
+      FORGE_DB: /data/forgeai.db
+      FORGE_EMAIL_MODE: simulated
+    volumes: [litedata:/data]
+
+  # ------------------------------------------------------------------ shared
+  web:
+    profiles: [lite, full]
+    build: ./frontend
+    environment:
+      FORGE_API_URL: http://api:8000
+    ports: ["127.0.0.1:${FORGE_WEB_PORT:-3000}:3000"]
+    depends_on:
+      api-lite: {condition: service_healthy, required: false}
+      api: {condition: service_healthy, required: false}
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------ full
   db:
+    profiles: [full]
     image: pgvector/pgvector:pg17
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-forgeai}
@@ -18,7 +78,9 @@ services:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       retries: 20
+    restart: unless-stopped
   redis:
+    profiles: [full]
     image: redis:7-alpine
     command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
     ports: ["127.0.0.1:6379:6379"]
@@ -26,54 +88,66 @@ services:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       retries: 20
+    restart: unless-stopped
   api:
-    build: .
+    <<: *api-common
+    profiles: [full]
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-forgeai}:${POSTGRES_PASSWORD:-forgeai-local-only}@db:5432/${POSTGRES_DB:-forgeai}
+      <<: *api-env
+      DATABASE_URL: *pg-url
       REDIS_URL: redis://redis:6379/0
-      FORGE_SEED: ${FORGE_SEED:-demo}
-      TEMPORAL_ADDRESS: ${TEMPORAL_ADDRESS:-}
-      FORGE_ERP_URL: ${FORGE_ERP_URL:-}
-      FORGE_ERP_API_KEY: ${FORGE_ERP_API_KEY:-}
-      FORGE_CRM_URL: ${FORGE_CRM_URL:-}
-      FORGE_CRM_API_KEY: ${FORGE_CRM_API_KEY:-}
-      FORGE_EMAIL_MODE: ${FORGE_EMAIL_MODE:-simulated}
-      FORGE_SMTP_HOST: ${FORGE_SMTP_HOST:-mailpit}
-      FORGE_SMTP_PORT: ${FORGE_SMTP_PORT:-1025}
-      FORGE_LOG_FORMAT: ${FORGE_LOG_FORMAT:-json}
-      FORGE_METRICS_TOKEN: ${FORGE_METRICS_TOKEN:-}
-      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
-      OTEL_SERVICE_NAME: forgeai-api
-    ports: ["127.0.0.1:8000:8000"]
+      TEMPORAL_ADDRESS: ${TEMPORAL_ADDRESS:-temporal:7233}
+      FORGE_ERP_URL: ${FORGE_ERP_URL:-http://mock-erp:8101}
+      FORGE_ERP_API_KEY: ${FORGE_ERP_API_KEY:-mock-erp-dev-key}
+      FORGE_CRM_URL: ${FORGE_CRM_URL:-http://mock-crm:8102}
+      FORGE_CRM_API_KEY: ${FORGE_CRM_API_KEY:-mock-crm-dev-key}
+      FORGE_EMAIL_MODE: ${FORGE_EMAIL_MODE:-smtp}
+      FORGE_SMTP_HOST: mailpit
+      FORGE_SMTP_PORT: "1025"
     depends_on:
       db: {condition: service_healthy}
       redis: {condition: service_healthy}
-  temporal:
-    profiles: [full]
-    image: temporalio/temporal:1.11.0
-    command: ["server", "start-dev", "--ip", "0.0.0.0", "--db-filename", "/data/temporal.db", "--log-level", "warn"]
-    ports: ["127.0.0.1:7233:7233", "127.0.0.1:8233:8233"]
-    volumes: [temporal:/data]
-    healthcheck:
-      test: ["CMD", "temporal", "operator", "cluster", "health", "--address", "127.0.0.1:7233"]
-      interval: 5s
-      retries: 30
+      temporal: {condition: service_healthy}
+      mock-erp: {condition: service_healthy}
+      mock-crm: {condition: service_healthy}
+      mailpit: {condition: service_started}
   worker:
     profiles: [full]
     build: .
     command: ["python", "-m", "forgeai.fulfillment.worker"]
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-forgeai}:${POSTGRES_PASSWORD:-forgeai-local-only}@db:5432/${POSTGRES_DB:-forgeai}
+      DATABASE_URL: *pg-url
       REDIS_URL: redis://redis:6379/0
       TEMPORAL_ADDRESS: temporal:7233
       FORGE_AUTO_MIGRATE: "false"
       FORGE_SEED: none
+      FORGE_EMBED_ON_STARTUP: "false"
+      FORGE_EMAIL_MODE: ${FORGE_EMAIL_MODE:-smtp}
+      FORGE_SMTP_HOST: mailpit
+      FORGE_SMTP_PORT: "1025"
       FORGE_LOG_FORMAT: ${FORGE_LOG_FORMAT:-json}
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
       OTEL_SERVICE_NAME: forgeai-worker
+    healthcheck:  # the image's default checks the API port; the worker only needs its Temporal connection
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('temporal', 7233), timeout=3).close()"]
+      interval: 15s
+      start_period: 20s
+      retries: 3
     depends_on:
-      db: {condition: service_healthy}
+      api: {condition: service_healthy}  # the API applies migrations first
       temporal: {condition: service_healthy}
+    restart: unless-stopped
+  temporal:
+    profiles: [full]
+    image: temporalio/temporal:1.11.0
+    command: ["server", "start-dev", "--ip", "0.0.0.0", "--db-filename", "/home/temporal/temporal.db", "--log-level", "warn"]
+    ports: ["127.0.0.1:7233:7233", "127.0.0.1:8233:8233"]
+    volumes: [temporal:/home/temporal]
+    healthcheck:
+      test: ["CMD", "temporal", "operator", "cluster", "health", "--address", "127.0.0.1:7233"]
+      interval: 5s
+      retries: 30
+    restart: unless-stopped
   mock-erp:
     profiles: [full]
     build: .
@@ -87,6 +161,7 @@ services:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8101/health', timeout=3)"]
       interval: 10s
       retries: 10
+    restart: unless-stopped
   mock-crm:
     profiles: [full]
     build: .
@@ -100,6 +175,7 @@ services:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8102/health', timeout=3)"]
       interval: 10s
       retries: 10
+    restart: unless-stopped
   mailpit:
     profiles: [full]
     image: axllent/mailpit:v1.35.1
@@ -108,8 +184,9 @@ services:
       MP_SMTP_AUTH_ACCEPT_ANY: "true"
       MP_SMTP_AUTH_ALLOW_INSECURE: "true"
     ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
-  # --- observability profile: traces (Jaeger UI :16686) and metrics (Prometheus :9090) ---
-  # Start with: OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318 docker compose --profile observability up -d
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------ observability
   jaeger:
     profiles: [observability]
     image: jaegertracing/jaeger:2.23.0
@@ -120,8 +197,9 @@ services:
     command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=2d"]
     volumes: ["./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
     ports: ["127.0.0.1:9090:9090"]
-    depends_on: [api]
+
 volumes:
+  litedata:
   mockdata:
   temporal:
   pgdata:
