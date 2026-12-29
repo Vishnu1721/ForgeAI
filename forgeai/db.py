@@ -9,7 +9,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 from typing import Iterator
 
-from sqlalchemy import JSON, create_engine, event
+from sqlalchemy import Float, JSON, create_engine, event
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 from sqlalchemy.types import TypeDecorator
@@ -28,6 +28,14 @@ class EmbeddingVector(TypeDecorator):
 
     impl = JSON
     cache_ok = True
+
+    class comparator_factory(TypeDecorator.Comparator):
+        """Expose pgvector's cosine distance operator (PostgreSQL only)."""
+
+        def cosine_distance(self, other):
+            from sqlalchemy import type_coerce
+
+            return self.op("<=>", return_type=Float)(type_coerce(other, self.type))
 
     def __init__(self, dimensions: int = EMBEDDING_DIMENSIONS):
         super().__init__()

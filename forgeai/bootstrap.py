@@ -31,6 +31,7 @@ def init_database() -> None:
         migrate()
     profile = settings.forge_seed.lower()
     if profile == "none":
+        index_embeddings()
         return
     from forgeai import models as m
     from forgeai.seed import seed
@@ -46,3 +47,20 @@ def init_database() -> None:
         with session_scope() as session:  # databases created before users existed
             if session.scalar(select(m.User.id).limit(1)) is None:
                 seed_users(session)
+    index_embeddings()
+
+
+def index_embeddings() -> None:
+    """Embed new/changed products (content-hash incremental). Best effort: search falls back to lexical signals."""
+    import os
+
+    if os.getenv("FORGE_EMBED_ON_STARTUP", "true").lower() in ("0", "false", "no"):
+        return
+    from forgeai.embeddings import index_all
+
+    try:
+        with session_scope() as session:
+            stats = index_all(session)
+        log.info("Embedding index: %s", stats)
+    except Exception as exc:
+        log.warning("Embedding indexing skipped: %s", type(exc).__name__)
