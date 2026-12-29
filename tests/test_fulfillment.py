@@ -255,6 +255,7 @@ def test_temporal_customer_rejection_signal(temporal):
 
 def test_temporal_quote_expires_with_time_skipping():
     ensure_ready()
+    previous = engine_mod._override  # restore whatever engine an enclosing fixture installed
     harness = TemporalHarness().start(time_skipping=True)
     try:
         engine_mod.set_engine(InlineEngine())
@@ -273,16 +274,41 @@ def test_temporal_quote_expires_with_time_skipping():
         assert result["history"] == ["sending", "awaiting_customer", "expired"]
         assert counts(qid)[3] == "expired" and counts(qid)[0] == 1  # no second quotation email
     finally:
-        engine_mod.set_engine(None)
+        engine_mod.set_engine(previous)
         harness.stop()
 
 
 def test_temporal_concurrent_acceptance_has_one_winner(temporal):
     qid = approved_quote()
     _, _, stock_before, _ = counts(qid)
-    client.post(f"/api/quotes/{qid}/send", headers=SALES)
+    assert client.post(f"/api/quotes/{qid}/send", headers=SALES).json()["fulfillment"]["engine"] == "temporal"
     with ThreadPoolExecutor(max_workers=4) as pool:
         codes = sorted(pool.map(lambda _: client.post(f"/api/quotes/{qid}/accept", headers=SALES).status_code, range(4)))
     assert codes.count(200) == 1 and set(codes) <= {200, 409}
     outbox, orders, stock_after, status = counts(qid)
     assert (outbox, orders, stock_before - stock_after, status) == (2, 1, 7, "ordered")
+
+
+def test_temporal_delivers_quotation_and_confirmation_emails(temporal, monkeypatch):
+    from aiosmtpd.controller import Controller
+
+    from tests.test_documents import Sink, free_port
+
+    sink, port = Sink(), free_port()
+    controller = Controller(sink, hostname="127.0.0.1", port=port)
+    controller.start()
+    monkeypatch.setenv("FORGE_EMAIL_MODE", "smtp")
+    monkeypatch.setenv("FORGE_SMTP_HOST", "127.0.0.1")
+    monkeypatch.setenv("FORGE_SMTP_PORT", str(port))
+    try:
+        qid = approved_quote()
+        client.post(f"/api/quotes/{qid}/send", headers=SALES)
+        accepted = client.post(f"/api/quotes/{qid}/accept", headers=SALES).json()
+        assert accepted["fulfillment"]["engine"] == "temporal" and _history(temporal, qid)["history"][-1] == "completed"
+        subjects = [x["Subject"] for x in sink.messages]
+        assert len(subjects) == 2 and subjects[1].startswith("Order confirmation")
+        with session_scope() as session:
+            statuses = {x.status for x in session.scalars(select(m.OutboxMessage).where(m.OutboxMessage.quote_id == qid))}
+        assert statuses == {"sent"}
+    finally:
+        controller.stop()
