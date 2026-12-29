@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   Activity,
   BarChart3,
+  Bot,
   BadgeDollarSign,
   Boxes,
   Building2,
@@ -68,6 +69,7 @@ export const NAV: { label: string; items: NavItem[] }[] = [
     items: [
       { href: "/catalog", label: "Product catalog", icon: Boxes },
       { href: "/customers", label: "Customer accounts", icon: Building2 },
+      { href: "/assistant", label: "Sales assistant", icon: Bot },
       { href: "/selling", label: "Guided selling", icon: Sparkles },
       { href: "/pricing", label: "Pricing intelligence", icon: BadgeDollarSign },
     ],

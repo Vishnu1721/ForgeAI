@@ -19,6 +19,7 @@ test("all navigation pages render without errors", async ({ page }) => {
     ["Email outbox", "Email outbox"],
     ["Product catalog", "Product catalog"],
     ["Customer accounts", "Customer accounts"],
+    ["Sales assistant", "Sales assistant"],
     ["Guided selling", "Guided selling"],
     ["Pricing intelligence", "Pricing intelligence"],
     ["Workflow monitor", "Workflow execution monitor"],
@@ -320,4 +321,57 @@ test("documents: email preview, stored PDF after sending, template preview", asy
   await page.getByRole("tab", { name: "Quotation email" }).click();
   await page.getByRole("button", { name: "Preview", exact: true }).click();
   await expect(page.getByText(/^Quotation Q-2026-000001 from /)).toBeVisible();
+});
+
+test("sales assistant: context-aware pricing, proposal confirmation creates a draft for review", async ({ page }) => {
+  await signIn(page, /Demo tenant · Sales representative/);
+  await page.getByRole("link", { name: "Sales assistant" }).click();
+  const input = page.getByRole("textbox", { name: "Message" });
+  await input.fill("Price 100 kg of SKU-001 for Acme Manufacturing");
+  await input.press("Enter");
+  await expect(page.getByTestId("price-card")).toBeVisible();
+  await expect(page.getByTestId("assistant-reply").last()).toContainText("non-binding estimate");
+  await expect(page.getByText("customer C1")).toBeVisible();
+  await expect(page.getByTestId("price-card")).not.toContainText(/margin|floor|unit cost/i);
+
+  await input.fill("what about 500 kg?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByTestId("price-card")).toHaveCount(2);
+  await expect(page.getByTestId("price-card").last()).toContainText("500 kg");
+
+  await input.fill("Draft a quote for Acme Manufacturing: 31 kg of Sodium chloride industrial grade");
+  await input.press("Enter");
+  await expect(page.getByTestId("proposal-card")).toBeVisible();
+  await page.getByRole("button", { name: "Create draft" }).click();
+  const created = page.getByTestId("proposal-card").getByRole("link");
+  await expect(created).toHaveText(/^Q-\d{4}-\d{6}$/);
+  const number = await created.textContent();
+  await created.click();
+  await expect(page).toHaveURL(/\/quotes\/[A-Za-z0-9_-]+$/);
+  await expect(page.getByRole("heading", { level: 1, name: new RegExp(number!) })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeVisible(); // still needs human review
+});
+
+test("analytics: bookings vs recognized revenue; manager delivers an order", async ({ page }) => {
+  await signIn(page, /Demo tenant · Sales manager/);
+  await page.getByRole("link", { name: "Orders", exact: true }).click();
+  const deliver = page.getByRole("button", { name: "Deliver" }).first();
+  if (await deliver.count()) {
+    await deliver.click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Deliver" }).click();
+    await expect(page.getByText(/is now delivered/)).toBeVisible();
+  }
+  await page.getByRole("link", { name: "Analytics" }).click();
+  await expect(page.getByText("Recognized revenue", { exact: true })).toBeVisible();
+  await expect(page.getByText("Booked vs recognized", { exact: true })).toBeVisible();
+  await expect(page.getByText("Recognized gross profit")).toBeVisible();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export CSV" }).click();
+  expect((await download).suggestedFilename()).toMatch(/^revenue-.*\.csv$/);
+
+  await page.getByRole("button", { name: "Sign out" }).first().click();
+  await signIn(page, /Demo tenant · Sales representative/);
+  await page.getByRole("link", { name: "Analytics" }).click();
+  await expect(page.getByText("Recognized revenue", { exact: true })).toBeVisible();
+  await expect(page.getByText("Recognized gross profit")).toHaveCount(0);
 });

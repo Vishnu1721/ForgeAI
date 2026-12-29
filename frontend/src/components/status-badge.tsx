@@ -28,7 +28,8 @@ const STYLES: Record<string, string> = {
   expired: "bg-zinc-200 text-zinc-700",
   superseded: "bg-zinc-100 text-zinc-500 line-through",
   needs_customer: "bg-amber-100 text-amber-900",
-  reserved: "bg-emerald-100 text-emerald-900",
+  reserved: "bg-sky-100 text-sky-900",
+  shipped: "bg-indigo-100 text-indigo-900",
   delivered: "bg-emerald-100 text-emerald-900",
 };
 

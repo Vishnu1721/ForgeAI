@@ -138,7 +138,49 @@ export type Customer = {
   segment?: string;
 };
 
-export type Order = { id: string; quote_id: string; total: number; status: string; created_at?: number | string; number?: string };
+export type Order = {
+  id: string;
+  quote_id: string;
+  total: number;
+  status: string;
+  created_at?: number | string;
+  number?: string;
+  customer?: string;
+  shipped_at?: string | null;
+  delivered_at?: string | null;
+  cancelled_at?: string | null;
+  external_ref?: string | null;
+};
+
+type Quantiles = { n: number; median_hours: number | null; p90_hours: number | null };
+type RevenueRow = { period: string; booked: number; booked_count: number; cancelled: number; recognized: number; recognized_count: number; backlog_start: number; backlog_end: number; recognized_gross_profit?: number };
+export type AnalyticsOverview = {
+  revenue: {
+    series: RevenueRow[];
+    totals: Omit<RevenueRow, "period"> & { net_booked: number; backlog_now: number; recognized_gross_margin_percent?: number | null };
+  };
+  funnel: { stage: string; count: number; conversion_percent: number | null }[];
+  win_rate_percent: number | null;
+  decided: Record<string, number>;
+  cycle_times: Record<string, Quantiles>;
+  pipeline: { open_value: number; open_count: number; weighted_value: number };
+  top_customers: { customer: string; name: string; booked: number; recognized: number }[];
+  top_products: { sku: string; name: string; booked: number }[];
+  definitions: Record<string, string>;
+};
+
+export type AssistantCard = { type: string; [key: string]: unknown };
+export type AssistantReply = {
+  conversation_id: string;
+  reply: string;
+  plan: { intent: string; source: string };
+  tool_calls: { tool: string; ok: boolean; duration_ms?: number; error?: string | null }[];
+  cards: AssistantCard[];
+  suggestions: string[];
+  proposals: string[];
+  context: { customer?: string | null; sku?: string | null };
+};
+export type ConversationMessage = { id: number; role: "user" | "assistant"; content: string; data: Partial<AssistantReply> & { confirmed?: string } };
 
 export type OutboxMessage = {
   id: string;
