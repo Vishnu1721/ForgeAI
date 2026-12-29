@@ -1,7 +1,7 @@
 """Identity, audit, orders, outbox, analytics, integrations, documents and health endpoints."""
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, File, HTTPException, Response, UploadFile
+from fastapi import APIRouter, Depends, File, Header, HTTPException, Response, UploadFile
 from sqlalchemy import select, text
 
 from forgeai import cache
@@ -110,3 +110,21 @@ def preview_document(file: UploadFile = File(...), p: Principal = Depends(auth))
         raise HTTPException(422, str(exc) if isinstance(exc, ValueError) else "Unable to read document") from exc
     finally:
         file.file.close()
+
+
+@router.get("/metrics", include_in_schema=False)
+def prometheus_metrics(authorization: str = Header("")):
+    """Prometheus scrape endpoint. With FORGE_METRICS_TOKEN set, a matching bearer token is required; in production the
+    endpoint is disabled unless a token is configured."""
+    import hmac
+    import os
+
+    from forgeai.config import get_settings
+    from forgeai.observability import metrics
+
+    token = os.getenv("FORGE_METRICS_TOKEN", "")
+    if not token and get_settings().is_production:
+        raise HTTPException(404, "Not Found")
+    if token and not hmac.compare_digest(authorization.encode(), f"Bearer {token}".encode()):
+        raise HTTPException(401, "Metrics token required", headers={"WWW-Authenticate": "Bearer"})
+    return Response(metrics.render(), media_type="text/plain; version=0.0.4; charset=utf-8")

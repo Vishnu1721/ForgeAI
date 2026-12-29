@@ -10,6 +10,7 @@ import jwt
 from fastapi import Depends, Header, HTTPException, Query, Request
 
 from forgeai.bootstrap import init_database
+from forgeai.observability import context as obs_context
 from forgeai.security import decode_access_token, demo_auth_enabled, has_permission, rate_limit
 
 _ready = False
@@ -101,6 +102,13 @@ def resolve_principal(authorization: str) -> Principal:
                 break
     if principal is None:
         raise HTTPException(401, "Invalid token", headers={"WWW-Authenticate": "Bearer"})
+    obs_context.bind(tenant=principal.tenant, actor=principal.actor, role=principal.role)
+    try:
+        from opentelemetry import trace
+
+        trace.get_current_span().set_attributes({"forgeai.tenant": principal.tenant, "forgeai.role": principal.role})
+    except Exception:  # pragma: no cover
+        pass
     allowed, retry = rate_limit(f"user:{principal.tenant}:{principal.actor}", int(os.getenv("FORGE_RATE_LIMIT_PER_MINUTE", "600")), 60)
     if not allowed:
         raise HTTPException(429, "Rate limit exceeded", headers={"Retry-After": str(retry)})
