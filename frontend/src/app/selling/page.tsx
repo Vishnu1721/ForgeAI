@@ -14,9 +14,16 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { apiGet } from "@/lib/api";
 import { useCustomers } from "@/lib/queries";
 import { money, percent } from "@/lib/format";
-import type { Recommendation } from "@/lib/types";
+import type { Recommendation, Rejection } from "@/lib/types";
 
-type Result = { recommendations: Recommendation[]; warning: string };
+type Result = {
+  recommendations: Recommendation[];
+  warning: string;
+  decision?: string;
+  reason?: string;
+  rejected?: Rejection[];
+  corrections?: Record<string, string>;
+};
 
 export default function GuidedSellingPage() {
   const customers = useCustomers({ page_size: 1000, sort: "name" });
@@ -54,7 +61,7 @@ export default function GuidedSellingPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {["kg", "L", "m"].map((u) => (
+                {["kg", "L", "m", "pcs"].map((u) => (
                   <SelectItem key={u} value={u}>
                     {u}
                   </SelectItem>
@@ -89,7 +96,7 @@ export default function GuidedSellingPage() {
 
       <div className="mt-6">
         {!submitted ? (
-          <EmptyState title="Describe what the customer needs" description="Recommendations are ranked by lexical and specification compatibility. Units must match." />
+          <EmptyState title="Describe what the customer needs" description="Hybrid search ranks products by SKU, keyword, fuzzy and semantic similarity. Units and stated specifications must match." />
         ) : result.isPending ? (
           <LoadingState rows={3} />
         ) : result.isError ? (
@@ -99,6 +106,16 @@ export default function GuidedSellingPage() {
             <p className="mb-4 flex items-center gap-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
               <ShieldAlert className="size-4 shrink-0" aria-hidden /> {result.data.warning}
             </p>
+            {Object.keys(result.data.corrections ?? {}).length > 0 && (
+              <p className="mb-2 text-sm text-muted-foreground">
+                Spelling normalized: {Object.entries(result.data.corrections!).map(([a, b]) => `${a} → ${b}`).join(", ")}
+              </p>
+            )}
+            {result.data.reason && result.data.decision === "clarify" && (
+              <p className="mb-4 text-sm">
+                <strong>Needs clarification:</strong> {result.data.reason}
+              </p>
+            )}
             {!result.data.recommendations.length ? (
               <EmptyState title="No compatible products" description="No catalog product matches this description, unit and specification. Ask the customer for clarification." />
             ) : (
@@ -125,11 +142,34 @@ export default function GuidedSellingPage() {
                         Estimate: <strong>{money(r.estimate.total)}</strong> for {r.estimate.quantity} {r.estimate.unit}
                         {r.estimate.pricing?.discount_percent ? ` (−${r.estimate.pricing.discount_percent}%)` : ""}
                       </p>
-                      {r.requires_specification_review && <p className="text-xs text-muted-foreground">Requires specification review before quoting.</p>}
+                      {!!r.explanation?.length && (
+                        <ul className="list-disc pl-5 text-xs text-muted-foreground" aria-label="Why this product">
+                          {r.explanation.map((e) => (
+                            <li key={e}>{e}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {r.requires_specification_review ? (
+                        <p className="text-xs font-medium text-amber-800">Specifications not fully confirmed: review with the customer before quoting.</p>
+                      ) : (
+                        <p className="text-xs text-emerald-700">All stated specifications confirmed.</p>
+                      )}
                     </CardContent>
                   </Card>
                 ))}
               </div>
+            )}
+            {!!result.data.rejected?.length && (
+              <details className="mt-4 text-sm">
+                <summary className="cursor-pointer text-muted-foreground">{result.data.rejected.length} incompatible product(s) excluded</summary>
+                <ul className="mt-2 space-y-1">
+                  {result.data.rejected.map((r) => (
+                    <li key={r.sku}>
+                      <span className="font-mono text-xs">{r.sku}</span> {r.name}: {r.reason}
+                    </li>
+                  ))}
+                </ul>
+              </details>
             )}
           </>
         )}

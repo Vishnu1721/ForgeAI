@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { PageHeader, Section } from "@/components/page";
 import { StatusBadge } from "@/components/status-badge";
 import { IntelligencePanel } from "@/components/intelligence-panel";
+import { MatchingPanel } from "@/components/matching-panel";
 import { Checkbox } from "@/components/ui/checkbox";
 import { AgentTimeline, IssuesList, QuoteActions, QuoteLinesTable } from "@/components/quote-parts";
 import { LoadingState } from "@/components/states";
@@ -208,6 +209,9 @@ export default function WorkspacePage() {
                     <QuoteActions quote={result} />
                   </div>
                 </div>
+              </Section>
+              <Section title="Product matching">
+                <MatchingPanel matching={result.intelligence?.matching} alternatives={result.intelligence?.alternatives} />
               </Section>
               <Section title="Request intelligence">
                 <IntelligencePanel intel={result.intelligence} />

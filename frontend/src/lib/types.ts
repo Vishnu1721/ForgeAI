@@ -38,7 +38,27 @@ export type ExtractedLine = {
   specifications?: Record<string, string>;
 };
 
+export type MatchSignals = { sku: boolean; exact_name: boolean; keyword: number; fuzzy: number; semantic: number; semantic_rank?: number | null };
+export type MatchCandidate = { sku: string; name: string; score: number; method: string; signals: MatchSignals; verified: boolean; explanation: string[] };
+export type Rejection = { sku: string; name: string; score: number; reason: string };
+export type LineMatch = {
+  description: string;
+  unit: string;
+  decision: "selected" | "clarify";
+  reason: string;
+  selected: string | null;
+  confidence: number;
+  semantic: string;
+  corrections: Record<string, string>;
+  requested_specs: Record<string, string>;
+  candidates: MatchCandidate[];
+  rejected: Rejection[];
+};
+export type Alternative = { sku: string; name: string; stock: number; differences: string[]; requires_approval: boolean; note: string };
+
 export type Intelligence = {
+  matching?: LineMatch[];
+  alternatives?: Record<string, Alternative[]>;
   questions?: string[];
   warnings?: string[];
   delivery?: { date?: string | null; location?: string | null; incoterm?: string | null; urgent?: boolean; evidence?: string[] } | null;
@@ -162,6 +182,9 @@ export type Recommendation = {
   stock: number;
   estimate: QuoteLine;
   requires_specification_review: boolean;
+  method?: string;
+  verified?: boolean;
+  explanation?: string[];
 };
 
 export type IntegrationStatus = Record<string, { provider: string; mode: string; [k: string]: unknown }>;

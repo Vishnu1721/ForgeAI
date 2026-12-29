@@ -11,6 +11,7 @@ import { PageHeader, Section, StatCard } from "@/components/page";
 import { StatusBadge } from "@/components/status-badge";
 import { AgentTimeline, IssuesList, QuoteActions, QuoteLinesTable } from "@/components/quote-parts";
 import { ConfidenceBadge, IntelligencePanel } from "@/components/intelligence-panel";
+import { MatchingPanel } from "@/components/matching-panel";
 import { ErrorState, LoadingState, Spinner } from "@/components/states";
 import { useCustomers, useQuote } from "@/lib/queries";
 import { apiGet } from "@/lib/api";
@@ -80,6 +81,9 @@ export default function QuoteDetailPage() {
               <IssuesList issues={q.issues} />
               <QuoteLinesTable quote={q} />
             </div>
+          </Section>
+          <Section title="Product matching" description="Hybrid search: exact SKU, keyword, fuzzy and semantic signals. Units and stated specifications must match.">
+            <MatchingPanel matching={q.intelligence?.matching} alternatives={q.intelligence?.alternatives} />
           </Section>
           <Section title="Extraction evidence" description={`Mode: ${q.extraction_mode ?? "unknown"}. Each line must be backed by verbatim text from the request.`}>
             {q.extracted_lines?.length ? (

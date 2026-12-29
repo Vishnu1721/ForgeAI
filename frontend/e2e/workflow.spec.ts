@@ -145,3 +145,29 @@ test("RFQ intelligence: auto-identified customer, delivery terms, questions, inj
   await expect(page.getByText(/Instruction-like content detected/)).toBeVisible();
   await expect(page.getByText("Clarification questions for the customer")).toBeVisible();
 });
+
+test("hybrid search: synonyms, explanations and incompatible products excluded", async ({ page }) => {
+  await signIn(page, /Demo tenant · Sales representative/);
+  await page.getByRole("link", { name: "Guided selling" }).click();
+  await page.getByLabel("Product description").fill("ethyl alcohol 99%");
+  await page.getByLabel("Unit").click();
+  await page.getByRole("option", { name: "L", exact: true }).click();
+  await page.getByRole("button", { name: "Find products" }).click();
+  await expect(page.getByText("Ethanol 99%")).toBeVisible();
+  await expect(page.getByText("Spec concentration_pct = 99 confirmed")).toBeVisible();
+  await expect(page.getByText("All stated specifications confirmed.")).toBeVisible();
+
+  await page.getByLabel("Product description").fill("Ethanol 95%");
+  await page.getByRole("button", { name: "Find products" }).click();
+  await expect(page.getByText("No compatible products")).toBeVisible();
+  await page.getByText(/incompatible product\(s\) excluded/).click();
+  await expect(page.getByText(/concentration_pct requested 95 vs catalog 99/)).toBeVisible();
+
+  await page.getByRole("link", { name: "Processing workspace" }).click();
+  await page.getByLabel("Customer account").click();
+  await page.getByRole("option", { name: /Acme Manufacturing/ }).click();
+  await page.getByLabel("Request text").fill("12 L of ethyl alcohol 99%");
+  await page.getByRole("button", { name: "Run agent pipeline" }).click();
+  await expect(page.getByText(/Matched SKU-002/)).toBeVisible();
+  await expect(page.getByLabel("Candidates for ethyl alcohol 99%")).toContainText("specs verified");
+});
