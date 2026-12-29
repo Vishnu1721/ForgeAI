@@ -1,0 +1,40 @@
+import { defineConfig, devices } from "@playwright/test";
+import path from "node:path";
+import os from "node:os";
+
+/**
+ * End-to-end tests run the real FastAPI backend (fresh SQLite database, no API keys)
+ * and the production Next.js build. Nothing is mocked.
+ */
+const repo = path.resolve(__dirname, "..");
+const python = process.env.FORGE_PYTHON ?? path.join(repo, ".venv", "bin", "python");
+const db = path.join(os.tmpdir(), `forge-e2e-${process.pid}.db`);
+const apiPort = Number(process.env.E2E_API_PORT ?? 8765);
+const webPort = Number(process.env.E2E_WEB_PORT ?? 3765);
+
+export default defineConfig({
+  testDir: "./e2e",
+  fullyParallel: false,
+  workers: 1,
+  retries: process.env.CI ? 1 : 0,
+  reporter: [["list"]],
+  use: { baseURL: `http://127.0.0.1:${webPort}`, trace: "retain-on-failure" },
+  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  webServer: [
+    {
+      command: `${python} -m uvicorn app:app --host 127.0.0.1 --port ${apiPort}`,
+      cwd: repo,
+      env: { FORGE_DB: db, OPENAI_API_KEY: "", PYTHONPATH: repo, ...(process.env.E2E_BACKEND_ENV ? JSON.parse(process.env.E2E_BACKEND_ENV) : {}) },
+      url: `http://127.0.0.1:${apiPort}/docs`,
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+    {
+      command: `npx next start -p ${webPort} -H 127.0.0.1`,
+      env: { FORGE_API_URL: `http://127.0.0.1:${apiPort}` },
+      url: `http://127.0.0.1:${webPort}`,
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+  ],
+});

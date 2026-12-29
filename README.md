@@ -14,6 +14,22 @@ Open http://localhost:8000 and API documentation at http://localhost:8000/docs. 
 
 Optional AI: export OPENAI_API_KEY before launching; OPENAI_MODEL defaults to gpt-4o-mini. Without a key, a limited regex parser accepts semicolon-separated lines like `500 kg of Sodium chloride industrial grade; 200 L of Ethanol 99%`. Do not submit confidential data. AI extraction is not verified against live API in this package.
 
+## Enterprise frontend (Next.js)
+
+A Next.js 16 + TypeScript + Tailwind + shadcn/ui workspace lives in `frontend/` with 15 pages
+(overview, RFQ inbox, processing workspace, quotations, catalog, customers, guided selling, pricing,
+approvals, orders, outbox, workflow monitor, analytics, audit logs, settings). It talks only to its own
+origin; `/api/*` is proxied at request time to `FORGE_API_URL` (default `http://127.0.0.1:8000`).
+
+```sh
+uvicorn app:app --port 8000            # backend (terminal 1)
+cd frontend && npm ci && npm run dev    # http://localhost:3000 (terminal 2)
+npm run lint && npm run typecheck && npm run build
+npx playwright install chromium && npm run e2e   # starts a fresh backend + production build
+```
+
+The original single-file UI at http://localhost:8000 is kept until the new frontend is accepted.
+
 ## Demo walkthrough
 1. Select demo-sales and Acme; process the prefilled request.
 2. Review items and pricing (API monetary amounts are integer USD cents).
