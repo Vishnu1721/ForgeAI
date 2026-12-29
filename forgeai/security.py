@@ -133,7 +133,7 @@ PERMISSIONS: dict[str, set[str]] = {
               "policy:read", "audit:read:own", "order:read", "outbox:read"},
     "manager": {"rfq:create", "quote:read", "quote:review", "quote:approve", "quote:send", "quote:accept", "quote:reject", "catalog:read",
                 "catalog:write", "customer:read", "policy:read", "policy:write", "audit:read", "order:read", "outbox:read", "cost:read",
-                "workflow:operate"},
+                "workflow:operate", "integration:sync"},
     "admin": set(),
 }
 PERMISSIONS["admin"] = PERMISSIONS["manager"] | {"user:manage", "integration:manage"}

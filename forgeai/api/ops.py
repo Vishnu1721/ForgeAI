@@ -98,12 +98,6 @@ def analytics_summary(p: Principal = Depends(auth)):
         return summary
 
 
-@router.get("/api/integrations/status")
-def integration_status(p: Principal = Depends(auth)):
-    return {"erp": {"provider": "database", "mode": "simulated"}, "crm": {"provider": "database", "mode": "simulated"},
-            "cache": {"provider": cache.health()["backend"], "mode": "live", "healthy": cache.health()["healthy"]}}
-
-
 @router.post("/api/documents/preview")
 def preview_document(file: UploadFile = File(...), p: Principal = Depends(auth)):
     try:

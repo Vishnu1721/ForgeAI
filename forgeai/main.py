@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from forgeai.api import agent, auth, catalog, ops, pricing, quotes
+from forgeai.api import agent, auth, catalog, integrations, ops, pricing, quotes
 from forgeai.config import ROOT, get_settings
 
 MAX_BODY_BYTES = 3 * 1024 * 1024  # uploads are limited to 2 MiB; allow multipart overhead
@@ -76,6 +76,7 @@ def create_app() -> FastAPI:
     app.include_router(quotes.router)
     app.include_router(catalog.router)
     app.include_router(agent.router)
+    app.include_router(integrations.router)
     from forgeai.mcp_server import http_app
 
     # Model Context Protocol (streamable HTTP, bearer-authenticated, stateless JSON responses).
