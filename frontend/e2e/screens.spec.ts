@@ -6,6 +6,8 @@ test("screens", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Sales manager/ }).click();
   await page.getByRole("link", { name: "Processing workspace" }).click();
+  await page.getByLabel("Customer account").click();
+  await page.getByRole("option", { name: /Acme Manufacturing/ }).click();
   await page.getByRole("button", { name: "Run agent pipeline" }).click();
   await page.getByRole("link", { name: "Open quote" }).click();
   await page.waitForTimeout(800);

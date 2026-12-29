@@ -33,6 +33,20 @@ export type ExtractedLine = {
   unit: string;
   evidence?: string;
   confidence?: number;
+  original_quantity?: string | null;
+  original_unit?: string | null;
+  specifications?: Record<string, string>;
+};
+
+export type Intelligence = {
+  questions?: string[];
+  warnings?: string[];
+  delivery?: { date?: string | null; location?: string | null; incoterm?: string | null; urgent?: boolean; evidence?: string[] } | null;
+  customer_identification?: { code?: string; name?: string; method?: string; confidence?: number; evidence?: string | null; ambiguous?: unknown[] } | null;
+  injection_flags?: string[];
+  confidence?: number;
+  duplicate_of?: { rfq_id: string; quote_number?: string | null; status?: string | null; received_at: string } | null;
+  llm?: { model?: string; latency_ms?: number; prompt_tokens?: number; completion_tokens?: number } | null;
 };
 
 export type TraceStep =
@@ -74,6 +88,9 @@ export type Quote = {
   valid_until?: string;
   version?: number;
   workflow?: { status?: string; attempts?: number; mode?: string } | null;
+  intelligence?: Intelligence;
+  sender_email?: string | null;
+  customer_name?: string;
 };
 
 export type Product = {

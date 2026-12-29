@@ -10,6 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { PageHeader, Section, StatCard } from "@/components/page";
 import { StatusBadge } from "@/components/status-badge";
 import { AgentTimeline, IssuesList, QuoteActions, QuoteLinesTable } from "@/components/quote-parts";
+import { ConfidenceBadge, IntelligencePanel } from "@/components/intelligence-panel";
 import { ErrorState, LoadingState, Spinner } from "@/components/states";
 import { useCustomers, useQuote } from "@/lib/queries";
 import { apiGet } from "@/lib/api";
@@ -90,7 +91,9 @@ export default function QuoteDetailPage() {
                       <TableHead>Description</TableHead>
                       <TableHead className="text-right">Qty</TableHead>
                       <TableHead>Unit</TableHead>
+                      <TableHead>Specifications</TableHead>
                       <TableHead>Evidence</TableHead>
+                      <TableHead>Confidence</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -98,8 +101,19 @@ export default function QuoteDetailPage() {
                       <TableRow key={i}>
                         <TableCell>{l.description}</TableCell>
                         <TableCell className="text-right tabular-nums">{l.quantity}</TableCell>
-                        <TableCell>{l.unit}</TableCell>
+                        <TableCell>
+                          {l.unit}
+                          {l.original_unit && l.original_unit.toLowerCase() !== l.unit ? <span className="text-xs text-muted-foreground"> (from {l.original_quantity} {l.original_unit})</span> : null}
+                        </TableCell>
+                        <TableCell className="text-xs">
+                          {Object.entries(l.specifications ?? {}).map(([k, v]) => (
+                            <span key={k} className="mr-1 inline-block rounded bg-muted px-1.5 py-0.5 font-mono">
+                              {k}={v}
+                            </span>
+                          ))}
+                        </TableCell>
                         <TableCell className="max-w-sm font-mono text-xs text-muted-foreground">“{l.evidence}”</TableCell>
+                        <TableCell><ConfidenceBadge value={l.confidence} /></TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -114,9 +128,14 @@ export default function QuoteDetailPage() {
             </details>
           </Section>
         </div>
-        <Section title="Agent execution timeline">
-          <AgentTimeline steps={q.agent_trace} />
-        </Section>
+        <div className="space-y-6">
+          <Section title="Request intelligence" description="Customer identification, delivery terms and clarification questions.">
+            <IntelligencePanel intel={q.intelligence} />
+          </Section>
+          <Section title="Agent execution timeline">
+            <AgentTimeline steps={q.agent_trace} />
+          </Section>
+        </div>
       </div>
     </>
   );

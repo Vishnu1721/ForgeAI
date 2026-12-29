@@ -22,7 +22,10 @@ function detailMessage(detail: unknown): string {
       .map((d) => (d && typeof d === "object" && "msg" in d ? String((d as { msg: unknown }).msg) : JSON.stringify(d)))
       .join("; ");
   }
-  if (detail && typeof detail === "object") return JSON.stringify(detail);
+  if (detail && typeof detail === "object") {
+    const message = (detail as { message?: unknown }).message;
+    return typeof message === "string" ? message : JSON.stringify(detail);
+  }
   return "";
 }
 

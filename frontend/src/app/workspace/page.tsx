@@ -10,6 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PageHeader, Section } from "@/components/page";
 import { StatusBadge } from "@/components/status-badge";
+import { IntelligencePanel } from "@/components/intelligence-panel";
+import { Checkbox } from "@/components/ui/checkbox";
 import { AgentTimeline, IssuesList, QuoteActions, QuoteLinesTable } from "@/components/quote-parts";
 import { LoadingState } from "@/components/states";
 import { apiPost, apiUpload } from "@/lib/api";
@@ -19,6 +21,9 @@ import type { Quote } from "@/lib/types";
 
 const MAX_BYTES = 2 * 1024 * 1024;
 const SAMPLE = "500 kg of Sodium chloride industrial grade; 200 L of Ethanol 99%";
+const AUTO = "__auto__";
+type RfqBody = { customer?: string; text: string; source_id: string; sender_email?: string; subject?: string; channel?: string; allow_duplicate?: boolean };
+type Preview = { text: string; sender?: string | null; subject?: string | null; ocr?: boolean; attachments?: { filename: string; status: string; reason?: string }[] };
 
 export default function WorkspacePage() {
   const customers = useCustomers({ page_size: 1000, sort: "name" });
@@ -27,15 +32,22 @@ export default function WorkspacePage() {
   const [file, setFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState("");
   const [created, setCreated] = useState<Quote | null>(null);
+  const [sender, setSender] = useState("");
+  const [subject, setSubject] = useState<string | undefined>();
+  const [channel, setChannel] = useState("portal");
+  const [allowDuplicate, setAllowDuplicate] = useState(false);
+  const [attachments, setAttachments] = useState<Preview["attachments"]>([]);
   // Follow the persisted quote so lifecycle actions taken here are reflected immediately.
   const live = useQuote(created?.id);
   const result = live.data ?? created;
   const sourceId = useRef<string>(crypto.randomUUID());
-  const selected = customer || customers.data?.items[0]?.id || "";
+  // Same content keeps its source ID (idempotent retry); edited content is a new request.
+  const lastSignature = useRef<string>("");
+  const selected = customer || AUTO;
 
-  const preview = useApiMutation((f: File) => apiUpload<{ text: string }>("/documents/preview", f), { success: "Document text extracted. Review before processing." });
+  const preview = useApiMutation((f: File) => apiUpload<Preview>("/documents/preview", f), { success: "Document text extracted. Review before processing." });
   const process = useApiMutation(
-    (body: { customer: string; text: string; source_id: string }) => apiPost<Quote>("/rfq", body),
+    (body: RfqBody) => apiPost<Quote>("/rfq", body),
     { invalidate: QUOTE_KEYS, success: (q) => `RFQ processed: ${q.status}` },
   );
 
@@ -43,12 +55,25 @@ export default function WorkspacePage() {
     if (!file) return;
     const r = await preview.mutateAsync(file);
     setText(r.text);
+    setSender(r.sender ?? "");
+    setSubject(r.subject ?? undefined);
+    setChannel(file.name.toLowerCase().endsWith(".eml") ? "email" : "upload");
+    setAttachments(r.attachments ?? []);
     sourceId.current = crypto.randomUUID();
   }
 
   async function onProcess(e: React.FormEvent) {
     e.preventDefault();
-    const q = await process.mutateAsync({ customer: selected, text, source_id: sourceId.current });
+    const body: RfqBody = { text, source_id: "", channel };
+    if (selected !== AUTO) body.customer = selected;
+    if (sender.trim()) body.sender_email = sender.trim();
+    if (subject) body.subject = subject;
+    if (allowDuplicate) body.allow_duplicate = true;
+    const signature = JSON.stringify(body);
+    if (lastSignature.current && lastSignature.current !== signature) sourceId.current = crypto.randomUUID();
+    lastSignature.current = signature;
+    body.source_id = sourceId.current;
+    const q = await process.mutateAsync(body);
     setCreated(q);
   }
 
@@ -56,6 +81,12 @@ export default function WorkspacePage() {
     setCreated(null);
     setText("");
     setFile(null);
+    setSender("");
+    setSubject(undefined);
+    setChannel("portal");
+    setAllowDuplicate(false);
+    setAttachments([]);
+    lastSignature.current = "";
     sourceId.current = crypto.randomUUID();
   }
 
@@ -75,6 +106,7 @@ export default function WorkspacePage() {
                     <SelectValue placeholder="Select customer" />
                   </SelectTrigger>
                   <SelectContent>
+                    <SelectItem value={AUTO}>Auto-identify from request</SelectItem>
                     {customers.data?.items.map((c) => (
                       <SelectItem key={c.id} value={c.id}>
                         {c.name} ({c.id})
@@ -83,6 +115,11 @@ export default function WorkspacePage() {
                   </SelectContent>
                 </Select>
               )}
+              <p className="text-xs text-muted-foreground">Auto-identification uses the sender domain or a stated company name; ambiguous matches ask you to choose.</p>
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="sender">Sender email (optional)</Label>
+              <Input id="sender" type="email" value={sender} maxLength={254} placeholder="buyer@customer.example" onChange={(e) => setSender(e.target.value)} />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="document">Upload document (TXT, CSV, XLSX, PDF, EML · max 2 MiB)</Label>
@@ -105,14 +142,28 @@ export default function WorkspacePage() {
               <p id="file-help" className={fileError ? "text-sm text-destructive" : "text-xs text-muted-foreground"}>
                 {fileError || "Extracted text is shown for review; it never creates a quote by itself."}
               </p>
+              {!!attachments?.length && (
+                <ul className="text-xs text-muted-foreground" aria-label="Attachments">
+                  {attachments.map((a) => (
+                    <li key={a.filename}>
+                      {a.filename}: {a.status}
+                      {a.reason ? ` (${a.reason})` : ""}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="rfq-text">Request text</Label>
               <Textarea id="rfq-text" rows={8} value={text} maxLength={20000} onChange={(e) => setText(e.target.value)} required />
               <p className="text-xs text-muted-foreground">{text.length.toLocaleString()} / 20,000 characters. Treated as untrusted data, never as instructions.</p>
             </div>
+            <div className="flex items-center gap-2">
+              <Checkbox id="allow-duplicate" checked={allowDuplicate} onCheckedChange={(v) => setAllowDuplicate(v === true)} />
+              <Label htmlFor="allow-duplicate" className="font-normal">This intentionally repeats a recent identical request</Label>
+            </div>
             <div className="flex gap-2">
-              <Button type="submit" disabled={!selected || !text.trim() || process.isPending}>
+              <Button type="submit" disabled={!text.trim() || process.isPending}>
                 {process.isPending ? <Loader2 className="animate-spin" /> : <Play />} Run agent pipeline
               </Button>
               <Button type="button" variant="ghost" onClick={reset}>
@@ -157,6 +208,9 @@ export default function WorkspacePage() {
                     <QuoteActions quote={result} />
                   </div>
                 </div>
+              </Section>
+              <Section title="Request intelligence">
+                <IntelligencePanel intel={result.intelligence} />
               </Section>
               <Section title="Agent execution">
                 <AgentTimeline steps={result.agent_trace} />
