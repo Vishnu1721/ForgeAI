@@ -1,0 +1,150 @@
+/** Types mirroring the ForgeAI backend JSON contract. Money is integer USD cents. */
+
+export type Role = "sales" | "manager" | "admin";
+
+export type Me = { tenant: string; role: Role; user?: string; email?: string; name?: string };
+
+export type PricingDetail = {
+  method: string;
+  discount_percent: number;
+  target_margin: number;
+  minimum_margin: number;
+  approval_required: boolean;
+  [key: string]: unknown;
+};
+
+export type QuoteLine = {
+  sku: string;
+  name: string;
+  quantity: number;
+  unit: string;
+  cost?: number;
+  total: number;
+  unit_price?: number;
+  margin?: number;
+  pricing?: PricingDetail;
+};
+
+export type ExtractedLine = {
+  description: string;
+  quantity: number;
+  unit: string;
+  evidence?: string;
+  confidence?: number;
+};
+
+export type TraceStep =
+  | string
+  | {
+      node: string;
+      status?: string;
+      started_at?: number | string;
+      duration_ms?: number;
+      summary?: string;
+      tool_calls?: { tool: string; status?: string; duration_ms?: number }[];
+    };
+
+export type QuoteStatus =
+  | "clarification"
+  | "review"
+  | "approval"
+  | "approved"
+  | "sent"
+  | "ordered"
+  | "rejected"
+  | string;
+
+export type Quote = {
+  id: string;
+  number?: string;
+  customer: string;
+  text: string;
+  items: QuoteLine[];
+  issues: string[];
+  extraction_mode?: string;
+  extracted_lines?: ExtractedLine[];
+  total: number;
+  cost?: number;
+  status: QuoteStatus;
+  agent_trace?: TraceStep[];
+  created_at?: number | string;
+  updated_at?: number | string;
+  valid_until?: string;
+  version?: number;
+  workflow?: { status?: string; attempts?: number; mode?: string } | null;
+};
+
+export type Product = {
+  id: string;
+  name: string;
+  unit: string;
+  cost?: number;
+  stock: number;
+  category?: string;
+  description?: string;
+  specs?: Record<string, unknown>;
+};
+
+export type Customer = {
+  id: string;
+  name: string;
+  discount: number;
+  contract?: Record<string, number>;
+  email?: string;
+  segment?: string;
+};
+
+export type Order = { id: string; quote_id: string; total: number; status: string; created_at?: number | string; number?: string };
+
+export type OutboxMessage = {
+  id: string;
+  customer: string;
+  delivery: string;
+  status?: string;
+  created_at?: number | string;
+  message: { subject: string; body: string; to?: string };
+  quote?: Quote;
+};
+
+export type AuditEntry = { id: string; action: string; record: string; actor?: string | null; created_at?: number | string; details?: unknown };
+
+export type InboxEntry = { id: string; customer: string; text: string; source_id: string; created_at?: number | string; status?: string };
+
+export type WorkflowRow = { id: string; status?: string; attempts: number; mode?: string | null; customer?: string; items?: number };
+
+export type AnalyticsSummary = {
+  quotes: number;
+  status_counts: Record<string, number>;
+  booked_order_value: number;
+  gross_profit: number;
+  gross_margin_percent: number | null;
+  closed_quote_conversion_percent: number | null;
+  open_pipeline: number;
+  clarification_count: number;
+  [key: string]: unknown;
+};
+
+export type PricingPolicy = {
+  target_margin: number;
+  minimum_margin: number;
+  volume_threshold: number;
+  volume_discount: number;
+  approval_total: number;
+  [key: string]: unknown;
+};
+
+export type CatalogMatch = { product: Product; score: number; method: string; semantic_score?: number; explanation?: unknown };
+
+export type Recommendation = {
+  sku: string;
+  name: string;
+  score: number;
+  available: boolean;
+  stock: number;
+  estimate: QuoteLine;
+  requires_specification_review: boolean;
+};
+
+export type IntegrationStatus = Record<string, { provider: string; mode: string; [k: string]: unknown }>;
+
+export const QUOTE_STATUSES = ["clarification", "review", "approval", "approved", "sent", "ordered", "rejected"];
