@@ -34,7 +34,7 @@ OTHER = {"Authorization": "Bearer other-sales"}
 
 
 def _rfq(text, customer="C1", headers=SALES):
-    r = client.post("/api/rfq", json={"customer": customer, "text": text, "source_id": uuid.uuid4().hex}, headers=headers)
+    r = client.post("/api/rfq", json={"customer": customer, "text": text, "source_id": uuid.uuid4().hex, "allow_duplicate": True}, headers=headers)
     assert r.status_code == 200, r.text
     return r.json()
 
