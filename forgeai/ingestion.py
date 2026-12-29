@@ -32,7 +32,14 @@ def tabular(rows):
 def document_text(filename, data):
     if not data or len(data) > MAX_BYTES:
         raise ValueError("File must be between 1 byte and 2 MiB")
-    ext = Path(filename).suffix.lower()
+    ext = Path(filename.replace("\\", "/")).suffix.lower()
+    # Content must match the declared type (extension alone is not trusted).
+    if ext == ".pdf" and not data.startswith(b"%PDF-"):
+        raise ValueError("File content is not a PDF")
+    if ext == ".xlsx" and not data.startswith(b"PK\x03\x04"):
+        raise ValueError("File content is not an XLSX workbook")
+    if ext in (".txt", ".csv", ".eml") and b"\x00" in data:
+        raise ValueError("Binary content is not allowed in text uploads")
     if ext == ".txt":
         text = data.decode("utf-8-sig")
     elif ext == ".csv":

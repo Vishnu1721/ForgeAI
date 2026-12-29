@@ -8,7 +8,7 @@ from sqlalchemy import select
 from forgeai import cache
 from forgeai import models as m
 from forgeai import services as s
-from forgeai.api.deps import ListParams, Principal, auth, list_params, require_manager
+from forgeai.api.deps import ListParams, Principal, auth, can_view_cost, list_params, require, require_manager
 from forgeai.db import session_scope
 from forgeai.matching import rank
 from forgeai.pricing import PricingPolicy, price
@@ -30,10 +30,12 @@ def products(response: Response, p: Principal = Depends(auth), lp: ListParams = 
                 .outerjoin(m.ProductCategory, m.ProductCategory.id == m.Product.category_id).where(m.Product.tenant_id == tid))
         if category:
             stmt = stmt.where(m.ProductCategory.name == category)
+        if not can_view_cost(p) and lp.sort.lstrip("-") == "cost":
+            lp.sort = ""
         rows, total = s.apply_list(session, stmt, q=lp.q, search=[m.Product.sku, m.Product.name, m.ProductCategory.name, m.Product.description],
                                    sort=lp.sort, sort_map=PRODUCT_SORT, default_sort=m.Product.sku.asc(), page=lp.page, page_size=lp.page_size)
         response.headers["X-Total-Count"] = str(total)
-        return [s.product_dict(x) for x in rows]
+        return [s.product_dict(x, can_view_cost(p)) for x in rows]
 
 
 class Cost(BaseModel):
@@ -44,8 +46,7 @@ OPEN_STATUSES = ("clarification", "review", "approval", "approved", "sent")
 
 
 @router.post("/products/{sku}/cost")
-def change_cost(b: Cost, sku: str = Sku(), p: Principal = Depends(auth)):
-    require_manager(p)
+def change_cost(b: Cost, sku: str = Sku(), p: Principal = Depends(require("catalog:write"))):
     with session_scope() as session:
         tid = s.tenant_id(session, p.tenant)
         product = s.get_product(session, tid, sku)
@@ -82,7 +83,8 @@ def catalog_search(description: str = Query(..., min_length=1, max_length=300), 
     with session_scope() as session:
         tid = s.tenant_id(session, p.tenant)
         key = cache.tenant_key(tid, "search", description.casefold(), unit.casefold())
-        return cache.cached(key, lambda: rank(description, unit, s.catalog(session, tid))[:10], ttl=120)
+        result = cache.cached(key, lambda: rank(description, unit, s.catalog(session, tid))[:10], ttl=120)
+        return s.visible(result, can_view_cost(p))
 
 
 @router.get("/pricing/policy")
@@ -92,8 +94,7 @@ def read_policy(p: Principal = Depends(auth)):
 
 
 @router.post("/pricing/policy")
-def update_policy(policy: PricingPolicy, p: Principal = Depends(auth)):
-    require_manager(p)
+def update_policy(policy: PricingPolicy, p: Principal = Depends(require("policy:write"))):
     if policy.minimum_margin > policy.target_margin:
         raise HTTPException(422, "Minimum exceeds target margin")
     with session_scope() as session:
@@ -120,7 +121,7 @@ def recommendations(description: str = Query(..., min_length=1, max_length=300),
         prod = candidate["product"]
         result.append(dict(sku=prod["id"], name=prod["name"], score=candidate["score"], available=prod["stock"] >= quantity, stock=prod["stock"],
                            estimate=price(prod, quantity, customer, policy), requires_specification_review=True))
-    return {"recommendations": result, "warning": "Suggestions are not approved substitutes or binding quotations"}
+    return s.visible({"recommendations": result, "warning": "Suggestions are not approved substitutes or binding quotations"}, can_view_cost(p))
 
 
 @router.get("/guidance/{sku}")
@@ -136,5 +137,5 @@ def guidance(sku: str = Sku(), p: Principal = Depends(auth)):
         alternatives = [s.product_dict(x) for x in session.scalars(stmt.order_by(m.Product.sku).limit(10)).unique()]
         from decimal import ROUND_HALF_UP, Decimal
         recommended = int((Decimal(product.cost_cents) / (1 - Decimal(policy.target_margin) / 100)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
-        return dict(product=s.product_dict(product), recommended_unit_price=recommended, alternatives=alternatives,
-                    warning="Alternatives require specification verification")
+        return s.visible(dict(product=s.product_dict(product), recommended_unit_price=recommended, alternatives=alternatives,
+                              warning="Alternatives require specification verification"), can_view_cost(p))

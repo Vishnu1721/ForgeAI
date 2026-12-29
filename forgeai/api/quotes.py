@@ -11,7 +11,7 @@ from sqlalchemy.orm.exc import StaleDataError
 from forgeai import cache
 from forgeai import models as m
 from forgeai import services as s
-from forgeai.api.deps import ListParams, Principal, auth, list_params
+from forgeai.api.deps import ListParams, Principal, auth, can_view_cost, list_params, require
 from forgeai.connectors import DatabaseERP
 from forgeai.db import session_scope
 from forgeai.pricing import price
@@ -31,11 +31,11 @@ class RFQ(BaseModel):
 
 
 @router.post("/rfq")
-def create_rfq(body: RFQ, p: Principal = Depends(auth)):
+def create_rfq(body: RFQ, p: Principal = Depends(require("rfq:create"))):
     result = process_rfq(p.tenant, body.model_dump(), actor=p.actor, role=p.role)
     with session_scope() as session:
         cache.bump(s.tenant_id(session, p.tenant))
-    return result
+    return s.visible(result, can_view_cost(p))
 
 
 QUOTE_SORT = {"created_at": m.Quote.created_at, "total": m.Quote.total_cents, "status": m.Quote.status,
@@ -44,6 +44,8 @@ QUOTE_SORT = {"created_at": m.Quote.created_at, "total": m.Quote.total_cents, "s
 
 @router.get("/quotes")
 def list_quotes(response: Response, p: Principal = Depends(auth), lp: ListParams = Depends(list_params)):
+    if not can_view_cost(p) and lp.sort.lstrip("-") in ("cost", "margin"):
+        lp.sort = ""
     with session_scope() as session:
         tid = s.tenant_id(session, p.tenant)
         stmt = select(m.Quote).join(m.Customer, m.Quote.customer_id == m.Customer.id).outerjoin(m.Rfq, m.Quote.rfq_id == m.Rfq.id).where(m.Quote.tenant_id == tid)
@@ -56,7 +58,7 @@ def list_quotes(response: Response, p: Principal = Depends(auth), lp: ListParams
                                        default_sort=m.Quote.created_at.desc(), page=lp.page, page_size=lp.page_size,
                                        status_col=m.Quote.status, status=lp.status)
         response.headers["X-Total-Count"] = str(total)
-        return [s.quote_dict(q) for q in rows]
+        return [s.quote_dict(q, can_view_cost(p)) for q in rows]
 
 
 @router.get("/quotes/{quote_id}")
@@ -65,7 +67,7 @@ def quote_detail(quote_id: str = QuoteId(), p: Principal = Depends(auth)):
         tid = s.tenant_id(session, p.tenant)
         q = s.get_quote(session, tid, quote_id)
         run = session.get(m.WorkflowRun, quote_id)
-        d = s.quote_dict(q)
+        d = s.quote_dict(q, can_view_cost(p))
         d["workflow"] = {"status": run.status, "attempts": run.attempts, "mode": (run.state or {}).get("mode")} if run and run.tenant_id == tid else None
         return d
 
@@ -100,8 +102,10 @@ def transition(action: str = Path(..., pattern=r"^(approve|send|accept|reject)$"
             status = q.status
             now = datetime.now(timezone.utc)
             if action == "approve" and status in ("approval", "review"):
+                if not p.can("quote:review"):
+                    raise HTTPException(403, "Missing permission: quote:review")
                 if status == "approval":
-                    if not p.is_manager:
+                    if not p.can("quote:approve"):
                         raise HTTPException(403, "Manager required")
                     if q.created_by and q.created_by == p.actor:
                         raise HTTPException(403, "Four-eyes rule: you cannot approve a quotation you submitted")
@@ -110,6 +114,8 @@ def transition(action: str = Path(..., pattern=r"^(approve|send|accept|reject)$"
                         approval.decision, approval.decided_by, approval.decided_at = "approved", p.actor, now
                 q.status, q.approved_by, q.approved_at = "approved", p.actor, now
             elif action == "send" and status == "approved":
+                if not p.can("quote:send"):
+                    raise HTTPException(403, "Missing permission: quote:send")
                 if q.valid_until and q.valid_until < date.today():
                     raise HTTPException(409, "Quotation expired; create new quote")
                 if not _prices_current(session, tid, q):
@@ -133,7 +139,7 @@ def transition(action: str = Path(..., pattern=r"^(approve|send|accept|reject)$"
             s.audit(session, tid, action, q.id, p.actor, p.role, "quote", {"from": status, "to": q.status})
             session.flush()
             cache.bump(tid)
-            return s.quote_dict(q)
+            return s.quote_dict(q, can_view_cost(p))
     except StaleDataError as exc:  # optimistic lock: another request changed the quote first
         raise HTTPException(409, "Quote was modified concurrently; reload and retry") from exc
 

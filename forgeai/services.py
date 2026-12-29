@@ -252,5 +252,21 @@ def apply_list(session: Session, stmt: Select, *, q: str, search: list, sort: st
     return list(rows), int(total)
 
 
+COST_KEYS = {"cost", "margin"}
+
+
+def strip_cost(obj: Any) -> Any:
+    """Recursively remove internal cost and margin fields (for roles without cost:read)."""
+    if isinstance(obj, dict):
+        return {k: strip_cost(v) for k, v in obj.items() if k not in COST_KEYS}
+    if isinstance(obj, list):
+        return [strip_cost(v) for v in obj]
+    return obj
+
+
+def visible(obj: Any, can_view_cost: bool) -> Any:
+    return obj if can_view_cost else strip_cost(obj)
+
+
 def now() -> float:
     return time.time()

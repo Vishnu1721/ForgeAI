@@ -8,7 +8,7 @@ from forgeai import cache
 from forgeai import models as m
 from forgeai import services as s
 from forgeai.analytics import summarize
-from forgeai.api.deps import ListParams, Principal, auth, ensure_ready, list_params
+from forgeai.api.deps import ListParams, Principal, auth, can_view_cost, ensure_ready, list_params
 from forgeai.db import get_engine, session_scope
 from forgeai.ingestion import MAX_BYTES, document_text
 
@@ -36,11 +36,6 @@ def readyz(response: Response):
     return {"status": "ready" if ok else "unavailable", "checks": checks}
 
 
-@router.get("/api/me")
-def me(p: Principal = Depends(auth)):
-    return {"tenant": p.tenant, "role": p.role}
-
-
 AUDIT_SORT = {"created_at": m.AuditLog.created_at, "action": m.AuditLog.action, "actor": m.AuditLog.actor}
 
 
@@ -49,6 +44,8 @@ def audit_log(response: Response, p: Principal = Depends(auth), lp: ListParams =
     with session_scope() as session:
         tid = s.tenant_id(session, p.tenant)
         stmt = select(m.AuditLog).where(m.AuditLog.tenant_id == tid)
+        if not p.can("audit:read"):  # sales representatives see only their own actions
+            stmt = stmt.where(m.AuditLog.actor == p.actor)
         rows, total = s.apply_list(session, stmt, q=lp.q, search=[m.AuditLog.action, m.AuditLog.entity_id, m.AuditLog.actor], sort=lp.sort,
                                    sort_map=AUDIT_SORT, default_sort=m.AuditLog.id.desc(), page=lp.page, page_size=lp.page_size)
         response.headers["X-Total-Count"] = str(total)
@@ -85,7 +82,7 @@ def outbox(response: Response, p: Principal = Depends(auth), lp: ListParams = De
         response.headers["X-Total-Count"] = str(total)
         return [{"id": r.id, "customer": codes.get(r.customer_id), "delivery": r.delivery, "status": r.status, "attempts": r.attempts,
                  "created_at": s.ts(r.created_at), "sent_at": s.ts(r.sent_at), "quote_id": r.quote_id,
-                 "quote": s.quote_dict(quotes[r.quote_id]) if r.quote_id in quotes else None,
+                 "quote": s.quote_dict(quotes[r.quote_id], can_view_cost(p)) if r.quote_id in quotes else None,
                  "message": {"subject": r.subject, "body": r.body, "to": r.recipient}} for r in rows]
 
 
@@ -94,7 +91,11 @@ def analytics_summary(p: Principal = Depends(auth)):
     with session_scope() as session:
         tid = s.tenant_id(session, p.tenant)
         rows = session.execute(select(m.Quote.status, m.Quote.total_cents, m.Quote.cost_cents).where(m.Quote.tenant_id == tid)).all()
-        return summarize([{"status": st, "total": t, "cost": c} for st, t, c in rows])
+        summary = summarize([{"status": st, "total": t, "cost": c} for st, t, c in rows])
+        if not can_view_cost(p):  # gross profit reveals aggregate cost
+            summary["gross_profit"] = None
+            summary["gross_margin_percent"] = None
+        return summary
 
 
 @router.get("/api/integrations/status")
