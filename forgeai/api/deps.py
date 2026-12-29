@@ -1,4 +1,4 @@
-"""Request dependencies: database readiness, authentication context and list parameters."""
+"""Request dependencies: database readiness, authentication context, RBAC and list parameters."""
 from __future__ import annotations
 
 import hmac
@@ -6,9 +6,11 @@ import os
 import threading
 from dataclasses import dataclass
 
-from fastapi import Header, HTTPException, Query
+import jwt
+from fastapi import Depends, Header, HTTPException, Query, Request
 
 from forgeai.bootstrap import init_database
+from forgeai.security import decode_access_token, demo_auth_enabled, has_permission, rate_limit
 
 _ready = False
 _lock = threading.Lock()
@@ -36,6 +38,10 @@ class Principal:
     role: str
     actor: str
     user_id: int | None = None
+    name: str | None = None
+    token_jti: str | None = None
+    token_exp: int | None = None
+    demo: bool = False
 
     def __iter__(self):  # backwards-compatible tuple unpacking: tenant, role = principal
         return iter((self.tenant, self.role))
@@ -47,6 +53,9 @@ class Principal:
     def is_manager(self) -> bool:
         return self.role in ("manager", "admin")
 
+    def can(self, permission: str) -> bool:
+        return has_permission(self.role, permission)
+
 
 def _demo_tokens() -> dict[str, tuple[str, str]]:
     return {
@@ -56,20 +65,63 @@ def _demo_tokens() -> dict[str, tuple[str, str]]:
     }
 
 
-def auth(authorization: str = Header("")) -> Principal:
+def _principal_from_jwt(token: str) -> Principal:
+    from forgeai import models as m
+    from forgeai.db import session_scope
+
+    try:
+        claims = decode_access_token(token)
+    except jwt.PyJWTError as exc:
+        raise HTTPException(401, "Invalid or expired token", headers={"WWW-Authenticate": "Bearer"}) from exc
+    # Re-check the user on every request so deactivation and role changes apply immediately.
+    with session_scope() as session:
+        user = session.get(m.User, claims.user_id)
+        if user is None or not user.active or not user.tenant.active or user.tenant.slug != claims.tenant:
+            raise HTTPException(401, "Invalid or expired token", headers={"WWW-Authenticate": "Bearer"})
+        return Principal(tenant=user.tenant.slug, role=user.role, actor=user.email, user_id=user.id, name=user.name,
+                         token_jti=claims.jti, token_exp=claims.exp)
+
+
+def auth(request: Request, authorization: str = Header("")) -> Principal:
     ensure_ready()
     if not authorization.startswith("Bearer "):
-        raise HTTPException(401, "Invalid token")
-    token = authorization[7:]
-    for candidate, (tenant, role) in _demo_tokens().items():
-        if hmac.compare_digest(candidate.encode(), token.encode()):
-            return Principal(tenant=tenant, role=role, actor=f"{tenant}-{role}")
-    raise HTTPException(401, "Invalid token")
+        raise HTTPException(401, "Invalid token", headers={"WWW-Authenticate": "Bearer"})
+    token = authorization[7:].strip()
+    principal: Principal | None = None
+    if token.count(".") == 2:
+        principal = _principal_from_jwt(token)
+    elif demo_auth_enabled():
+        for candidate, (tenant, role) in _demo_tokens().items():
+            if hmac.compare_digest(candidate.encode(), token.encode()):
+                principal = Principal(tenant=tenant, role=role, actor=f"{tenant}-{role}", demo=True)
+                break
+    if principal is None:
+        raise HTTPException(401, "Invalid token", headers={"WWW-Authenticate": "Bearer"})
+    allowed, retry = rate_limit(f"user:{principal.tenant}:{principal.actor}", int(os.getenv("FORGE_RATE_LIMIT_PER_MINUTE", "600")), 60)
+    if not allowed:
+        raise HTTPException(429, "Rate limit exceeded", headers={"Retry-After": str(retry)})
+    request.state.principal = principal
+    return principal
 
 
 def require_manager(p: Principal) -> None:
     if not p.is_manager:
         raise HTTPException(403, "Manager required")
+
+
+def require(permission: str):
+    """Dependency factory enforcing an RBAC permission."""
+
+    def checker(p: Principal = Depends(auth)) -> Principal:
+        if not p.can(permission):
+            raise HTTPException(403, f"Missing permission: {permission}")
+        return p
+
+    return checker
+
+
+def can_view_cost(p: Principal) -> bool:
+    return p.can("cost:read")
 
 
 @dataclass

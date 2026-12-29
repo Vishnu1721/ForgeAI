@@ -263,6 +263,30 @@ def _seed_history(session: Session, tenant: m.Tenant, customers: list[m.Customer
     session.flush()
 
 
+DEV_SEED_PASSWORD = "ForgeAI-Demo-2026!"  # development-only default; documented, never valid in production
+
+
+def seed_users(session: Session) -> int:
+    """Create sales/manager/admin users per tenant. Password: FORGE_SEED_PASSWORD (dev default otherwise)."""
+    import os
+
+    from forgeai.config import get_settings
+    from forgeai.security import hash_password
+
+    password = os.getenv("FORGE_SEED_PASSWORD") or (None if get_settings().is_production else DEV_SEED_PASSWORD)
+    if not password:
+        return 0
+    digest = hash_password(password)
+    created = 0
+    for tenant in session.scalars(select(m.Tenant)):
+        for role, label in (("sales", "Sales Representative"), ("manager", "Sales Manager"), ("admin", "Administrator")):
+            email = f"{role}@{tenant.slug}.example"
+            if session.scalar(select(m.User.id).where(m.User.email == email)) is None:
+                session.add(m.User(tenant_id=tenant.id, email=email, name=f"{tenant.name.split()[0]} {label}", password_hash=digest, role=role))
+                created += 1
+    return created
+
+
 def seed(profile: str = "minimal") -> None:
     with session_scope() as session:
         if profile == "minimal":
@@ -271,6 +295,8 @@ def seed(profile: str = "minimal") -> None:
             seed_demo(session)
         else:
             raise ValueError(f"Unknown seed profile {profile!r}")
+        session.flush()
+        seed_users(session)
 
 
 def main() -> None:

@@ -40,3 +40,9 @@ def init_database() -> None:
     if empty:
         log.info("Seeding empty database with profile %s", profile)
         seed(profile)
+    else:
+        from forgeai.seed import seed_users
+
+        with session_scope() as session:  # databases created before users existed
+            if session.scalar(select(m.User.id).limit(1)) is None:
+                seed_users(session)
