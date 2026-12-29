@@ -23,8 +23,18 @@ client = TestClient(app)
 SALES = {"Authorization": "Bearer demo-sales"}
 MANAGER = {"Authorization": "Bearer demo-manager"}
 PUBLIC = {("GET", "/api/auth/config"), ("POST", "/api/auth/login"), ("POST", "/api/auth/logout"), ("POST", "/api/auth/refresh")}
-ROUTES = sorted({(method, r.path) for r in app.routes if isinstance(r, APIRoute) and r.path.startswith("/api/") for method in r.methods
-                 if method != "HEAD"})
+
+
+def api_routes(routes, prefix=""):
+    """All APIRoutes, including those inside routers that newer FastAPI keeps as unflattened included routers."""
+    for r in routes:
+        if isinstance(r, APIRoute):
+            yield prefix + r.path, r
+        elif hasattr(r, "original_router") and hasattr(r, "include_context"):
+            yield from api_routes(r.original_router.routes, prefix + r.include_context.prefix)
+
+
+ROUTES = sorted({(method, path) for path, r in api_routes(app.routes) if path.startswith("/api/") for method in r.methods if method != "HEAD"})
 FIXED = {"action": None, "kind": "branding", "sku": "SKU-001"}
 BODIES = {  # minimal valid bodies so validation never masks the authorization or tenant check
     ("POST", "/api/assistant/conversations/{conversation_id}/confirm"): {"proposal_id": "p1"},
