@@ -21,7 +21,7 @@ uvicorn app:app --reload
 Open http://localhost:8000/docs for the API. See [docs/DATABASE.md](docs/DATABASE.md) for the schema, seed data,
 SQLite→PostgreSQL migration and backup/recovery. Copy `.env.example` for configuration.
 
-Optional AI: export OPENAI_API_KEY before launching; OPENAI_MODEL defaults to gpt-4o-mini. Without a key, a limited regex parser accepts semicolon-separated lines like `500 kg of Sodium chloride industrial grade; 200 L of Ethanol 99%`. Do not submit confidential data. AI extraction is not verified against live API in this package.
+Optional AI: export OPENAI_API_KEY before launching (OPENAI_MODEL defaults to gpt-4o-mini) to use structured-output extraction. Without a key, the deterministic parser handles emails, bullet lists and common line formats. Every extracted line must be backed by verbatim evidence, and unclear quantities or units become clarification questions. See [docs/RFQ_INTELLIGENCE.md](docs/RFQ_INTELLIGENCE.md). The OpenAI path is tested with a mocked client only. Do not submit confidential data.
 
 ## Enterprise frontend (Next.js)
 
