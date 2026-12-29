@@ -1,6 +1,8 @@
 """Catalog, customers, pricing policy, guided selling and guidance endpoints."""
 from __future__ import annotations
 
+from datetime import datetime, timezone
+
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
@@ -11,7 +13,7 @@ from forgeai import services as s
 from forgeai.api.deps import ListParams, Principal, auth, can_view_cost, list_params, require
 from forgeai.db import session_scope
 from forgeai.search import hybrid_search, make_semantic
-from forgeai.pricing import PricingPolicy, price
+from forgeai.pricing import PricingPolicy, cost_plus, price
 
 router = APIRouter(prefix="/api")
 
@@ -55,12 +57,16 @@ def change_cost(b: Cost, sku: str = Sku(), p: Principal = Depends(require("catal
         session.add(m.PriceHistory(tenant_id=tid, product_id=product.id, cost_cents=b.cost, previous_cost_cents=old, changed_by=p.actor))
         s.audit(session, tid, "cost_change", sku, p.actor, p.role, "product", {"old": old, "new": b.cost})
         policy = s.pricing_policy(session, tid)
-        affected = session.scalars(select(m.QuoteLine.quote_id).join(m.Quote, m.Quote.id == m.QuoteLine.quote_id)
-                                   .where(m.QuoteLine.tenant_id == tid, m.QuoteLine.product_id == product.id, m.Quote.status.in_(OPEN_STATUSES)).distinct()).all()
+        affected = session.scalars(select(m.Quote).join(m.QuoteLine, m.Quote.id == m.QuoteLine.quote_id)
+                                   .where(m.QuoteLine.tenant_id == tid, m.QuoteLine.product_id == product.id, m.Quote.status.in_(OPEN_STATUSES))).unique().all()
+        # Cost-change detection: flag open quotes so reviewers see the alert; sending re-validates prices and is blocked
+        # (409) until the quote is revised and approved again. Sent quotes keep their binding price (informational alert).
+        alert = {"sku": sku, "old_cost": old, "new_cost": b.cost, "at": datetime.now(timezone.utc).isoformat(), "by": p.actor}
+        for q in affected:
+            q.intelligence = {**(q.intelligence or {}), "pricing_alert": {**alert, "action": "informational" if q.status == "sent" else "revise"}}
         cache.bump(tid)
-        from decimal import ROUND_HALF_UP, Decimal
-        recommended = int((Decimal(b.cost) / (1 - Decimal(policy.target_margin) / 100)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
-        return {"old": old, "new": b.cost, "recommended_unit_price": recommended, "affected_quotes": sorted(affected)}
+        recommended = cost_plus(b.cost, policy.target_margin)
+        return {"old": old, "new": b.cost, "recommended_unit_price": recommended, "affected_quotes": sorted(q.id for q in affected)}
 
 
 CUSTOMER_SORT = {"id": m.Customer.code, "name": m.Customer.name, "segment": m.Customer.segment, "discount": m.DiscountTier.percent, "region": m.Customer.region}
@@ -114,11 +120,12 @@ def update_policy(policy: PricingPolicy, p: Principal = Depends(require("policy:
         raise HTTPException(422, "Minimum exceeds target margin")
     with session_scope() as session:
         tid = s.tenant_id(session, p.tenant)
-        before = s.pricing_policy(session, tid).model_dump()
-        s.save_pricing_policy(session, tid, policy, p.actor)
-        s.audit(session, tid, "pricing_policy_change", "pricing", p.actor, p.role, "policy", {"before": before, "after": policy.model_dump()})
+        before = s.pricing_policy(session, tid).model_dump(mode="json")
+        version = s.save_pricing_policy(session, tid, policy, p.actor)
+        s.audit(session, tid, "pricing_policy_change", "pricing", p.actor, p.role, "policy",
+                {"before": before, "after": policy.model_dump(mode="json"), "version": version})
         cache.bump(tid)
-    return policy
+    return {**policy.model_dump(mode="json"), "version": version}
 
 
 @router.get("/selling/recommendations")
@@ -153,7 +160,6 @@ def guidance(sku: str = Sku(), p: Principal = Depends(auth)):
         if product.category_id is not None:
             stmt = stmt.where(m.Product.category_id == product.category_id)
         alternatives = [s.product_dict(x) for x in session.scalars(stmt.order_by(m.Product.sku).limit(10)).unique()]
-        from decimal import ROUND_HALF_UP, Decimal
-        recommended = int((Decimal(product.cost_cents) / (1 - Decimal(policy.target_margin) / 100)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+        recommended = cost_plus(product.cost_cents, policy.target_margin)
         return s.visible(dict(product=s.product_dict(product), recommended_unit_price=recommended, alternatives=alternatives,
                               warning="Alternatives require specification verification"), can_view_cost(p))
