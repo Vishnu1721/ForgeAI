@@ -8,7 +8,8 @@ OTHER = {'Authorization': 'Bearer other-sales'}
 
 
 def test_me():
-    assert client.get('/api/me', headers=SALES).json() == {'tenant': 'demo', 'role': 'sales'}
+    me = client.get('/api/me', headers=SALES).json()
+    assert me['tenant'] == 'demo' and me['role'] == 'sales' and me['demo'] is True and 'cost:read' not in me['permissions']
     assert client.get('/api/me').status_code == 401
 
 
@@ -25,7 +26,7 @@ def test_quote_detail_and_workflow_list():
 
 
 def test_list_pagination_search_sort():
-    r = client.get('/api/products?page=1&page_size=2&sort=-cost', headers=SALES)
+    r = client.get('/api/products?page=1&page_size=2&sort=-cost', headers={'Authorization': 'Bearer demo-manager'})
     assert r.status_code == 200 and r.headers['X-Total-Count'] == '5'
     items = r.json()
     assert len(items) == 2 and items[0]['cost'] >= items[1]['cost']

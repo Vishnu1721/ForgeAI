@@ -4,6 +4,8 @@ import tempfile
 
 os.environ.setdefault("FORGE_DB", os.path.join(tempfile.mkdtemp(prefix="forgeai-test-"), "forge.db"))
 os.environ.setdefault("FORGE_SEED", "minimal")
+# The whole suite logs in from one test client address; per-email limits and lockout are still exercised.
+os.environ.setdefault("FORGE_LOGIN_RATE_PER_IP", "100000")
 os.environ.pop("OPENAI_API_KEY", None)
 os.environ.pop("DATABASE_URL", None) if not os.getenv("FORGE_TEST_DATABASE_URL") else os.environ.update(DATABASE_URL=os.environ["FORGE_TEST_DATABASE_URL"])
 os.environ.pop("REDIS_URL", None) if not os.getenv("FORGE_TEST_REDIS_URL") else os.environ.update(REDIS_URL=os.environ["FORGE_TEST_REDIS_URL"])

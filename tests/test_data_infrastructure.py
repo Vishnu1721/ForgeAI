@@ -91,7 +91,8 @@ def test_tenant_isolation_across_resources():
     assert all(x["id"] != q["id"] for x in other_quotes)
     # Same SKU exists in both tenants as separate rows; a cost change in one tenant does not leak.
     assert client.post("/api/products/SKU-003/cost", json={"cost": 999}, headers=MANAGER).status_code == 200
-    other_cost = [p for p in client.get("/api/products?q=SKU-003", headers={"Authorization": "Bearer other-sales"}).json()]
+    token = client.post("/api/auth/login", json={"email": "manager@other.example", "password": "ForgeAI-Demo-2026!"}).json()["access_token"]
+    other_cost = client.get("/api/products?q=SKU-003", headers={"Authorization": f"Bearer {token}"}).json()
     assert other_cost[0]["cost"] == 450
 
 
