@@ -155,6 +155,31 @@ def save_pricing_policy(session: Session, tid: int, policy: PricingPolicy, actor
     return version
 
 
+OPEN_QUOTE_STATUSES = ("clarification", "review", "approval", "approved", "sent")
+
+
+def apply_cost_change(session: Session, tid: int, product: m.Product, new_cost: int, actor: str | None, role: str | None,
+                      source: str = "manual") -> list[str]:
+    """Set a product's cost, record price history and audit, and flag open quotes that use it.
+
+    Flagged quotes show a pricing alert; sending re-prices and is blocked until the quote is revised and reapproved.
+    Sent quotes keep their binding price (informational alert). Returns the affected quote ids.
+    """
+    old = product.cost_cents
+    if old == new_cost:
+        return []
+    product.cost_cents = new_cost
+    session.add(m.PriceHistory(tenant_id=tid, product_id=product.id, cost_cents=new_cost, previous_cost_cents=old, changed_by=actor, source=source))
+    audit(session, tid, "cost_change", product.sku, actor, role, "product", {"old": old, "new": new_cost, "source": source})
+    affected = session.scalars(select(m.Quote).join(m.QuoteLine, m.Quote.id == m.QuoteLine.quote_id)
+                               .where(m.QuoteLine.tenant_id == tid, m.QuoteLine.product_id == product.id,
+                                      m.Quote.status.in_(OPEN_QUOTE_STATUSES))).unique().all()
+    alert = {"sku": product.sku, "old_cost": old, "new_cost": new_cost, "at": datetime.now(timezone.utc).isoformat(), "by": actor, "source": source}
+    for q in affected:
+        q.intelligence = {**(q.intelligence or {}), "pricing_alert": {**alert, "action": "informational" if q.status == "sent" else "revise"}}
+    return sorted(q.id for q in affected)
+
+
 def pricing_snapshot(session: Session, tid: int, policy: PricingPolicy) -> dict[str, Any]:
     return {**policy.model_dump(mode="json"), "policy_version": policy_version(session, tid)}
 

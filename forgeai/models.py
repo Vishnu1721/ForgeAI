@@ -147,6 +147,7 @@ class Customer(Base, Timestamped):
     region: Mapped[str | None] = mapped_column(String(60))
     discount_tier_id: Mapped[int | None] = mapped_column(ForeignKey("discount_tiers.id", ondelete="SET NULL"))
     active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    crm_id: Mapped[str | None] = mapped_column(String(80))
 
     discount_tier: Mapped[DiscountTier | None] = relationship(lazy="joined")
     contracts: Mapped[list["Contract"]] = relationship(back_populates="customer", lazy="selectin")
@@ -205,6 +206,34 @@ class PricingPolicyVersion(Base):
     created_by: Mapped[str | None] = mapped_column(String(200))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
     note: Mapped[str | None] = mapped_column(String(300))
+
+
+class IntegrationRun(Base):
+    """One sync, push or reconciliation job against an external system, with counts and errors."""
+
+    __tablename__ = "integration_runs"
+    __table_args__ = (Index("ix_integration_runs_tenant_started", "tenant_id", "started_at"),)
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    tenant_id: Mapped[int] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    system: Mapped[str] = mapped_column(String(20), nullable=False)
+    job: Mapped[str] = mapped_column(String(40), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), default="running", nullable=False)
+    stats: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    error: Mapped[str | None] = mapped_column(Text)
+    triggered_by: Mapped[str | None] = mapped_column(String(200))
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class IntegrationCursor(Base):
+    """Incremental sync position per tenant, system and job."""
+
+    __tablename__ = "integration_cursors"
+    tenant_id: Mapped[int] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), primary_key=True)
+    system: Mapped[str] = mapped_column(String(20), primary_key=True)
+    job: Mapped[str] = mapped_column(String(40), primary_key=True)
+    cursor: Mapped[str | None] = mapped_column(String(200))
+    last_success_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Rfq(Base):
@@ -323,8 +352,10 @@ class Order(Base, Timestamped):
     total_cents: Mapped[int] = mapped_column(BigInteger, nullable=False)
     cost_cents: Mapped[int] = mapped_column(BigInteger, default=0, nullable=False)
     status: Mapped[str] = mapped_column(String(20), default="reserved", nullable=False)
-    external_ref: Mapped[str | None] = mapped_column(String(100))
+    external_ref: Mapped[str | None] = mapped_column(String(100))  # ERP sales order number once pushed
     idempotency_key: Mapped[str | None] = mapped_column(String(100), unique=True)
+    erp_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    crm_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class OutboxMessage(Base):
