@@ -40,6 +40,10 @@ services:
       FORGE_EMAIL_MODE: ${FORGE_EMAIL_MODE:-simulated}
       FORGE_SMTP_HOST: ${FORGE_SMTP_HOST:-mailpit}
       FORGE_SMTP_PORT: ${FORGE_SMTP_PORT:-1025}
+      FORGE_LOG_FORMAT: ${FORGE_LOG_FORMAT:-json}
+      FORGE_METRICS_TOKEN: ${FORGE_METRICS_TOKEN:-}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_SERVICE_NAME: forgeai-api
     ports: ["127.0.0.1:8000:8000"]
     depends_on:
       db: {condition: service_healthy}
@@ -64,6 +68,9 @@ services:
       TEMPORAL_ADDRESS: temporal:7233
       FORGE_AUTO_MIGRATE: "false"
       FORGE_SEED: none
+      FORGE_LOG_FORMAT: ${FORGE_LOG_FORMAT:-json}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_SERVICE_NAME: forgeai-worker
     depends_on:
       db: {condition: service_healthy}
       temporal: {condition: service_healthy}
@@ -101,6 +108,19 @@ services:
       MP_SMTP_AUTH_ACCEPT_ANY: "true"
       MP_SMTP_AUTH_ALLOW_INSECURE: "true"
     ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+  # --- observability profile: traces (Jaeger UI :16686) and metrics (Prometheus :9090) ---
+  # Start with: OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318 docker compose --profile observability up -d
+  jaeger:
+    profiles: [observability]
+    image: jaegertracing/jaeger:2.23.0
+    ports: ["127.0.0.1:16686:16686", "127.0.0.1:4318:4318"]
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v3.13.7
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=2d"]
+    volumes: ["./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+    depends_on: [api]
 volumes:
   mockdata:
   temporal:
