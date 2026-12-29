@@ -43,3 +43,6 @@ dist/
 
 # Logs
 *.log
+
+# LangGraph SQLite checkpoints (development)
+*.checkpoints.sqlite*
