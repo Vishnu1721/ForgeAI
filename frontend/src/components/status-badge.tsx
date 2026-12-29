@@ -39,7 +39,7 @@ export function StatusBadge({ status, className }: { status: string | undefined 
     <span
       className={cn(
         "inline-flex h-5 items-center rounded-full px-2 text-xs font-medium whitespace-nowrap",
-        STYLES[s] ?? "bg-muted text-muted-foreground",
+        STYLES[s] ?? "bg-muted text-foreground",
         className,
       )}
     >

@@ -1,8 +1,8 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { useState } from "react";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/page";
 import { StatusBadge } from "@/components/status-badge";
@@ -31,12 +31,28 @@ export default function ApprovalsPage() {
   return (
     <>
       <PageHeader title="Approval center" description="Quotations awaiting human decision. Agents never approve their own quotations." />
-      <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)} className="mb-4">
-        <TabsList>
-          <TabsTrigger value="approval">Manager approval</TabsTrigger>
-          <TabsTrigger value="review">Sales review</TabsTrigger>
-        </TabsList>
-      </Tabs>
+      {/* A filter, not tabs: there are no separate tab panels, so plain toggle buttons carry the right semantics. */}
+      <div role="group" aria-label="Queue" className="mb-4 inline-flex rounded-lg bg-muted p-1">
+        {(
+          [
+            ["approval", "Manager approval"],
+            ["review", "Sales review"],
+          ] as const
+        ).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={tab === value}
+            onClick={() => setTab(value)}
+            className={cn(
+              "rounded-md px-3 py-1 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+              tab === value ? "bg-background text-foreground shadow-sm" : "text-foreground/80 hover:text-foreground",
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
       {tab === "approval" && me.data?.role === "sales" && (
         <p className="mb-4 text-sm text-muted-foreground">You can view and reject these quotations; approval requires a manager.</p>
       )}

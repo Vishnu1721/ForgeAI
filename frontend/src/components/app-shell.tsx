@@ -39,6 +39,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
@@ -95,6 +96,20 @@ function ApprovalCount() {
   return n ? <SidebarMenuBadge aria-label={`${n} pending approvals`}>{n}</SidebarMenuBadge> : null;
 }
 
+/** Sidebar link that also closes the mobile sidebar sheet, so the destination page is not hidden behind it. */
+function NavLink(props: React.ComponentProps<typeof Link>) {
+  const { isMobile, setOpenMobile } = useSidebar();
+  return (
+    <Link
+      {...props}
+      onClick={(e) => {
+        props.onClick?.(e);
+        if (isMobile) setOpenMobile(false);
+      }}
+    />
+  );
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const boot = useQuery({ queryKey: ["session-bootstrap"], queryFn: async () => { await bootstrapSession(); return true; }, staleTime: Infinity });
   const session = useSession();
@@ -137,10 +152,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   {group.items.map((item) => (
                     <SidebarMenuItem key={item.href}>
                       <SidebarMenuButton asChild isActive={isActive(pathname, item.href)} tooltip={item.label}>
-                        <Link href={item.href} aria-current={isActive(pathname, item.href) ? "page" : undefined}>
+                        <NavLink href={item.href} aria-current={isActive(pathname, item.href) ? "page" : undefined}>
                           <item.icon />
                           <span>{item.label}</span>
-                        </Link>
+                        </NavLink>
                       </SidebarMenuButton>
                       {item.badge && <ApprovalCount />}
                     </SidebarMenuItem>
@@ -179,7 +194,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Button>
           </div>
         </header>
-        <main id="main" className="mx-auto w-full max-w-7xl flex-1 p-4 md:p-6">
+        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 p-4 outline-none md:p-6">
           {children}
         </main>
       </SidebarInset>
