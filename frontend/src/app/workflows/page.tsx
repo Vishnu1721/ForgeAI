@@ -38,7 +38,7 @@ function RunSheet({ id, onClose }: { id: string | null; onClose: () => void }) {
                 <span className="text-muted-foreground">
                   engine {run.data.engine ?? "inline"} · {run.data.attempts} attempt(s)
                 </span>
-                <Link className="ml-auto text-primary underline-offset-4 hover:underline" href={`/quotes/${run.data.id}`}>
+                <Link className="ml-auto text-primary underline-offset-4 hover:underline" href={`/quotes/${run.data.kind === "quote_fulfillment" ? run.data.id.slice(2) : run.data.id}`}>
                   Open quote
                 </Link>
               </div>
@@ -98,6 +98,7 @@ export default function WorkflowsPage() {
 
   const columns: Column<WorkflowRow>[] = [
     { key: "id", header: "Run", cell: (r) => <span className="font-mono text-xs">{shortId(r.id)}</span> },
+    { key: "kind", header: "Workflow", cell: (r) => (r.kind === "quote_fulfillment" ? `Fulfillment · ${r.engine ?? "inline"}` : `RFQ · ${r.engine ?? "inline"}`) },
     { key: "customer", header: "Customer", sortable: true, cell: (r) => name(r.customer) },
     { key: "mode", header: "Extraction", cell: (r) => r.mode ?? "—" },
     { key: "items", header: "Lines", align: "right", sortable: true, cell: (r) => r.items ?? 0 },
@@ -122,7 +123,7 @@ export default function WorkflowsPage() {
         <StatCard label="Running / retryable" value={(counts.running ?? 0) + (counts.retryable ?? 0)} tone={counts.retryable ? "warn" : undefined} />
         <StatCard label="Runs with retries" value={retries} />
       </div>
-      <DataTable caption="Workflow runs" table={table} query={runs} columns={columns} statuses={["running", "awaiting_approval", "retryable", "needs_customer", "completed", "failed"]} emptyTitle="No workflow runs" onRowClick={(r) => setOpen(r.id)} />
+      <DataTable caption="Workflow runs" table={table} query={runs} columns={columns} statuses={["running", "awaiting_approval", "awaiting_customer", "retryable", "needs_customer", "completed", "failed", "expired"]} emptyTitle="No workflow runs" onRowClick={(r) => setOpen(r.id)} />
       <RunSheet id={open} onClose={() => setOpen(null)} />
     </>
   );

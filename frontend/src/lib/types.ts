@@ -149,7 +149,7 @@ export type AuditEntry = { id: string; action: string; record: string; actor?: s
 
 export type InboxEntry = { id: string; customer: string; text: string; source_id: string; created_at?: number | string; status?: string };
 
-export type WorkflowRow = { id: string; status?: string; attempts: number; mode?: string | null; customer?: string; items?: number };
+export type WorkflowRow = { id: string; kind?: string; engine?: string; status?: string; attempts: number; mode?: string | null; customer?: string; items?: number };
 
 export type AnalyticsSummary = {
   quotes: number;
@@ -192,7 +192,6 @@ export type IntegrationStatus = Record<string, { provider: string; mode: string;
 export const QUOTE_STATUSES = ["clarification", "review", "approval", "approved", "sent", "ordered", "rejected"];
 
 export type WorkflowDetail = WorkflowRow & {
-  engine?: string;
   last_error?: string | null;
   steps?: (TraceStep & { attempt: number; seq: number; started_at?: string })[];
   pending?: { type: string; quote_id: string; required_role: string; reasons: string[]; status: string } | null;

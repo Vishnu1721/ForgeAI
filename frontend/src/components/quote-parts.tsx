@@ -169,7 +169,8 @@ const ACTIONS: Record<string, { action: string; label: string; icon: React.React
     { action: "reject", label: "Reject", icon: <XCircle />, variant: "destructive", describe: "Reject this quotation. This cannot be undone." },
   ],
   sent: [
-    { action: "accept", label: "Record acceptance", icon: <ShoppingCart />, describe: "Record the customer's acceptance. Inventory will be reserved and an order created." },
+    { action: "accept", label: "Record acceptance", icon: <ShoppingCart />, describe: "Signals the fulfillment workflow: inventory is reserved, exactly one order is created and a confirmation is queued." },
+    { action: "reject", label: "Customer declined", icon: <XCircle />, variant: "outline", describe: "Record that the customer declined this quotation. The fulfillment workflow ends without an order." },
   ],
 };
 

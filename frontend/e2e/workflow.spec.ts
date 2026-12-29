@@ -213,3 +213,23 @@ test("MCP tool console: discovery, permitted call and forbidden call", async ({ 
   await page.getByRole("button", { name: "Call over MCP" }).click();
   await expect(page.getByText(/Error: Forbidden: list_pending_approvals requires permission quote:approve/)).toBeVisible();
 });
+
+test("fulfillment: sent quotation declined by the customer, workflow recorded", async ({ page }) => {
+  await signIn(page, /Demo tenant · Sales representative/);
+  await page.getByRole("link", { name: "Processing workspace" }).click();
+  await page.getByLabel("Customer account").click();
+  await page.getByRole("option", { name: /Acme Manufacturing/ }).click();
+  await page.getByLabel("Request text").fill("17 L of Ethanol 99%");
+  await page.getByRole("button", { name: "Run agent pipeline" }).click();
+  for (const [button, status] of [
+    ["Approve", "approved"],
+    ["Send to customer", "sent"],
+    ["Customer declined", "rejected"],
+  ]) {
+    await page.getByRole("button", { name: button, exact: true }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: button, exact: true }).click();
+    await expect(page.getByText(`Quote is now ${status}`)).toBeVisible();
+  }
+  await page.getByRole("link", { name: "Workflow monitor" }).click();
+  await expect(page.getByRole("row").filter({ hasText: "Fulfillment · inline" }).first()).toContainText("Rejected");
+});
