@@ -10,7 +10,7 @@ from forgeai import services as s
 from forgeai.analytics import summarize
 from forgeai.api.deps import ListParams, Principal, auth, can_view_cost, ensure_ready, list_params
 from forgeai.db import get_engine, session_scope
-from forgeai.ingestion import MAX_BYTES, document_text
+from forgeai.ingestion import MAX_BYTES, parse_document
 
 router = APIRouter()
 
@@ -108,7 +108,7 @@ def integration_status(p: Principal = Depends(auth)):
 def preview_document(file: UploadFile = File(...), p: Principal = Depends(auth)):
     try:
         data = file.file.read(MAX_BYTES + 1)
-        return {"text": document_text(file.filename or "", data)}
+        return parse_document(file.filename or "", data)
     except Exception as exc:
         raise HTTPException(422, str(exc) if isinstance(exc, ValueError) else "Unable to read document") from exc
     finally:
