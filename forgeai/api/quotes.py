@@ -1,7 +1,7 @@
 """RFQ intake, quotation lifecycle, inbox and workflow endpoints."""
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Response
 from typing import Literal
@@ -14,9 +14,8 @@ from forgeai import cache
 from forgeai import models as m
 from forgeai import services as s
 from forgeai.api.deps import ListParams, Principal, auth, can_view_cost, list_params, require
-from forgeai.connectors import DatabaseERP
 from forgeai.db import session_scope
-from forgeai.pricing import price
+from forgeai.fulfillment.engine import EngineUnavailable, get_engine, valid_seconds
 from forgeai.quote_email import compose
 from forgeai import graph
 from forgeai.workflow import process_rfq
@@ -94,15 +93,44 @@ def email_preview(quote_id: str = QuoteId(), p: Principal = Depends(auth)):
         return compose(q.id, s.quote_dict(q), s.customer_dict(q.customer))
 
 
-def _prices_current(session, tid: int, q: m.Quote) -> bool:
-    customer = s.customer_dict(q.customer)
-    policy = s.pricing_policy(session, tid)
-    for line in q.lines:
-        product = s.product_dict(s.get_product(session, tid, line.sku))
-        fresh = price(product, line.quantity, customer, policy)
-        if fresh["total"] != line.total_cents or fresh["cost"] != line.cost_cents:
-            return False
-    return True
+FULFILLMENT_PERMISSION = {"send": "quote:send", "accept": "quote:accept", "reject": "quote:reject"}
+ERROR_STATUS = {"InvalidState": 409, "StaleQuote": 409, "Expired": 409, "InsufficientInventory": 409, "OrderConflict": 409}
+
+
+def _fulfillment(action: str, quote_id: str, p: Principal):
+    """send / customer accept / customer reject through the fulfillment engine (Temporal or inline)."""
+    if not p.can(FULFILLMENT_PERMISSION[action]):
+        raise HTTPException(403, f"Missing permission: {FULFILLMENT_PERMISSION[action]}")
+    with session_scope() as session:
+        tid = s.tenant_id(session, p.tenant)
+        q = s.get_quote(session, tid, quote_id)
+        if (action == "send" and q.status != "approved") or (action != "send" and q.status != "sent"):
+            raise HTTPException(409, "Invalid state transition")
+        inp = {"tenant": p.tenant, "quote_id": q.id, "actor": p.actor, "role": p.role, "valid_seconds": valid_seconds(q.valid_until)}
+    engine = get_engine()
+    try:
+        if action == "send":
+            result = engine.start(inp)
+        else:
+            result = engine.decide(inp, {"decision": action, "actor": p.actor, "role": p.role})
+    except EngineUnavailable as exc:
+        raise HTTPException(503, "Workflow engine unavailable; retry later") from exc
+    if result.get("state") == "failed" and result.get("error"):
+        error = result["error"]
+        raise HTTPException(ERROR_STATUS.get(error["kind"], 503), error["message"])
+    if result.get("state") == "expired":
+        raise HTTPException(409, "Quotation expired; create new quote")
+    with session_scope() as session:
+        tid = s.tenant_id(session, p.tenant)
+        cache.bump(tid)
+        d = s.quote_dict(s.get_quote(session, tid, quote_id), can_view_cost(p))
+        d["fulfillment"] = {k: result.get(k) for k in ("state", "engine", "order")}
+        return d
+
+
+def _status(quote_id: str, p: Principal) -> str:
+    with session_scope() as session:
+        return s.get_quote(session, s.tenant_id(session, p.tenant), quote_id).status
 
 
 def _authorize_decision(q: m.Quote, action: str, p: Principal) -> None:
@@ -149,6 +177,8 @@ def transition(action: str = Path(..., pattern=r"^(approve|send|accept|reject)$"
         result = _graph_decision(quote_id, action, p)
         if result is not None:
             return result
+    if action in ("send", "accept") or (action == "reject" and _status(quote_id, p) == "sent"):
+        return _fulfillment(action, quote_id, p)
     try:
         with session_scope() as session:
             tid = s.tenant_id(session, p.tenant)
@@ -162,23 +192,9 @@ def transition(action: str = Path(..., pattern=r"^(approve|send|accept|reject)$"
                     if approval:
                         approval.decision, approval.decided_by, approval.decided_at = "approved", p.actor, now
                 q.status, q.approved_by, q.approved_at = "approved", p.actor, now
-            elif action == "send" and status == "approved":
-                if not p.can("quote:send"):
-                    raise HTTPException(403, "Missing permission: quote:send")
-                if q.valid_until and q.valid_until < date.today():
-                    raise HTTPException(409, "Quotation expired; create new quote")
-                if not _prices_current(session, tid, q):
-                    raise HTTPException(409, "Price changed; create new quote")
-                quote_view = s.quote_dict(q)
-                message = compose(q.id, quote_view, s.customer_dict(q.customer))
-                session.add(m.OutboxMessage(id=s.uid(), tenant_id=tid, quote_id=q.id, customer_id=q.customer_id, recipient=q.customer.email,
-                                            subject=message["subject"], body=message["body"], status="simulated", delivery="simulated",
-                                            idempotency_key=f"quote-send:{q.id}:v{q.version}"))
-                q.status, q.sent_at = "sent", now
-            elif action == "accept" and status == "sent":
-                DatabaseERP(session, tid).reserve(q, p.actor)
-                q.status = "ordered"
             elif action == "reject" and status in ("review", "approval", "approved"):
+                if not p.can("quote:reject"):
+                    raise HTTPException(403, "Missing permission: quote:reject")
                 approval = session.scalars(select(m.Approval).where(m.Approval.quote_id == q.id, m.Approval.decision.is_(None))).first()
                 if approval:
                     approval.decision, approval.decided_by, approval.decided_at = "rejected", p.actor, now
