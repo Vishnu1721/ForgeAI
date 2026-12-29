@@ -2,7 +2,8 @@
 # `docker compose up --build` for API + PostgreSQL (pgvector) + Redis.
 # `docker compose --profile full up --build` adds the Temporal dev server (UI on :8233), the fulfillment worker and the
 # mock ERP/CRM services (local stand-ins). Point the API at them with FORGE_ERP_URL=http://mock-erp:8101 and
-# FORGE_CRM_URL=http://mock-crm:8102 in .env.
+# FORGE_CRM_URL=http://mock-crm:8102 in .env. Mailpit (local SMTP capture, UI on :8025) receives quotation emails
+# when FORGE_EMAIL_MODE=smtp and FORGE_SMTP_HOST=mailpit; nothing is ever sent to real recipients.
 name: forgeai
 services:
   db:
@@ -36,6 +37,9 @@ services:
       FORGE_ERP_API_KEY: ${FORGE_ERP_API_KEY:-}
       FORGE_CRM_URL: ${FORGE_CRM_URL:-}
       FORGE_CRM_API_KEY: ${FORGE_CRM_API_KEY:-}
+      FORGE_EMAIL_MODE: ${FORGE_EMAIL_MODE:-simulated}
+      FORGE_SMTP_HOST: ${FORGE_SMTP_HOST:-mailpit}
+      FORGE_SMTP_PORT: ${FORGE_SMTP_PORT:-1025}
     ports: ["127.0.0.1:8000:8000"]
     depends_on:
       db: {condition: service_healthy}
@@ -89,6 +93,14 @@ services:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8102/health', timeout=3)"]
       interval: 10s
       retries: 10
+  mailpit:
+    profiles: [full]
+    image: axllent/mailpit:v1.35.1
+    environment:
+      MP_MAX_MESSAGES: "500"
+      MP_SMTP_AUTH_ACCEPT_ANY: "true"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
 volumes:
   mockdata:
   temporal:
