@@ -239,6 +239,8 @@ class Quote(Base, Timestamped):
     extracted_lines: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
     agent_trace: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
     pricing_snapshot: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    # Extraction intelligence: clarification questions, delivery, customer identification, confidence, flags, duplicates.
+    intelligence: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False, server_default="{}")
     valid_until: Mapped[date | None] = mapped_column(Date)
     created_by: Mapped[str | None] = mapped_column(String(200))
     approved_by: Mapped[str | None] = mapped_column(String(200))

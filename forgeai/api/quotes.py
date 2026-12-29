@@ -4,7 +4,9 @@ from __future__ import annotations
 from datetime import date, datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Response
-from pydantic import BaseModel, Field
+from typing import Literal
+
+from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import select
 from sqlalchemy.orm.exc import StaleDataError
 
@@ -25,14 +27,21 @@ def QuoteId():
 
 
 class RFQ(BaseModel):
-    customer: str = Field(min_length=1, max_length=40)
+    customer: str | None = Field(None, min_length=1, max_length=40, description="Customer account code; omit to auto-identify")
     text: str = Field(min_length=1, max_length=20000)
     source_id: str = Field(min_length=1, max_length=200)
+    sender_email: EmailStr | None = None
+    subject: str | None = Field(None, max_length=300)
+    channel: Literal["api", "email", "upload", "portal"] | None = None
+    allow_duplicate: bool = Field(False, description="Confirm that a repeat of a recent identical RFQ is intentional")
 
 
 @router.post("/rfq")
 def create_rfq(body: RFQ, p: Principal = Depends(require("rfq:create"))):
-    result = process_rfq(p.tenant, body.model_dump(), actor=p.actor, role=p.role)
+    payload = body.model_dump(exclude_none=True)
+    if not payload.get("allow_duplicate"):
+        payload.pop("allow_duplicate", None)
+    result = process_rfq(p.tenant, payload, actor=p.actor, role=p.role)
     with session_scope() as session:
         cache.bump(s.tenant_id(session, p.tenant))
     return s.visible(result, can_view_cost(p))

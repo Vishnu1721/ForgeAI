@@ -160,6 +160,8 @@ def quote_dict(q: m.Quote, include_cost: bool = True) -> dict[str, Any]:
         "total": q.total_cents,
         "status": q.status,
         "agent_trace": list(q.agent_trace or []),
+        "intelligence": dict(q.intelligence or {}),
+        "sender_email": (q.rfq.meta or {}).get("sender_email") if q.rfq else None,
         "valid_until": ts(q.valid_until),
         "created_at": ts(q.created_at),
         "updated_at": ts(q.updated_at),
