@@ -265,3 +265,16 @@ test("pricing: waterfall, cost change detected, revision needs reapproval", asyn
     await request.post(`${api}/products/SKU-002/cost`, { headers: manager, data: { cost: product.cost } });
   }
 });
+
+test("integrations: live mock ERP/CRM sync and reconciliation", async ({ page }) => {
+  await signIn(page, /Demo tenant · Sales manager/);
+  await page.getByRole("link", { name: "Settings & integrations" }).click();
+  await expect(page.getByText("ForgeAI mock ERP service (local stand-in)")).toBeVisible();
+  await page.getByRole("button", { name: "Reconcile" }).click();
+  await expect(page.getByText(/Reconciliation: [1-9]\d* differences/)).toBeVisible(); // seeded drift before the first sync
+  await page.getByRole("button", { name: "Sync now" }).click();
+  await expect(page.getByText(/Sync finished: erp\/items succeeded/)).toBeVisible({ timeout: 20_000 });
+  await page.getByRole("button", { name: "Reconcile" }).click();
+  await expect(page.getByText("Reconciliation: 0 differences")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("cell", { name: "erp/orders" }).first()).toBeVisible();
+});

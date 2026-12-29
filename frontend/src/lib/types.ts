@@ -192,7 +192,34 @@ export type Recommendation = {
   explanation?: string[];
 };
 
-export type IntegrationStatus = Record<string, { provider: string; mode: string; [k: string]: unknown }>;
+export type IntegrationRun = {
+  id: string;
+  system: string;
+  job: string;
+  status: string;
+  stats?: Record<string, unknown>;
+  error?: string | null;
+  started_at?: string;
+  finished_at?: string | null;
+};
+
+export type IntegrationStatus = Record<
+  string,
+  {
+    provider: string;
+    mode: string;
+    configured?: boolean;
+    healthy?: boolean;
+    label?: string;
+    note?: string;
+    endpoint?: string;
+    tenant?: string;
+    latency_ms?: number;
+    circuit?: { state: string; retry_in_seconds: number; consecutive_failures: number };
+    recent_runs?: IntegrationRun[];
+    [k: string]: unknown;
+  }
+>;
 
 export const QUOTE_STATUSES = ["clarification", "review", "approval", "approved", "sent", "ordered", "rejected", "superseded", "expired"];
 
