@@ -270,10 +270,30 @@ def _seed_history(session: Session, tenant: m.Tenant, customers: list[m.Customer
                                         subject=f"Quotation {q.number}", body=f"Synthetic historical quotation {q.number}.", status="simulated",
                                         delivery="simulated", idempotency_key=f"quote-send:{rid}:v1", created_at=q.sent_at, sent_at=q.sent_at))
         if status == "ordered":
-            session.add(m.Order(id=s.uid(), tenant_id=tenant.id, quote_id=rid, customer_id=customer.id, number=s.next_number(session, tenant.id, "order", "SO"),
-                                total_cents=total, cost_cents=cost, status=rnd.choice(["reserved", "confirmed", "shipped", "shipped"]),
-                                idempotency_key=f"order:{rid}", created_at=q.sent_at + timedelta(days=rnd.uniform(0.5, 10))))
+            order = m.Order(id=s.uid(), tenant_id=tenant.id, quote_id=rid, customer_id=customer.id, number=s.next_number(session, tenant.id, "order", "SO"),
+                            total_cents=total, cost_cents=cost, status=rnd.choice(["reserved", "confirmed", "shipped", "shipped"]),
+                            idempotency_key=f"order:{rid}", created_at=q.sent_at + timedelta(days=rnd.uniform(0.5, 10)))
+            _order_lifecycle(order, now, random.Random(f"{SEED}:{rid}"))  # separate stream: keeps the rest of the demo data stable
+            session.add(order)
     session.flush()
+
+
+def _order_lifecycle(order: m.Order, now: datetime, rnd: random.Random) -> None:
+    """Realistic fulfilment history: older orders are delivered (revenue recognized), recent ones shipped or reserved."""
+    created = order.created_at if order.created_at.tzinfo else order.created_at.replace(tzinfo=timezone.utc)
+    if created > now:
+        order.created_at = created = now - timedelta(hours=1)
+    age = (now - created).days
+    order.status = "reserved"
+    if rnd.random() < 0.04 and age > 3:
+        order.status, order.cancelled_at = "cancelled", created + timedelta(days=rnd.uniform(0.2, 3))
+        return
+    ship = created + timedelta(days=rnd.uniform(1, 6))
+    deliver = ship + timedelta(days=rnd.uniform(2, 12))
+    if deliver < now and rnd.random() < 0.92:
+        order.status, order.shipped_at, order.delivered_at = "delivered", ship, deliver
+    elif ship < now:
+        order.status, order.shipped_at = "shipped", ship
 
 
 DEV_SEED_PASSWORD = "ForgeAI-Demo-2026!"  # development-only default; documented, never valid in production

@@ -6,6 +6,8 @@ Jobs (each recorded as an ``IntegrationRun``):
                     ``apply_cost_change`` so open quotes are flagged
 * ``erp/stock``     set local available stock = ERP available − quantities of local orders not yet pushed to the ERP
 * ``erp/orders``    push local orders with an ``Idempotency-Key`` (``forgeai-order-<id>``), so retries never duplicate
+* ``erp/order_status`` apply ERP shipment and delivery events (with the ERP's timestamps) to linked orders;
+                    delivery is when revenue is recognized
 * ``crm/accounts``  pull accounts and contacts incrementally (cursor over ``modified_at``)
 * ``crm/activities`` log an ``order_placed`` activity per order (idempotent)
 * ``all/reconcile`` read-only comparison of both systems with ForgeAI; returns a drift report
@@ -31,7 +33,7 @@ from forgeai.integrations.adapters import adapter, integration_tenant
 from forgeai.integrations.resilience import IntegrationError
 
 log = logging.getLogger("forgeai.integrations")
-JOBS = {"erp": ("items", "stock", "orders"), "crm": ("accounts", "activities")}
+JOBS = {"erp": ("items", "stock", "orders", "order_status"), "crm": ("accounts", "activities")}
 SAMPLE = 25
 ACTOR = "integration-sync"
 
@@ -176,6 +178,41 @@ def push_orders(tid: int, erp, limit: int = 200) -> dict[str, Any]:
                 s.audit(session, tid, "erp_order_push", order.id, ACTOR, "system", "order", {"erp_order": result["number"], "replayed": result["replayed"]})
         stats["replayed" if result["replayed"] else "pushed"] += 1
     return stats
+
+
+def sync_order_status(tid: int, erp) -> dict[str, Any]:
+    from forgeai import orders as order_ops
+
+    events = [o for o in erp.orders() if o.get("status") in ("shipped", "delivered")]
+    stats: dict[str, Any] = {"received": len(events), "shipped": 0, "delivered": 0, "unchanged": 0, "unknown": 0, "rejected": 0, "errors": []}
+    for event in events:
+        with session_scope() as session:
+            order = session.scalar(select(m.Order).where(m.Order.tenant_id == tid, m.Order.id == event["external_ref"]))
+            if order is None:
+                stats["unknown"] += 1
+                continue
+            try:
+                changed = False
+                if event.get("shipped_at") and order.status == "reserved":
+                    changed |= order_ops.transition(session, tid, order.id, "ship", ACTOR, "system", at=_parse(event["shipped_at"]))["changed"]
+                    stats["shipped"] += 1
+                if event["status"] == "delivered" and order.status != "delivered":
+                    changed |= order_ops.transition(session, tid, order.id, "deliver", ACTOR, "system", at=_parse(event["delivered_at"]))["changed"]
+                    stats["delivered"] += 1
+                if not changed:
+                    stats["unchanged"] += 1
+            except order_ops.OrderTransitionError as exc:  # e.g. cancelled locally: report, never force
+                session.rollback()
+                stats["rejected"] += 1
+                stats["errors"].append({"order": order.number, "error": str(exc)})
+    with session_scope() as session:
+        _cursor(session, tid, "erp", "order_status").last_success_at = _now()
+    return stats
+
+
+def _parse(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value)
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
 # ---------------------------------------------------------------- CRM
@@ -337,7 +374,8 @@ def run(system: str = "all", jobs: list[str] | None = None, actor: str | None = 
             continue
         with session_scope() as session:
             tid = s.tenant_id(session, integration_tenant(name))
-        handlers = {"items": sync_items, "stock": sync_stock, "orders": push_orders, "accounts": sync_accounts, "activities": push_activities}
+        handlers = {"items": sync_items, "stock": sync_stock, "orders": push_orders, "order_status": sync_order_status,
+                    "accounts": sync_accounts, "activities": push_activities}
         for job in JOBS[name]:
             if jobs and job not in jobs:
                 continue

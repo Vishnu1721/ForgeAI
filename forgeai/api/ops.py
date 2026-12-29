@@ -11,6 +11,7 @@ from forgeai.analytics import summarize
 from forgeai.api.deps import ListParams, Principal, auth, can_view_cost, ensure_ready, list_params
 from forgeai.db import get_engine, session_scope
 from forgeai.ingestion import MAX_BYTES, parse_document
+from forgeai.orders import order_dict
 
 router = APIRouter()
 
@@ -63,7 +64,8 @@ def orders(response: Response, p: Principal = Depends(auth), lp: ListParams = De
         rows, total = s.apply_list(session, stmt, q=lp.q, search=[m.Order.number, m.Order.quote_id, m.Order.status], sort=lp.sort, sort_map=ORDER_SORT,
                                    default_sort=m.Order.created_at.desc(), page=lp.page, page_size=lp.page_size, status_col=m.Order.status, status=lp.status)
         response.headers["X-Total-Count"] = str(total)
-        return [{"id": o.id, "number": o.number, "quote_id": o.quote_id, "total": o.total_cents, "status": o.status, "created_at": s.ts(o.created_at)} for o in rows]
+        codes = dict(session.execute(select(m.Customer.id, m.Customer.code).where(m.Customer.tenant_id == tid)).all())
+        return [{**order_dict(o), "customer": codes.get(o.customer_id)} for o in rows]
 
 
 OUTBOX_SORT = {"created_at": m.OutboxMessage.created_at, "status": m.OutboxMessage.status, "customer": m.OutboxMessage.recipient}

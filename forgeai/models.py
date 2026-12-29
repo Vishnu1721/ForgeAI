@@ -243,6 +243,30 @@ class DocumentTemplate(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
 
 
+class Conversation(Base):
+    """A guided-selling assistant conversation, private to the user who started it."""
+
+    __tablename__ = "conversations"
+    __table_args__ = (Index("ix_conversations_owner", "tenant_id", "actor", "updated_at"),)
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    tenant_id: Mapped[int] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    actor: Mapped[str] = mapped_column(String(200), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    state: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class ConversationMessage(Base):
+    __tablename__ = "conversation_messages"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    conversation_id: Mapped[str] = mapped_column(ForeignKey("conversations.id", ondelete="CASCADE"), nullable=False, index=True)
+    role: Mapped[str] = mapped_column(String(20), nullable=False)  # user | assistant
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    data: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)  # plan, tool calls, cards, proposals
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+
 class IntegrationRun(Base):
     """One sync, push or reconciliation job against an external system, with counts and errors."""
 
@@ -391,6 +415,10 @@ class Order(Base, Timestamped):
     idempotency_key: Mapped[str | None] = mapped_column(String(100), unique=True)
     erp_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     crm_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Fulfilment lifecycle: reserved → shipped → delivered (revenue recognized at delivery) | cancelled (before shipping).
+    shipped_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    delivered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    cancelled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class OutboxMessage(Base):

@@ -67,6 +67,11 @@ class SalesOrder(BaseModel):
     total: str = Field(pattern=r"^\d{1,12}\.\d{2}$")
 
 
+class OrderStatus(BaseModel):
+    status: str = Field(pattern="^(shipped|delivered)$")
+    at: str | None = Field(None, max_length=40, description="ISO timestamp; defaults to now")
+
+
 class ItemPatch(BaseModel):
     standard_cost: str | None = Field(None, pattern=r"^\d{1,9}\.\d{2}$")
     description: str | None = Field(None, max_length=300)
@@ -146,6 +151,24 @@ def create_app(data: dict[str, Any] | None = None, api_key: str | None = None) -
     async def list_orders(external_ref: str | None = None):
         with store.lock:
             return {"orders": [copy.deepcopy(o) for o in store.data["orders"] if not external_ref or o["external_ref"] == external_ref]}
+
+    @app.post("/_admin/sales-orders/{order_number}/status", dependencies=[Depends(auth)])
+    def set_order_status(order_number: str, body: OrderStatus):
+        """Simulate warehouse events: shipping and proof of delivery."""
+        with store.lock:
+            order = next((o for o in store.data["orders"] if o["order_number"] == order_number), None)
+            if order is None:
+                raise HTTPException(404, "Unknown order")
+            at = body.at or now_iso()
+            if body.status == "shipped":
+                order["shipped_at"] = order.get("shipped_at") or at
+            else:
+                order["shipped_at"] = order.get("shipped_at") or at
+                order["delivered_at"] = order.get("delivered_at") or at
+            order["status"] = body.status
+            order["updated_at"] = now_iso()
+            store.save()
+            return order
 
     # ---- admin controls for demos and tests (same credential; a real system would not expose these)
     @app.post("/_admin/fault", dependencies=[Depends(auth)])

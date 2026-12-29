@@ -81,7 +81,8 @@ class MockERPAdapter:
 
     def orders(self) -> list[dict[str, Any]]:
         return [{"number": o["order_number"], "external_ref": o["external_ref"], "total_cents": to_cents(self.system, o["total"]),
-                 "customer": o["customer_account"], "status": o.get("status")}
+                 "customer": o["customer_account"], "status": o.get("status"), "shipped_at": o.get("shipped_at"),
+                 "delivered_at": o.get("delivered_at")}
                 for o in self.http.request("GET", "/v1/sales-orders").get("orders", [])]
 
 

@@ -63,7 +63,7 @@ def integration_status(p: Principal = Depends(auth)):
 
 class SyncRequest(BaseModel):
     system: Literal["all", "erp", "crm"] = "all"
-    jobs: list[Literal["items", "stock", "orders", "accounts", "activities"]] | None = Field(None, max_length=5)
+    jobs: list[Literal["items", "stock", "orders", "order_status", "accounts", "activities"]] | None = Field(None, max_length=6)
     full: bool = Field(False, description="Ignore incremental cursors and re-read everything")
 
 
