@@ -65,6 +65,8 @@ class Product(Base, Timestamped):
     category_id: Mapped[int | None] = mapped_column(ForeignKey("product_categories.id", ondelete="SET NULL"), index=True)
     unit: Mapped[str] = mapped_column(String(16), nullable=False)
     cost_cents: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    # Optional catalog list price; when null the list price is cost-plus at the policy target margin.
+    list_price_cents: Mapped[int | None] = mapped_column(BigInteger)
     specs: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
@@ -189,6 +191,20 @@ class PricingPolicyRow(Base):
     policy: Mapped[dict] = mapped_column(JSON, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
     updated_by: Mapped[str | None] = mapped_column(String(200))
+
+
+class PricingPolicyVersion(Base):
+    """Immutable history of pricing policies; quotes record the version they were priced with."""
+
+    __tablename__ = "pricing_policy_versions"
+    __table_args__ = (UniqueConstraint("tenant_id", "version"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    tenant_id: Mapped[int] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False, index=True)
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+    policy: Mapped[dict] = mapped_column(JSON, nullable=False)
+    created_by: Mapped[str | None] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    note: Mapped[str | None] = mapped_column(String(300))
 
 
 class Rfq(Base):

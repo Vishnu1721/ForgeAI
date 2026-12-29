@@ -25,7 +25,7 @@ import os
 import sqlite3
 import threading
 import time
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Annotated, Any, Literal, TypedDict
 
@@ -41,11 +41,10 @@ from forgeai.config import get_settings
 from forgeai.db import session_scope
 from forgeai.extraction import Extraction, extract_request
 from forgeai.intelligence import customer_directory, find_duplicate, identify_customer
-from forgeai.pricing import PricingPolicy, price, requires_approval
+from forgeai.pricing import approval_reasons, price, requires_approval, validity_end
 from forgeai.search import compatible_alternatives, hybrid_search, make_semantic
 
 log = logging.getLogger("forgeai.graph")
-QUOTE_VALIDITY_DAYS = 30
 GRAPH_VERSION = "rfq-graph/1"
 
 
@@ -225,6 +224,7 @@ def route_and_persist(state: QuoteState) -> dict[str, Any]:
         total = sum(i["total"] for i in items)
         status = "clarification" if issues else "approval" if requires_approval(items, total, policy) else "review"
         reasons = approval_reasons(items, total, policy) if status == "approval" else []
+        valid_until = validity_end(date.today(), policy, items)
         existing = session.get(m.Quote, rid)
         if existing is None:
             customer_row = s.get_customer(session, tid, state["customer_code"])
@@ -244,8 +244,8 @@ def route_and_persist(state: QuoteState) -> dict[str, Any]:
             q = m.Quote(id=rid, tenant_id=tid, rfq_id=rid, customer_id=customer_row.id, status=status, number=s.next_number(session, tid, "quote", "Q"),
                         total_cents=total, cost_cents=sum(i["cost"] for i in items), issues=list(dict.fromkeys(issues)),
                         extraction_mode=state["mode"], extracted_lines=[line.model_dump() for line in extracted.items], agent_trace=trace,
-                        pricing_snapshot=policy.model_dump(), intelligence=intelligence,
-                        valid_until=date.today() + timedelta(days=QUOTE_VALIDITY_DAYS), created_by=state.get("actor"))
+                        pricing_snapshot=s.pricing_snapshot(session, tid, policy), intelligence=intelligence,
+                        valid_until=valid_until, created_by=state.get("actor"))
             session.add(q)
             session.flush()
             skus = {i["sku"] for i in items}
@@ -308,13 +308,6 @@ def apply_decision(state: QuoteState) -> dict[str, Any]:
 
 def _content_hash(text: str) -> str:
     return hashlib.sha256(" ".join(text.casefold().split()).encode()).hexdigest()
-
-
-def approval_reasons(items: list[dict[str, Any]], total: int, policy: PricingPolicy) -> list[str]:
-    reasons = [f"{i['sku']} margin {i['margin']}% below minimum {policy.minimum_margin}%" for i in items if i["margin"] < policy.minimum_margin]
-    if total > policy.approval_total:
-        reasons.append(f"Total {total} exceeds approval threshold {policy.approval_total}")
-    return reasons
 
 
 def _grant_key() -> bytes:

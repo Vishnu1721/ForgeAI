@@ -22,7 +22,6 @@ from forgeai import models as m
 from forgeai import services as s
 from forgeai.connectors import DatabaseERP
 from forgeai.db import session_scope
-from forgeai.pricing import price
 from forgeai.quote_email import compose
 
 
@@ -53,14 +52,9 @@ def _set_run(session, tid: int, quote_id: str, status: str, engine: str | None =
 
 
 def prices_current(session, tid: int, q: m.Quote) -> bool:
-    customer = s.customer_dict(q.customer)
-    policy = s.pricing_policy(session, tid)
-    for line in q.lines:
-        product = s.product_dict(s.get_product(session, tid, line.sku))
-        fresh = price(product, line.quantity, customer, policy)
-        if fresh["total"] != line.total_cents or fresh["cost"] != line.cost_cents:
-            return False
-    return True
+    """True when re-pricing today (current costs, policy, contracts; recorded overrides kept) gives the same lines."""
+    fresh = s.reprice_lines(session, tid, q)
+    return all(f["total"] == line.total_cents and f["cost"] == line.cost_cents for f, line in zip(fresh, q.lines))
 
 
 def send_quotation(inp: dict[str, Any]) -> dict[str, Any]:

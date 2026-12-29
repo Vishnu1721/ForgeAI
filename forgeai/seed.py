@@ -24,6 +24,8 @@ from forgeai.pricing import PricingPolicy, price
 SEED = 20261228
 
 TIERS = [("Standard", 0), ("Bronze", 5), ("Silver", 10), ("Gold", 15), ("Platinum", 20)]
+# Demo profile volume breaks (the minimal profile keeps the legacy single 1,000-unit break used by tests).
+DEMO_VOLUME_TIERS = [(100, "2"), (500, "3.5"), (1000, "5"), (5000, "7.5")]
 
 ORIGINAL_PRODUCTS = [
     ("SKU-001", "Sodium chloride industrial grade", "kg", 120, "Chemicals", {"grade": "industrial"}),
@@ -105,7 +107,9 @@ def _ensure_tenant(session: Session, slug: str, name: str) -> m.Tenant:
         tenant = m.Tenant(slug=slug, name=name)
         session.add(tenant)
         session.flush()
-        session.add(m.PricingPolicyRow(tenant_id=tenant.id, policy=PricingPolicy().model_dump(), updated_by="seed"))
+        from forgeai import services as s
+
+        s.save_pricing_policy(session, tenant.id, PricingPolicy(), "seed", "initial policy")
         for tier, pct in TIERS:
             session.add(m.DiscountTier(tenant_id=tenant.id, name=tier, percent=pct))
         session.flush()
@@ -167,13 +171,21 @@ def seed_demo(session: Session) -> None:
         tid = tenant.id
         if session.scalar(select(m.Product.id).where(m.Product.tenant_id == tid, m.Product.sku == "SKU-1001")):
             continue
+        from forgeai import services as s
+        from forgeai.pricing import VolumeTier, cost_plus
+
+        demo_policy = PricingPolicy(volume_tiers=[VolumeTier(min_quantity=q, discount_percent=d) for q, d in DEMO_VOLUME_TIERS])
+        s.save_pricing_policy(session, tid, demo_policy, "seed", "demo volume tiers")
         cats: dict = {}
         chosen = templates[:n_products] if slug == "demo" else rnd.sample(templates, n_products)
         products = []
         for i, (cat, name, unit, (lo, hi), specs) in enumerate(chosen, start=1001):
             roll = rnd.random()
             stock = 0 if roll < 0.07 else rnd.randint(5, 200) if roll < 0.2 else rnd.randint(500, 50000)
-            products.append(_add_product(session, tid, f"SKU-{i}", name, unit, rnd.randint(lo, hi), _category(session, tid, cat, cats), specs, stock))
+            product = _add_product(session, tid, f"SKU-{i}", name, unit, rnd.randint(lo, hi), _category(session, tid, cat, cats), specs, stock)
+            if rnd.random() < 0.1:  # some products carry an explicit catalog list price
+                product.list_price_cents = cost_plus(product.cost_cents, 36)
+            products.append(product)
         tiers = _tiers(session, tid)
         existing_codes = set(session.scalars(select(m.Customer.code).where(m.Customer.tenant_id == tid)))
         names = rnd.sample([f"{a} {b}" for a in CUSTOMER_PREFIX for b in CUSTOMER_SUFFIX], n_customers)
@@ -210,7 +222,8 @@ def _seed_history(session: Session, tenant: m.Tenant, customers: list[m.Customer
     from forgeai import services as s
 
     session.expire_all()
-    policy = PricingPolicy()
+    policy = s.pricing_policy(session, tenant.id)
+    snapshot = s.pricing_snapshot(session, tenant.id, policy)
     statuses = ["ordered"] * 30 + ["rejected"] * 14 + ["sent"] * 14 + ["approved"] * 8 + ["review"] * 12 + ["approval"] * 10 + ["clarification"] * 12
     now = datetime.now(timezone.utc)
     for k in range(n):
@@ -222,7 +235,7 @@ def _seed_history(session: Session, tenant: m.Tenant, customers: list[m.Customer
         items, text_parts = [], []
         for p in lines:
             qty = rnd.choice([5, 10, 25, 50, 100, 200, 250, 500, 1000, 2000])
-            items.append(price(s.product_dict(p), qty, cdict, policy))
+            items.append(price(s.product_dict(p), qty, cdict, policy, on=created.date()))
             text_parts.append(f"{qty} {p.unit} of {p.name}")
         issues = []
         if status == "clarification":
@@ -238,7 +251,7 @@ def _seed_history(session: Session, tenant: m.Tenant, customers: list[m.Customer
         q = m.Quote(id=rid, tenant_id=tenant.id, rfq_id=rid, customer_id=customer.id, status=status, number=s.next_number(session, tenant.id, "quote", "Q"),
                     total_cents=total, cost_cents=cost, issues=issues, extraction_mode="deterministic",
                     extracted_lines=[{"description": p.name, "quantity": i["quantity"], "unit": p.unit.lower(), "evidence": f"{i['quantity']} {p.unit} of {p.name}"} for p, i in zip(lines, items)],
-                    agent_trace=[], pricing_snapshot=policy.model_dump(), valid_until=(created + timedelta(days=30)).date(), created_by="seed",
+                    agent_trace=[], pricing_snapshot=snapshot, valid_until=(created + timedelta(days=policy.validity_days)).date(), created_by="seed",
                     created_at=created, updated_at=created)
         if status in ("approved", "sent", "ordered", "rejected"):
             q.approved_by = "seed-manager" if status != "rejected" else None

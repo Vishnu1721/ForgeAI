@@ -60,6 +60,7 @@ def product_dict(p: m.Product, include_cost: bool = True) -> dict[str, Any]:
         "category": p.category.name if p.category else None,
         "description": p.description,
         "specs": p.specs or {},
+        "list_price": p.list_price_cents,
     }
     if include_cost:
         d["cost"] = p.cost_cents
@@ -90,6 +91,23 @@ def active_contracts(c: m.Customer, on: date | None = None) -> dict[str, int]:
     return out
 
 
+def contract_details(c: m.Customer) -> dict[str, dict[str, Any]]:
+    """All contracts by SKU with validity (the pricing engine checks validity on the pricing date).
+
+    When several contracts exist for a SKU, the one currently valid (else the latest-ending) wins.
+    """
+    today = date.today()
+    out: dict[str, dict[str, Any]] = {}
+    for k in sorted(c.contracts, key=lambda k: (k.valid_to or date.max)):
+        entry = {"unit_price": k.unit_price_cents, "valid_from": k.valid_from.isoformat() if k.valid_from else None,
+                 "valid_to": k.valid_to.isoformat() if k.valid_to else None, "reference": k.reference}
+        current = out.get(k.product.sku)
+        active = (k.valid_from is None or k.valid_from <= today) and (k.valid_to is None or k.valid_to >= today)
+        if current is None or active:
+            out[k.product.sku] = entry
+    return out
+
+
 def customer_dict(c: m.Customer) -> dict[str, Any]:
     return {
         "id": c.code,
@@ -97,6 +115,7 @@ def customer_dict(c: m.Customer) -> dict[str, Any]:
         "discount": c.discount_tier.percent if c.discount_tier else 0,
         "discount_tier": c.discount_tier.name if c.discount_tier else None,
         "contract": active_contracts(c),
+        "contracts": contract_details(c),
         "email": c.email,
         "segment": c.segment,
         "region": c.region,
@@ -117,13 +136,41 @@ def pricing_policy(session: Session, tid: int) -> PricingPolicy:
     return PricingPolicy.model_validate(row.policy) if row else PricingPolicy()
 
 
-def save_pricing_policy(session: Session, tid: int, policy: PricingPolicy, actor: str | None) -> None:
+def policy_version(session: Session, tid: int) -> int:
+    return session.scalar(select(func.max(m.PricingPolicyVersion.version)).where(m.PricingPolicyVersion.tenant_id == tid)) or 0
+
+
+def save_pricing_policy(session: Session, tid: int, policy: PricingPolicy, actor: str | None, note: str | None = None) -> int:
+    """Store the current policy and append an immutable version. Returns the new version number."""
+    data = policy.model_dump(mode="json")
     row = session.get(m.PricingPolicyRow, tid)
     if row is None:
-        session.add(m.PricingPolicyRow(tenant_id=tid, policy=policy.model_dump(), updated_by=actor))
+        session.add(m.PricingPolicyRow(tenant_id=tid, policy=data, updated_by=actor))
     else:
-        row.policy = policy.model_dump()
+        row.policy = data
         row.updated_by = actor
+    version = policy_version(session, tid) + 1
+    session.add(m.PricingPolicyVersion(tenant_id=tid, version=version, policy=data, created_by=actor, note=note))
+    session.flush()
+    return version
+
+
+def pricing_snapshot(session: Session, tid: int, policy: PricingPolicy) -> dict[str, Any]:
+    return {**policy.model_dump(mode="json"), "policy_version": policy_version(session, tid)}
+
+
+def reprice_lines(session: Session, tid: int, q: m.Quote, on: date | None = None) -> list[dict[str, Any]]:
+    """Price a quote's lines again with current costs, policy and contracts, keeping recorded manual overrides."""
+    from forgeai.pricing import price
+
+    customer = customer_dict(q.customer)
+    policy = pricing_policy(session, tid)
+    out = []
+    for line in q.lines:
+        product = product_dict(get_product(session, tid, line.sku))
+        override = (line.pricing or {}).get("override")
+        out.append(price(product, line.quantity, customer, policy, on=on, override=override))
+    return out
 
 
 # ---------------------------------------------------------------- quotes
@@ -136,7 +183,7 @@ def line_dict(line: m.QuoteLine, include_cost: bool = True) -> dict[str, Any]:
         "unit": line.unit,
         "unit_price": line.unit_price_cents,
         "total": line.total_cents,
-        "pricing": dict(line.pricing or {}),
+        "pricing": dict(line.pricing or {}) if include_cost else strip_cost(dict(line.pricing or {})),
     }
     if include_cost:
         d["cost"] = line.cost_cents
@@ -167,9 +214,12 @@ def quote_dict(q: m.Quote, include_cost: bool = True) -> dict[str, Any]:
         "updated_at": ts(q.updated_at),
         "approved_by": q.approved_by,
         "created_by": q.created_by,
+        "pricing_policy_version": (q.pricing_snapshot or {}).get("policy_version"),
     }
     if include_cost:
         d["cost"] = q.cost_cents
+    else:
+        d["intelligence"] = strip_cost(d["intelligence"])
     return d
 
 
@@ -200,7 +250,7 @@ def replace_lines(session: Session, quote: m.Quote, items: Iterable[dict], catal
                 unit_price_cents=int(item.get("unit_price") or round(item["total"] / qty)),
                 total_cents=int(item["total"]),
                 cost_cents=int(item["cost"]),
-                margin_bp=int(round(float(item["margin"]) * 100)),
+                margin_bp=int(item["margin_bp"]) if item.get("margin_bp") is not None else int(round(float(item["margin"]) * 100)),
                 pricing=item.get("pricing", {}),
             )
         )
@@ -254,7 +304,8 @@ def apply_list(session: Session, stmt: Select, *, q: str, search: list, sort: st
     return list(rows), int(total)
 
 
-COST_KEYS = {"cost", "margin"}
+COST_KEYS = {"cost", "margin", "margin_bp", "floor_unit_price", "target_margin", "minimum_margin", "old_cost", "new_cost", "quoted_cost",
+             "current_cost", "current_margin"}
 
 
 def strip_cost(obj: Any) -> Any:

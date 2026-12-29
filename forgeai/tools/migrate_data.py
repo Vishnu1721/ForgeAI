@@ -95,7 +95,9 @@ def import_legacy(source_path: str, target_url: str) -> dict[str, int]:
 
         for slug, key, d in rows("settings"):
             if key == "pricing":
-                session.merge(m.PricingPolicyRow(tenant_id=tenant(slug), policy=PricingPolicy.model_validate(d).model_dump(), updated_by="legacy-import"))
+                from forgeai import services as svc
+
+                svc.save_pricing_policy(session, tenant(slug), PricingPolicy.model_validate(d), "legacy-import", "imported from legacy database")
 
         inbox = {(t, i): d for t, i, d in rows("inbox")}
         n_quotes = 0
