@@ -126,7 +126,9 @@ class TemporalEngine:
         if self._client is None:
             from temporalio.client import Client
 
-            self._client = await Client.connect(self.address, namespace=self.namespace)
+            from forgeai.observability.tracing import temporal_interceptors
+
+            self._client = await Client.connect(self.address, namespace=self.namespace, interceptors=temporal_interceptors())
         return self._client
 
     async def _wait(self, handle, done: Callable[[dict], bool]) -> dict[str, Any]:

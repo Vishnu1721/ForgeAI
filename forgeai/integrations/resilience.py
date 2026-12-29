@@ -95,6 +95,27 @@ class ResilientClient:
 
     def request(self, method: str, path: str, *, params: dict | None = None, json: Any = None, idempotency_key: str | None = None,
                 use_breaker: bool = True, retry: bool | None = None) -> dict[str, Any]:
+        """Traced request (one span covering retries; httpx child spans per attempt) with outcome metrics."""
+        from forgeai.observability import metrics, tracing
+
+        started = time.perf_counter()
+        outcome = "ok"
+        with tracing.span(f"integration.{self.system} {method.upper()}", **{"forgeai.system": self.system, "http.request.method": method.upper(),
+                                                                             "forgeai.idempotent": idempotency_key is not None}) as span:
+            try:
+                return self._request(method, path, params=params, json=json, idempotency_key=idempotency_key, use_breaker=use_breaker, retry=retry)
+            except IntegrationError as exc:
+                outcome = exc.kind
+                tracing.set_error(span, exc.kind)
+                raise
+            finally:
+                span.set_attribute("forgeai.outcome", outcome)
+                metrics.INTEGRATION_CALLS.labels(self.system, method.upper(), outcome).inc()
+                metrics.INTEGRATION_LATENCY.labels(self.system).observe(time.perf_counter() - started)
+                metrics.CIRCUIT_OPEN.labels(self.system).set(1 if self.breaker.state == "open" else 0)
+
+    def _request(self, method: str, path: str, *, params: dict | None = None, json: Any = None, idempotency_key: str | None = None,
+                 use_breaker: bool = True, retry: bool | None = None) -> dict[str, Any]:
         headers = dict(self.headers)
         if idempotency_key:
             headers["Idempotency-Key"] = idempotency_key

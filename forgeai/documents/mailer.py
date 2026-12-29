@@ -94,7 +94,20 @@ def _build(msg: m.OutboxMessage, doc: m.Document | None, cfg: dict[str, Any]) ->
 
 
 def deliver(message_id: str) -> dict[str, Any]:
-    """Deliver one outbox message. Returns {status, duplicate?, error?}. Never raises for SMTP errors."""
+    """Deliver one outbox message. Returns {status, duplicate?, error?}. Never raises for SMTP errors. Traced and counted."""
+    from forgeai.observability import metrics, tracing
+
+    with tracing.span("email.deliver", **{"forgeai.outbox_id": message_id, "forgeai.email_mode": delivery_mode()}) as span:
+        result = _deliver(message_id)
+        status = "duplicate" if result.get("duplicate") else result["status"]
+        span.set_attribute("forgeai.status", status)
+        if status in ("failed", "dead", "blocked"):
+            tracing.set_error(span, status)
+        metrics.EMAIL.labels(status).inc()
+        return result
+
+
+def _deliver(message_id: str) -> dict[str, Any]:
     cfg = settings()
     if delivery_mode() != "smtp":
         return {"status": "simulated"}
@@ -165,7 +178,11 @@ def main() -> None:  # pragma: no cover - CLI
     parser = argparse.ArgumentParser(description="ForgeAI outbox dispatcher (local SMTP capture only)")
     parser.add_argument("--every", type=int, default=0)
     args = parser.parse_args()
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    from forgeai.observability.logs import configure_logging
+    from forgeai.observability.tracing import setup_tracing
+
+    configure_logging()
+    setup_tracing("forgeai-mailer")
     from forgeai.api.deps import ensure_ready
 
     ensure_ready()

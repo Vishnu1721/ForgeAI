@@ -422,6 +422,18 @@ def _message_dict(x: m.ConversationMessage) -> dict[str, Any]:
 
 
 async def respond(principal, message: str, conversation_id: str | None = None) -> dict[str, Any]:
+    from forgeai.observability import metrics, tracing
+
+    with tracing.span("assistant.turn") as span:
+        result = await _respond(principal, message, conversation_id)
+        plan = result["plan"]
+        span.set_attributes({"forgeai.intent": plan["intent"], "forgeai.planner": plan.get("source", "deterministic"),
+                             "forgeai.tool_calls": len(result["tool_calls"]), "forgeai.conversation_id": result["conversation_id"]})
+        metrics.ASSISTANT.labels(plan["intent"], plan.get("source", "deterministic")).inc()
+        return result
+
+
+async def _respond(principal, message: str, conversation_id: str | None = None) -> dict[str, Any]:
     message = message.strip()[:MAX_MESSAGE]
     with session_scope() as session:
         tid = s.tenant_id(session, principal.tenant)

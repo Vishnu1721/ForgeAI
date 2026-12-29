@@ -24,10 +24,14 @@ def build_worker(client: Client, executor: ThreadPoolExecutor) -> Worker:
 
 
 async def main() -> None:
-    logging.basicConfig(level=logging.INFO)
+    from forgeai.observability.logs import configure_logging
+    from forgeai.observability.tracing import setup_tracing, temporal_interceptors
+
+    configure_logging()
+    setup_tracing("forgeai-worker")
     ensure_ready()
     address = os.getenv("TEMPORAL_ADDRESS", "localhost:7233")
-    client = await Client.connect(address, namespace=os.getenv("TEMPORAL_NAMESPACE", "default"))
+    client = await Client.connect(address, namespace=os.getenv("TEMPORAL_NAMESPACE", "default"), interceptors=temporal_interceptors())
     with ThreadPoolExecutor(max_workers=8) as executor:
         log.info("fulfillment worker polling %s on %s", TASK_QUEUE, address)
         await build_worker(client, executor).run()

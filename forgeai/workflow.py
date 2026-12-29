@@ -7,6 +7,7 @@ lease with an owner token keeps two workers from driving the same run at once.
 from __future__ import annotations
 
 import hashlib
+import logging
 import time
 import uuid
 from typing import Any
@@ -18,7 +19,10 @@ from forgeai import graph
 from forgeai import models as m
 from forgeai import services as s
 from forgeai.db import session_scope
+from forgeai.observability import metrics, tracing
 from forgeai.graph import approval_reasons  # noqa: F401  (re-exported for callers)
+
+log = logging.getLogger("forgeai.workflow")
 
 LEASE_SECONDS = 300
 
@@ -33,6 +37,27 @@ def content_hash(text: str) -> str:
 
 def process_rfq(tenant: str, request: dict[str, Any], actor: str | None = None, role: str | None = None,
                 channel: str = "api") -> dict[str, Any]:
+    """Run the RFQ agent workflow (traced: one span per run with child spans per graph node; outcome metrics)."""
+    started = time.perf_counter()
+    with tracing.span("rfq.workflow", **{"forgeai.channel": channel, "forgeai.tenant": tenant}) as span:
+        try:
+            result = _process_rfq(tenant, request, actor, role, channel)
+        except HTTPException as exc:
+            outcome = "needs_customer" if exc.status_code == 422 else f"http_{exc.status_code}"
+            metrics.RFQ_RUNS.labels(channel, outcome).inc()
+            span.set_attribute("forgeai.outcome", outcome)
+            if exc.status_code >= 500:
+                tracing.set_error(span, outcome)
+            raise
+        metrics.RFQ_RUNS.labels(channel, result["status"]).inc()
+        metrics.RFQ_LATENCY.labels(channel).observe(time.perf_counter() - started)
+        span.set_attributes({"forgeai.outcome": result["status"], "forgeai.quote_id": result["id"], "forgeai.lines": len(result.get("items", []))})
+        log.info("rfq workflow finished", extra={"quote_id": result["id"], "outcome": result["status"], "channel": channel,
+                                                 "duration_ms": round((time.perf_counter() - started) * 1000, 1)})
+        return result
+
+
+def _process_rfq(tenant: str, request: dict[str, Any], actor: str | None, role: str | None, channel: str) -> dict[str, Any]:
     request = {k: v for k, v in request.items() if v is not None}
     request.setdefault("channel", channel)
     rid = run_id(tenant, request["source_id"])

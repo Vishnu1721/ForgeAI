@@ -16,6 +16,8 @@ Graph (one thread per RFQ, thread_id = workflow run id):
 """
 from __future__ import annotations
 
+import functools
+
 import hashlib
 import hmac
 import json
@@ -345,16 +347,40 @@ def _after_route(state: QuoteState) -> str:
     return "human_approval" if state.get("status") in ("approval", "review") else END
 
 
+def _observed(name: str, fn):
+    """Span and duration metric per node execution. GraphInterrupt (human approval pause) is control flow, not an error."""
+    from langgraph.errors import GraphInterrupt
+
+    from forgeai.observability import metrics, tracing
+
+    @functools.wraps(fn)
+    def run(state: QuoteState) -> dict[str, Any]:
+        started = time.perf_counter()
+        status = "ok"
+        with tracing.tracer.start_as_current_span(f"agent.node {name}", record_exception=False) as span:
+            span.set_attributes({"forgeai.node": name, "forgeai.run_id": state.get("run_id", ""), "forgeai.attempt": state.get("attempt", 1)})
+            try:
+                return fn(state)
+            except GraphInterrupt:
+                status = "interrupted"
+                raise
+            except Exception as exc:
+                status = "error"
+                span.record_exception(exc)
+                tracing.set_error(span, type(exc).__name__)
+                raise
+            finally:
+                span.set_attribute("forgeai.status", status)
+                metrics.AGENT_NODE.labels(name, status).observe(time.perf_counter() - started)
+    return run
+
+
 def build_graph() -> StateGraph:
     g = StateGraph(QuoteState)
-    g.add_node("extract", extract)
-    g.add_node("identify_customer", identify)
-    g.add_node("match_products", match_products)
-    g.add_node("price_quote", price_quote)
-    g.add_node("validate_inventory", validate_inventory)
-    g.add_node("route_and_persist", route_and_persist)
-    g.add_node("human_approval", human_approval)
-    g.add_node("apply_decision", apply_decision)
+    for name, fn in (("extract", extract), ("identify_customer", identify), ("match_products", match_products), ("price_quote", price_quote),
+                     ("validate_inventory", validate_inventory), ("route_and_persist", route_and_persist), ("human_approval", human_approval),
+                     ("apply_decision", apply_decision)):
+        g.add_node(name, _observed(name, fn))
     g.add_edge(START, "extract")
     g.add_edge("extract", "identify_customer")
     g.add_conditional_edges("identify_customer", _after_identify, ["match_products", END])

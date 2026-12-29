@@ -299,8 +299,15 @@ def next_number(session: Session, tid: int, name: str, prefix: str) -> str:
 
 def audit(session: Session, tid: int, action: str, entity_id: str | None, actor: str | None = None, role: str | None = None,
           entity_type: str | None = None, details: dict | None = None, ip: str | None = None) -> None:
+    from forgeai.observability import context, metrics
+
+    details = dict(details or {})
+    rid = context.request_id()
+    if rid and "request_id" not in details:
+        details["request_id"] = rid  # correlate audit entries with logs and traces
     session.add(m.AuditLog(tenant_id=tid, action=action, entity_id=entity_id, entity_type=entity_type, actor=actor,
-                           actor_role=role, details=details or {}, ip=ip))
+                           actor_role=role, details=details, ip=ip))
+    metrics.BUSINESS.labels(action).inc()
 
 
 def audit_dict(a: m.AuditLog) -> dict[str, Any]:

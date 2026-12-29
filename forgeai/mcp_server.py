@@ -35,6 +35,7 @@ from forgeai import services as s
 from forgeai.api.deps import Principal, ensure_ready
 from forgeai.db import session_scope
 from forgeai.extraction import extract_request
+from forgeai.observability import metrics, tracing
 from forgeai.pricing import price
 from forgeai.search import hybrid_search, make_semantic
 from forgeai.security import rate_limit
@@ -104,6 +105,8 @@ def _redact(arguments: dict[str, Any]) -> dict[str, Any]:
 def _trace(principal: Principal, transport: str, tool: str, status: str, started: float, arguments: dict[str, Any], trace_id: str,
            error: str | None = None) -> None:
     duration = round((time.perf_counter() - started) * 1000, 2)
+    metrics.MCP_CALLS.labels(tool, status, transport).inc()
+    metrics.MCP_LATENCY.labels(tool).observe(duration / 1000)
     log.info("mcp tool=%s status=%s duration_ms=%s tenant=%s actor=%s transport=%s trace=%s", tool, status, duration, principal.tenant,
              principal.actor, transport, trace_id)
     try:
@@ -117,6 +120,15 @@ def _trace(principal: Principal, transport: str, tool: str, status: str, started
 
 
 async def _invoke(ctx: Context | None, tool: str, arguments: dict[str, Any], fn: Callable[[Principal], Any]) -> dict[str, Any]:
+    with tracing.span(f"mcp.tool {tool}", **{"forgeai.tool": tool}) as span:
+        try:
+            return await _invoke_inner(ctx, tool, arguments, fn)
+        except ToolError as exc:
+            tracing.set_error(span, str(exc).split(":")[0])
+            raise
+
+
+async def _invoke_inner(ctx: Context | None, tool: str, arguments: dict[str, Any], fn: Callable[[Principal], Any]) -> dict[str, Any]:
     principal, transport = current_principal(ctx)
     trace_id = uuid.uuid4().hex[:16]
     started = time.perf_counter()

@@ -431,6 +431,30 @@ class OpenAIChatClient:
         self.api_key, self.model, self.timeout, self.max_attempts = api_key, model, timeout, max_attempts
 
     def structured(self, system: str, user: str, schema: dict, name: str) -> tuple[dict, dict]:
+        """Traced (gen_ai.* attributes: model, tokens, attempts; never prompts or outputs) with call and token metrics."""
+        from forgeai.observability import metrics, tracing
+
+        started = time.perf_counter()
+        with tracing.span("llm.chat", **{"gen_ai.system": "openai", "gen_ai.operation.name": "chat", "gen_ai.request.model": self.model,
+                                          "forgeai.purpose": name}) as span:
+            try:
+                result, meta = self._structured(system, user, schema, name)
+            except Exception as exc:
+                metrics.LLM_REQUESTS.labels(name, "error").inc()
+                tracing.set_error(span, type(exc).__name__)
+                raise
+            finally:
+                metrics.LLM_LATENCY.labels(name).observe(time.perf_counter() - started)
+            metrics.LLM_REQUESTS.labels(name, "ok").inc()
+            for kind in ("prompt_tokens", "completion_tokens"):
+                if meta.get(kind):
+                    metrics.LLM_TOKENS.labels(kind.split("_")[0]).inc(meta[kind])
+            span.set_attributes({k: v for k, v in {"gen_ai.response.model": meta.get("model"), "gen_ai.usage.input_tokens": meta.get("prompt_tokens"),
+                                                   "gen_ai.usage.output_tokens": meta.get("completion_tokens"),
+                                                   "forgeai.attempts": meta.get("attempts")}.items() if v is not None})
+            return result, meta
+
+    def _structured(self, system: str, user: str, schema: dict, name: str) -> tuple[dict, dict]:
         payload = {"model": self.model, "temperature": 0, "max_completion_tokens": 4000,
                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
                    "response_format": {"type": "json_schema", "json_schema": {"name": name, "strict": True, "schema": schema}}}

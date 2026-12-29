@@ -403,7 +403,11 @@ def main() -> None:  # pragma: no cover - CLI
     parser.add_argument("--reconcile", action="store_true")
     parser.add_argument("--full", action="store_true", help="ignore incremental cursors")
     args = parser.parse_args()
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    from forgeai.observability.logs import configure_logging
+    from forgeai.observability.tracing import setup_tracing
+
+    configure_logging()
+    setup_tracing("forgeai-sync")
     from forgeai.api.deps import ensure_ready
 
     ensure_ready()
