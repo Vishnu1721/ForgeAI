@@ -1,0 +1,42 @@
+"""Database initialisation: Alembic migrations and seed data for an empty database."""
+from __future__ import annotations
+
+import logging
+
+from alembic import command
+from alembic.config import Config
+from sqlalchemy import select
+
+from forgeai.config import ROOT, get_settings
+from forgeai.db import get_engine, session_scope
+
+log = logging.getLogger("forgeai.bootstrap")
+
+
+def alembic_config(url: str | None = None) -> Config:
+    cfg = Config(str(ROOT / "alembic.ini"))
+    cfg.set_main_option("script_location", str(ROOT / "migrations"))
+    cfg.set_main_option("sqlalchemy.url", (url or get_settings().sqlalchemy_url).replace("%", "%%"))
+    return cfg
+
+
+def migrate(url: str | None = None) -> None:
+    command.upgrade(alembic_config(url), "head")
+
+
+def init_database() -> None:
+    settings = get_settings()
+    get_engine()
+    if settings.forge_auto_migrate:
+        migrate()
+    profile = settings.forge_seed.lower()
+    if profile == "none":
+        return
+    from forgeai import models as m
+    from forgeai.seed import seed
+
+    with session_scope() as session:
+        empty = session.scalar(select(m.Tenant.id).limit(1)) is None
+    if empty:
+        log.info("Seeding empty database with profile %s", profile)
+        seed(profile)

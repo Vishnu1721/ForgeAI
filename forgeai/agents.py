@@ -1,5 +1,5 @@
-from matching import resolve
-from pricing import price, requires_approval
+from forgeai.matching import resolve
+from forgeai.pricing import price, requires_approval
 
 def orchestrate(extracted,mode,customer_id,text,customer,products,policy):
     lines=extracted.items; items=[]; issues=list(extracted.issues)

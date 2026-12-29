@@ -1,0 +1,256 @@
+"""Tenant-scoped data access and serializers.
+
+Every function takes the tenant explicitly and filters on it; there is no unscoped query path for
+business records. Serializers keep the JSON contract used by both frontends (money in cents).
+"""
+from __future__ import annotations
+
+import time
+import uuid
+from datetime import date, datetime, timezone
+from typing import Any, Iterable
+
+from fastapi import HTTPException
+from sqlalchemy import Select, func, or_, select
+from sqlalchemy.orm import Session
+
+from forgeai import models as m
+from forgeai.db import is_postgres
+from forgeai.pricing import PricingPolicy
+
+_tenant_cache: dict[str, int] = {}
+
+
+def uid() -> str:
+    return uuid.uuid4().hex[:24]
+
+
+def tenant_id(session: Session, slug: str) -> int:
+    cached = _tenant_cache.get(slug)
+    if cached is not None:
+        return cached
+    tid = session.scalar(select(m.Tenant.id).where(m.Tenant.slug == slug, m.Tenant.active.is_(True)))
+    if tid is None:
+        raise HTTPException(403, "Unknown or inactive tenant")
+    _tenant_cache[slug] = tid
+    return tid
+
+
+def clear_tenant_cache() -> None:
+    _tenant_cache.clear()
+
+
+def ts(value: datetime | date | None) -> str | None:
+    """ISO-8601; naive datetimes (SQLite drops tzinfo) are stored as UTC."""
+    if value is None:
+        return None
+    if isinstance(value, datetime) and value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.isoformat()
+
+
+# ---------------------------------------------------------------- catalog / ERP data
+
+def product_dict(p: m.Product, include_cost: bool = True) -> dict[str, Any]:
+    d = {
+        "id": p.sku,
+        "name": p.name,
+        "unit": p.unit,
+        "stock": p.inventory.on_hand - p.inventory.reserved if p.inventory else 0,
+        "category": p.category.name if p.category else None,
+        "description": p.description,
+        "specs": p.specs or {},
+    }
+    if include_cost:
+        d["cost"] = p.cost_cents
+    return d
+
+
+def catalog(session: Session, tid: int) -> list[dict[str, Any]]:
+    rows = session.scalars(select(m.Product).where(m.Product.tenant_id == tid, m.Product.active.is_(True)).order_by(m.Product.sku)).unique()
+    return [product_dict(p) for p in rows]
+
+
+def get_product(session: Session, tid: int, sku: str, lock: bool = False) -> m.Product:
+    stmt = select(m.Product).where(m.Product.tenant_id == tid, m.Product.sku == sku)
+    product = session.scalars(stmt).unique().first()
+    if product is None:
+        raise HTTPException(404, "products record not found")
+    return product
+
+
+# ---------------------------------------------------------------- customers / CRM data
+
+def active_contracts(c: m.Customer, on: date | None = None) -> dict[str, int]:
+    on = on or date.today()
+    out: dict[str, int] = {}
+    for k in c.contracts:
+        if (k.valid_from is None or k.valid_from <= on) and (k.valid_to is None or k.valid_to >= on):
+            out[k.product.sku] = k.unit_price_cents
+    return out
+
+
+def customer_dict(c: m.Customer) -> dict[str, Any]:
+    return {
+        "id": c.code,
+        "name": c.name,
+        "discount": c.discount_tier.percent if c.discount_tier else 0,
+        "discount_tier": c.discount_tier.name if c.discount_tier else None,
+        "contract": active_contracts(c),
+        "email": c.email,
+        "segment": c.segment,
+        "region": c.region,
+    }
+
+
+def get_customer(session: Session, tid: int, code: str) -> m.Customer:
+    c = session.scalars(select(m.Customer).where(m.Customer.tenant_id == tid, m.Customer.code == code)).unique().first()
+    if c is None:
+        raise HTTPException(404, "customers record not found")
+    return c
+
+
+# ---------------------------------------------------------------- pricing policy
+
+def pricing_policy(session: Session, tid: int) -> PricingPolicy:
+    row = session.get(m.PricingPolicyRow, tid)
+    return PricingPolicy.model_validate(row.policy) if row else PricingPolicy()
+
+
+def save_pricing_policy(session: Session, tid: int, policy: PricingPolicy, actor: str | None) -> None:
+    row = session.get(m.PricingPolicyRow, tid)
+    if row is None:
+        session.add(m.PricingPolicyRow(tenant_id=tid, policy=policy.model_dump(), updated_by=actor))
+    else:
+        row.policy = policy.model_dump()
+        row.updated_by = actor
+
+
+# ---------------------------------------------------------------- quotes
+
+def line_dict(line: m.QuoteLine, include_cost: bool = True) -> dict[str, Any]:
+    d = {
+        "sku": line.sku,
+        "name": line.name,
+        "quantity": line.quantity,
+        "unit": line.unit,
+        "unit_price": line.unit_price_cents,
+        "total": line.total_cents,
+        "pricing": dict(line.pricing or {}),
+    }
+    if include_cost:
+        d["cost"] = line.cost_cents
+        d["margin"] = round(line.margin_bp / 100, 2)
+    return d
+
+
+def quote_dict(q: m.Quote, include_cost: bool = True) -> dict[str, Any]:
+    d = {
+        "id": q.id,
+        "number": q.number,
+        "version": q.version,
+        "parent_quote_id": q.parent_quote_id,
+        "customer": q.customer.code,
+        "customer_name": q.customer.name,
+        "text": q.rfq.text if q.rfq else "",
+        "items": [line_dict(line, include_cost) for line in q.lines],
+        "issues": list(q.issues or []),
+        "extraction_mode": q.extraction_mode,
+        "extracted_lines": list(q.extracted_lines or []),
+        "total": q.total_cents,
+        "status": q.status,
+        "agent_trace": list(q.agent_trace or []),
+        "valid_until": ts(q.valid_until),
+        "created_at": ts(q.created_at),
+        "updated_at": ts(q.updated_at),
+        "approved_by": q.approved_by,
+        "created_by": q.created_by,
+    }
+    if include_cost:
+        d["cost"] = q.cost_cents
+    return d
+
+
+def get_quote(session: Session, tid: int, quote_id: str, lock: bool = False) -> m.Quote:
+    stmt = select(m.Quote).where(m.Quote.tenant_id == tid, m.Quote.id == quote_id)
+    if lock and is_postgres(session):
+        stmt = stmt.with_for_update(of=m.Quote)
+    q = session.scalars(stmt).unique().first()
+    if q is None:
+        raise HTTPException(404, "quotes record not found")
+    return q
+
+
+def replace_lines(session: Session, quote: m.Quote, items: Iterable[dict], catalog_by_sku: dict[str, int]) -> None:
+    quote.lines.clear()
+    session.flush()
+    for i, item in enumerate(items, start=1):
+        qty = int(item["quantity"])
+        quote.lines.append(
+            m.QuoteLine(
+                tenant_id=quote.tenant_id,
+                line_no=i,
+                product_id=catalog_by_sku[item["sku"]],
+                sku=item["sku"],
+                name=item["name"],
+                quantity=qty,
+                unit=item["unit"],
+                unit_price_cents=int(item.get("unit_price") or round(item["total"] / qty)),
+                total_cents=int(item["total"]),
+                cost_cents=int(item["cost"]),
+                margin_bp=int(round(float(item["margin"]) * 100)),
+                pricing=item.get("pricing", {}),
+            )
+        )
+
+
+# ---------------------------------------------------------------- numbering and audit
+
+def next_number(session: Session, tid: int, name: str, prefix: str) -> str:
+    """Allocate the next per-tenant document number under a row lock."""
+    stmt = select(m.Sequence).where(m.Sequence.tenant_id == tid, m.Sequence.name == name)
+    if is_postgres(session):
+        stmt = stmt.with_for_update()
+    seq = session.scalars(stmt).first()
+    if seq is None:
+        seq = m.Sequence(tenant_id=tid, name=name, value=0)
+        session.add(seq)
+    seq.value += 1
+    session.flush()
+    return f"{prefix}-{datetime.now().year}-{seq.value:06d}"
+
+
+def audit(session: Session, tid: int, action: str, entity_id: str | None, actor: str | None = None, role: str | None = None,
+          entity_type: str | None = None, details: dict | None = None, ip: str | None = None) -> None:
+    session.add(m.AuditLog(tenant_id=tid, action=action, entity_id=entity_id, entity_type=entity_type, actor=actor,
+                           actor_role=role, details=details or {}, ip=ip))
+
+
+def audit_dict(a: m.AuditLog) -> dict[str, Any]:
+    return {"id": str(a.id), "action": a.action, "record": a.entity_id, "entity_type": a.entity_type, "actor": a.actor,
+            "actor_role": a.actor_role, "details": a.details or None, "created_at": ts(a.created_at)}
+
+
+# ---------------------------------------------------------------- list helpers
+
+def apply_list(session: Session, stmt: Select, *, q: str, search: list, sort: str, sort_map: dict, default_sort, page: int,
+               page_size: int, status_col=None, status: str = "") -> tuple[list, int]:
+    """Server-side search, filter, sort and pagination returning (rows, total)."""
+    if q:
+        needle = q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        stmt = stmt.where(or_(*[col.ilike(f"%{needle}%", escape="\\") for col in search]))
+    if status and status_col is not None:
+        stmt = stmt.where(status_col == status)
+    total = session.scalar(select(func.count()).select_from(stmt.order_by(None).subquery())) or 0
+    key = sort.lstrip("-")
+    col = sort_map.get(key)
+    if col is None:
+        order = default_sort
+    else:
+        order = col.desc() if sort.startswith("-") else col.asc()
+    rows = session.scalars(stmt.order_by(order).limit(page_size).offset((page - 1) * page_size)).unique().all()
+    return list(rows), int(total)
+
+
+def now() -> float:
+    return time.time()
