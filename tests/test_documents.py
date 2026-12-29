@@ -192,7 +192,10 @@ def test_concurrent_dispatchers_send_once(smtp):
         t.start()
     for t in threads:
         t.join()
-    assert sorted(r["status"] for r in results).count("sent") == 1 and len(smtp.messages) == 1
+    # Losers report the message's current status with duplicate=True (it may already be "sent"); exactly one claims it.
+    winners = [r for r in results if not r.get("duplicate")]
+    assert len(winners) == 1 and winners[0]["status"] == "sent", results
+    assert len(smtp.messages) == 1
 
 
 def test_smtp_outage_is_retried_without_failing_the_send(smtp, monkeypatch):
