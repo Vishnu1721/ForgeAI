@@ -171,3 +171,29 @@ test("hybrid search: synonyms, explanations and incompatible products excluded",
   await expect(page.getByText(/Matched SKU-002/)).toBeVisible();
   await expect(page.getByLabel("Candidates for ethyl alcohol 99%")).toContainText("specs verified");
 });
+
+test("LangGraph run pauses for manager approval and resumes on approval", async ({ page }) => {
+  await signIn(page, /Demo tenant · Sales representative/);
+  await page.getByRole("link", { name: "Processing workspace" }).click();
+  await page.getByLabel("Customer account").click();
+  await page.getByRole("option", { name: /Acme Manufacturing/ }).click();
+  await page.getByLabel("Request text").fill("9000 m of Copper wire");
+  await page.getByRole("button", { name: "Run agent pipeline" }).click();
+  await expect(page.getByText(/RFQ processed: approval/)).toBeVisible();
+  await expect(page.getByText("Route And Persist")).toBeVisible();
+
+  await page.getByRole("link", { name: "Workflow monitor" }).click();
+  await page.getByRole("row").filter({ hasText: "Awaiting Approval" }).first().click();
+  await expect(page.getByText(/Paused at human approval · requires manager/)).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  await page.getByRole("button", { name: "Sign out" }).first().click();
+  await signIn(page, /Demo tenant · Sales manager/);
+  await page.getByRole("link", { name: "Approval center" }).first().click();
+  await page.getByRole("button", { name: "Approve as manager" }).first().click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Approve as manager" }).click();
+  await expect(page.getByText("Quote is now approved")).toBeVisible();
+  await page.getByRole("link", { name: "Workflow monitor" }).click();
+  await page.getByRole("row").filter({ hasText: "Completed" }).first().click();
+  await expect(page.getByText("Apply Decision", { exact: true })).toBeVisible();
+});

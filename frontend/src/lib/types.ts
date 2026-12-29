@@ -190,3 +190,11 @@ export type Recommendation = {
 export type IntegrationStatus = Record<string, { provider: string; mode: string; [k: string]: unknown }>;
 
 export const QUOTE_STATUSES = ["clarification", "review", "approval", "approved", "sent", "ordered", "rejected"];
+
+export type WorkflowDetail = WorkflowRow & {
+  engine?: string;
+  last_error?: string | null;
+  steps?: (TraceStep & { attempt: number; seq: number; started_at?: string })[];
+  pending?: { type: string; quote_id: string; required_role: string; reasons: string[]; status: string } | null;
+  checkpoints?: { checkpoint_id: string; step: number; source: string; next: string[]; created_at: string; status?: string | null }[];
+};

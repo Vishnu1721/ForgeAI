@@ -15,6 +15,8 @@ const STYLES: Record<string, string> = {
   retryable: "bg-orange-100 text-orange-900",
   failed: "bg-red-100 text-red-900",
   extracted: "bg-sky-100 text-sky-900",
+  awaiting_approval: "bg-violet-100 text-violet-900",
+  needs_customer: "bg-amber-100 text-amber-900",
   reserved: "bg-emerald-100 text-emerald-900",
   simulated: "bg-zinc-100 text-zinc-700",
   queued: "bg-zinc-100 text-zinc-700",
