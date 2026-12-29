@@ -116,7 +116,7 @@ test("credential login, cost redaction for sales, admin user management", async 
   await page.getByRole("link", { name: "Settings & integrations" }).click();
   await page.getByRole("button", { name: "Add user" }).click();
   await page.getByLabel("Name").fill("E2E Rep");
-  await page.getByLabel("Email").fill("e2e.rep@demo.example");
+  await page.getByLabel("Email", { exact: true }).fill("e2e.rep@demo.example");
   await page.getByLabel("Initial password").fill("Strong-Passw0rd!");
   await page.getByRole("button", { name: "Create user" }).click();
   await expect(page.getByText("User created")).toBeVisible();
@@ -277,4 +277,47 @@ test("integrations: live mock ERP/CRM sync and reconciliation", async ({ page })
   await page.getByRole("button", { name: "Reconcile" }).click();
   await expect(page.getByText("Reconciliation: 0 differences")).toBeVisible({ timeout: 20_000 });
   await expect(page.getByRole("cell", { name: "erp/orders" }).first()).toBeVisible();
+});
+
+test("documents: email preview, stored PDF after sending, template preview", async ({ page }) => {
+  await signIn(page, /Demo tenant · Sales representative/);
+  await page.getByRole("link", { name: "Processing workspace" }).click();
+  await page.getByLabel("Customer account").click();
+  await page.getByRole("option", { name: /Acme Manufacturing/ }).click();
+  await page.getByLabel("Request text").fill("23 kg of Sodium chloride industrial grade");
+  await page.getByRole("button", { name: "Run agent pipeline" }).click();
+  await page.getByRole("button", { name: "Approve", exact: true }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Approve", exact: true }).click();
+  await expect(page.getByText("Quote is now approved")).toBeVisible();
+  await page.getByRole("link", { name: "Open quote" }).click();
+  await expect(page.getByText("No documents sent yet.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Email preview" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: /^Quotation Q-\d{4}-\d{6} from / })).toBeVisible();
+  await expect(dialog.getByText(/ready to send/)).toBeVisible();
+  await expect(dialog.frameLocator("iframe[title='HTML email preview']").getByText("Acme Manufacturing", { exact: false })).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  // Headless Chromium has no PDF viewer, so check the API response and that a window opened.
+  const pdfResponse = page.waitForResponse((r) => /\/api\/quotes\/[^/]+\/pdf$/.test(r.url()));
+  const popupPromise = page.waitForEvent("popup");
+  await page.getByRole("button", { name: "PDF", exact: true }).click();
+  const response = await pdfResponse;
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toBe("application/pdf");
+  expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  await (await popupPromise).close();
+
+  await page.getByRole("button", { name: "Send to customer" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Send to customer" }).click();
+  await expect(page.getByText("Quote is now sent")).toBeVisible();
+  await expect(page.getByRole("button", { name: /-v1\.pdf$/ })).toBeVisible();
+
+  await page.getByRole("button", { name: "Sign out" }).first().click();
+  await signIn(page, /Demo tenant · Sales manager/);
+  await page.getByRole("link", { name: "Settings & integrations" }).click();
+  await page.getByRole("tab", { name: "Quotation email" }).click();
+  await page.getByRole("button", { name: "Preview", exact: true }).click();
+  await expect(page.getByText(/^Quotation Q-2026-000001 from /)).toBeVisible();
 });

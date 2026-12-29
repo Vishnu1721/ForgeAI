@@ -146,7 +146,12 @@ export type OutboxMessage = {
   delivery: string;
   status?: string;
   created_at?: number | string;
-  message: { subject: string; body: string; to?: string };
+  sent_at?: number | string | null;
+  kind?: string | null;
+  attempts?: number;
+  last_error?: string | null;
+  document_id?: string | null;
+  message: { subject: string; body: string; body_html?: string | null; to?: string };
   quote?: Quote;
 };
 

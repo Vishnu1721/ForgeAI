@@ -1,11 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Mail } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { PageHeader, Section, StatCard } from "@/components/page";
 import { StatusBadge } from "@/components/status-badge";
@@ -13,32 +11,10 @@ import { AgentTimeline, IssuesList, QuoteActions, QuoteLinesTable } from "@/comp
 import { ConfidenceBadge, IntelligencePanel } from "@/components/intelligence-panel";
 import { MatchingPanel } from "@/components/matching-panel";
 import { PriceCheckBanner, QuoteWaterfalls, VersionHistory } from "@/components/pricing-parts";
-import { ErrorState, LoadingState, Spinner } from "@/components/states";
+import { DocumentList, EmailPreview, PdfButton } from "@/components/document-parts";
+import { ErrorState, LoadingState } from "@/components/states";
 import { useCustomers, useQuote } from "@/lib/queries";
-import { apiGet } from "@/lib/api";
 import { dateTime, money, percent } from "@/lib/format";
-import { useQuery } from "@tanstack/react-query";
-
-function EmailPreview({ id }: { id: string }) {
-  const [open, setOpen] = useState(false);
-  const email = useQuery({ queryKey: ["email", id], queryFn: () => apiGet<{ subject: string; body: string }>(`/quotes/${id}/email`), enabled: open });
-  return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button variant="outline" size="sm">
-          <Mail /> Email preview
-        </Button>
-      </DialogTrigger>
-      <DialogContent className="sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>{email.data?.subject ?? "Email preview"}</DialogTitle>
-          <DialogDescription>Rendered customer message. Dispatch is gated on approval.</DialogDescription>
-        </DialogHeader>
-        {email.isPending ? <Spinner /> : email.isError ? <ErrorState error={email.error} /> : <pre className="max-h-[60vh] overflow-auto rounded-md bg-muted p-3 text-sm whitespace-pre-wrap">{email.data?.body}</pre>}
-      </DialogContent>
-    </Dialog>
-  );
-}
 
 export default function QuoteDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -64,7 +40,8 @@ export default function QuoteDetailPage() {
         actions={
           <>
             <StatusBadge status={q.status} className="h-6 px-3 text-sm" />
-            {["approved", "sent", "ordered"].includes(q.status) && <EmailPreview id={q.id} />}
+            {q.items.length > 0 && <PdfButton quoteId={q.id} />}
+            {q.items.length > 0 && <EmailPreview id={q.id} />}
           </>
         }
       />
@@ -138,6 +115,9 @@ export default function QuoteDetailPage() {
           </Section>
         </div>
         <div className="space-y-6">
+          <Section title="Documents" description="PDFs exactly as sent to the customer (immutable, with SHA-256).">
+            <DocumentList quoteId={q.id} />
+          </Section>
           <Section title="Versions" description="Revisions re-price the quotation and require approval again.">
             <VersionHistory quote={q} />
           </Section>

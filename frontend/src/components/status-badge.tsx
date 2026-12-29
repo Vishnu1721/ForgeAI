@@ -14,6 +14,12 @@ const STYLES: Record<string, string> = {
   running: "bg-blue-100 text-blue-900",
   retryable: "bg-orange-100 text-orange-900",
   partial: "bg-amber-100 text-amber-900",
+  queued: "bg-sky-100 text-sky-900",
+  sending: "bg-sky-100 text-sky-900",
+  blocked: "bg-red-100 text-red-900",
+  dead: "bg-red-200 text-red-950",
+  simulated: "bg-zinc-100 text-zinc-700",
+  smtp: "bg-emerald-100 text-emerald-900",
   failed: "bg-red-100 text-red-900",
   extracted: "bg-sky-100 text-sky-900",
   awaiting_approval: "bg-violet-100 text-violet-900",
@@ -23,8 +29,6 @@ const STYLES: Record<string, string> = {
   superseded: "bg-zinc-100 text-zinc-500 line-through",
   needs_customer: "bg-amber-100 text-amber-900",
   reserved: "bg-emerald-100 text-emerald-900",
-  simulated: "bg-zinc-100 text-zinc-700",
-  queued: "bg-zinc-100 text-zinc-700",
   delivered: "bg-emerald-100 text-emerald-900",
 };
 

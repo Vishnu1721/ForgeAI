@@ -10,6 +10,7 @@ import { titleCase } from "@/lib/format";
 import { UserAdmin } from "@/components/user-admin";
 import { McpConsole } from "@/components/mcp-console";
 import { IntegrationsPanel } from "@/components/integrations-panel";
+import { TemplatesEditor } from "@/components/document-parts";
 
 export default function SettingsPage() {
   const me = useMe();
@@ -44,6 +45,9 @@ export default function SettingsPage() {
             <UserAdmin />
           </Section>
         )}
+        <Section title="Documents & email templates" description="Branding, terms and email templates used for quotation PDFs and customer emails. Sent documents are stored and never change." className="lg:col-span-2">
+          <TemplatesEditor canEdit={!!me.data?.permissions?.includes("policy:write")} />
+        </Section>
         <Section title="Agent tools (MCP)" description="Tools discovered from the ForgeAI MCP server and invoked through the MCP client with your permissions." className="lg:col-span-2">
           <McpConsole />
         </Section>
