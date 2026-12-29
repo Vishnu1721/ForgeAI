@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from app import app
 from forgeai import extraction, ingestion
-from forgeai.extraction import CustomerRef, deterministic, extract_request
+from forgeai.extraction import CustomerRef, deterministic, extract_request, specifications
 from forgeai.intelligence import identify_customer
 
 client = TestClient(app)
@@ -48,7 +48,7 @@ def test_never_invents_quantities_or_units(text, issue):
 
 def test_specifications_extracted_not_inferred():
     item = deterministic("100 m of Power cable 3-core 2.5mm2").items[0]
-    assert item.specifications == {"cross_section_mm2": "2.5"}
+    assert item.specifications == {"cross_section_mm2": "2.5", "cores": "3"}  # both stated explicitly
     assert deterministic("20 L of Ethanol 99%").items[0].specifications == {"concentration_pct": "99"}
     assert deterministic("10 kg of salt").items[0].specifications == {}
 
@@ -278,3 +278,32 @@ def test_unmatched_product_question_and_real_trace():
     nodes = [step["node"] for step in q["agent_trace"]]
     assert nodes == ["extract", "identify_customer", "match_products", "price_quote", "validate_inventory", "route_and_persist"]
     assert all("duration_ms" in step for step in q["agent_trace"])
+
+
+def test_numbered_lists_are_not_split_as_sentences():
+    """Regression (found by the evaluation set): "1. 10 kg ..." must stay one line."""
+    e = deterministic("1. 10 kg Boric acid food grade\n2. 12 kg Zinc oxide food grade")
+    assert not e.issues and [(i.description, i.quantity) for i in e.items] == [("Boric acid food grade", 10), ("Zinc oxide food grade", 12)]
+
+
+def test_prose_requests_and_trailing_remarks():
+    e = deterministic("Hi team, please quote 40 kg of Citric acid food grade and 15 L of Hydraulic oil ISO 46 drum. Thanks, Jo")
+    assert not e.issues and [(i.description, i.quantity, i.unit) for i in e.items] == [("Citric acid food grade", 40, "kg"),
+                                                                                       ("Hydraulic oil ISO 46 drum", 15, "l")]
+    e = deterministic("25 L Hydraulic oil ISO 68 drum, deliver before 2027-02-01 to Dock 4")
+    assert e.items[0].description == "Hydraulic oil ISO 68 drum" and e.delivery.date == "2027-02-01"
+    e = deterministic("> On Mon, someone wrote:\n> 10 kg Boric acid USP grade\n\nThis time please quote 12 kg Boric acid USP grade only.")
+    assert [(i.description, i.quantity) for i in e.items] == [("Boric acid USP grade", 12)]
+    e = deterministic("| Item | Qty |\n|---|---|\n| Copper wire 4mm2 | 100 m |")
+    assert not e.issues and e.items[0].description == "Copper wire 4mm2" and e.items[0].quantity == 100
+    # A quantity-less product request is never turned into a line (the workflow then asks the customer).
+    assert not deterministic("Please send Citric acid food grade").items
+
+
+def test_rating_specs_conflict_instead_of_substituting():
+    """Regression (found by the evaluation set): schedule 80 must never be matched to a schedule 40 pipe."""
+    from forgeai.search import compatibility
+
+    pipe = {"id": "P", "name": "PVC pipe schedule 40 25mm", "unit": "m", "specs": {"diameter_mm": 25.0}}
+    comp = compatibility(specifications("PVC pipe schedule 80 25mm"), "PVC pipe schedule 80 25mm", pipe)
+    assert not comp["verified"] and comp["conflicts"][0]["spec"] == "schedule"

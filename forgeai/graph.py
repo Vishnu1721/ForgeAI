@@ -125,7 +125,7 @@ def identify(state: QuoteState) -> dict[str, Any]:
     with session_scope() as session:
         tid = s.tenant_id(session, state["tenant"])
         directory = customer_directory(session, tid)
-    identification = identify_customer(extracted.customer, request.get("sender_email"), directory)
+    identification = identify_customer(extracted.customer, request.get("sender_email"), directory, request.get("text"))
     code = request.get("customer")
     warnings: list[str] = []
     if not code:

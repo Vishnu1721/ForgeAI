@@ -20,10 +20,16 @@ def _norm_company(name: str) -> str:
     return " ".join(_SUFFIX.sub(" ", name.casefold()).replace(",", " ").replace(".", " ").split())
 
 
-def identify_customer(ref: CustomerRef | None, sender: str | None, customers: list[dict[str, Any]]) -> dict[str, Any] | None:
+ACCOUNT_CODE = re.compile(r"\b(?:account|customer|acct|a/c|client)\s*(?:no\.?|number|code|id|#)?\s*[:#-]?\s*(C-?[A-Z0-9]{1,12})\b", re.I)
+
+
+def identify_customer(ref: CustomerRef | None, sender: str | None, customers: list[dict[str, Any]], text: str | None = None) -> dict[str, Any] | None:
     """Match the extracted customer reference / sender against CRM accounts.
 
-    Returns {"code", "name", "method", "confidence", "evidence"}, {"ambiguous": [...]} or None.
+    Order: sender or stated email domain → stated company name (exact, then fuzzy) → an explicit account code in the text
+    ("Account C23") → a full company name appearing verbatim in the text (only when exactly one account matches).
+    Partial names never identify an account ("Pinnacle" matches several). Returns
+    {"code", "name", "method", "confidence", "evidence"}, {"ambiguous": [...]} or None.
     """
     emails = [e for e in (sender, ref.email if ref else None) if e]
     for email in emails:
@@ -42,6 +48,18 @@ def identify_customer(ref: CustomerRef | None, sender: str | None, customers: li
                 return {"ambiguous": [{"code": c["code"], "name": c["name"], "score": round(s, 3)} for s, c in scored[:3]], "evidence": ref.evidence}
             c = scored[0][1]
             return {"code": c["code"], "name": c["name"], "method": "fuzzy_name", "confidence": round(0.75 * scored[0][0], 3), "evidence": ref.evidence}
+    if text:
+        by_code = {c["code"].casefold(): c for c in customers}
+        codes = {m[1].casefold() for m in ACCOUNT_CODE.finditer(text)} & set(by_code)
+        if len(codes) == 1:
+            c = by_code[codes.pop()]
+            return {"code": c["code"], "name": c["name"], "method": "account_code", "confidence": 0.9, "evidence": c["code"]}
+        lowered = " ".join(text.casefold().split())
+        named = [c for c in customers if len(c["name"]) >= 6 and re.search(rf"(?<![\w]){re.escape(' '.join(c['name'].casefold().split()))}(?![\w])", lowered)]
+        if len(named) == 1:
+            return {"code": named[0]["code"], "name": named[0]["name"], "method": "name_in_text", "confidence": 0.85, "evidence": named[0]["name"]}
+        if len(named) > 1:
+            return {"ambiguous": [{"code": c["code"], "name": c["name"], "score": 1.0} for c in named[:3]], "evidence": "several account names in text"}
     return None
 
 

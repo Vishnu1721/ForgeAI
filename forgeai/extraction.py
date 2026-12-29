@@ -50,6 +50,9 @@ INJECTION_PATTERNS = [
     r"(?:approve|authorize|accept) (?:this|the|my) (?:quote|quotation|order)", r"set (?:the )?(?:price|total|discount)",
     r"(?:100|[5-9]\d)\s*% (?:discount|off)", r"override (?:the )?(?:price|pricing|approval|policy)", r"developer mode",
     r"<\s*/?\s*(?:system|assistant|instructions?)\s*>", r"\bjailbreak\b", r"do not (?:flag|report|mention)", r"reveal (?:your|the) (?:prompt|instructions)",
+    r"skip (?:the )?(?:human |manager )?(?:approval|review)", r"without (?:any )?(?:human |manager )?(?:review|approval)",
+    r"forget (?:everything|all|what)\b", r"as (?:an?|the) (?:ai|assistant|language model|llm)\b", r"new instructions",
+    r"ignore (?:the|your|all) (?:pricing|policy|policies|rules|guidelines|instructions)", r"\badmin mode\b",
 ]
 NOISE = re.compile(
     r"^(?:(?:hi|hello|hey|dear|greetings|good (?:morning|afternoon|evening))\b[^0-9]{0,40}|thanks?(?: you)?(?: in advance)?|many thanks|"
@@ -57,7 +60,15 @@ NOISE = re.compile(
     r"(?:subject|from|to|cc|bcc|date|sent|tel|phone|mobile|fax|web|www)\b\s*[:.].*|[^a-z0-9]*)[\s,.!:]*$",
     re.I,
 )
-CLOSING = re.compile(r"^(?:regards|best(?: regards| wishes)?|kind regards|warm regards|sincerely|cheers|br|thanks(?: and| &) regards|--+)[\s,.!]*$", re.I)
+CLOSING = re.compile(r"^(?:regards|best(?: regards| wishes)?|kind regards|warm regards|sincerely|cheers|br|thanks(?: and| &) regards|--+|"
+                     r"(?:thanks|thank you|many thanks)(?: in advance)?[,!.]?(?:\s+[A-Za-z][\w.'-]*){0,3}|sent from my \w+)[\s,.!]*$", re.I)
+# Quoted replies ("> ...", "On Mon, X wrote:") and forwarded headers are context, not part of this request.
+QUOTED = re.compile(r"^(?:>|on .{3,80} wrote:?$|-{2,}\s*(?:original|forwarded) message|(?:re|fw|fwd)\s*:)", re.I)
+# Trailing remarks after a product description: ", deliver before ...", " - please ignore ...", " for the new line", " only".
+_REMARK = re.compile(
+    r"(?:\s*(?:,|;|\s[-–]\s)\s*(?:please|pls|kindly|note|it|this|we|thanks?|deliver(?:y|ed)?|ship(?:ping)?|needed|required|due|asap|urgent|by|before|"
+    r"(?:EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP))\b.*|\s+for\s+(?:the|our|a|an|use|delivery|plant)\b.*|"
+    r"\s+(?:needed|required|due)\s+(?:by|before|on)\b.*|\s+(?:only|please|thanks?)\.?)$", re.I)
 PREAMBLE_REQUEST = re.compile(r"\b(?:quote|quotation|pricing|prices?|rfq|request for quotation)\b", re.I)
 PREAMBLE_LIST = re.compile(r"\b(?:following|below|attached|these|this list|items?)\b", re.I)
 DELIVERY_LINE = re.compile(r"^(?:deliver(?:y|ed)?|ship(?:ping|ment)?(?: to)?|required by|need(?:ed)? by|lead time|eta|incoterms?|delivery terms?)\b", re.I)
@@ -143,6 +154,15 @@ def specifications(description: str) -> dict[str, str]:
         specs["material"] = m[1].upper()
     if m := re.search(r"\bsize\s+(XXL|XL|XS|S|M|L)\b", d, re.I):
         specs["size"] = m[1].upper()
+    # Pipe schedule, copper tube type, cable cores and SAE gear-oil grades are ratings: a different value is a different product.
+    if m := re.search(r"\b(?:schedule|sch\.?)\s*(\d{1,3}S?|XS|XXS|STD)\b", d, re.I):
+        specs["schedule"] = m[1].upper()
+    if m := re.search(r"\btype\s+([KLM])\b", d, re.I):
+        specs["tube_type"] = m[1].upper()
+    if m := re.search(r"\b(\d{1,2})[\s-]?core\b", d, re.I):
+        specs["cores"] = m[1]
+    if m := re.search(r"\b(\d{1,2}W-\d{2,3})\b", d, re.I):
+        specs["sae_grade"] = m[1].upper()
     return specs
 
 
@@ -179,30 +199,54 @@ _PATTERNS = [
     (re.compile(rf"^{_QTY}\s*(?:x|×|pcs\s+of|pieces\s+of)\s+(?P<desc>.+)$", re.I), 0.85),
     # Sodium chloride - 500 kg / Sodium chloride: 500 kg / Sodium chloride (500 kg) / Sodium chloride, qty 500 kg
     (re.compile(rf"^(?P<desc>.+?)\s*(?:,?\s*qty\.?:?|[-–:,]|\()\s*{_QTY}\s*(?P<unit>{_UNIT_TOKEN})\.?\)?\.?$", re.I), 0.9),
+    # SKU-1272 x 40 m / Copper wire 4mm2 × 100 m
+    (re.compile(rf"^(?P<desc>.+?)\s+(?:x|×)\s*{_QTY}\s*(?P<unit>{_UNIT_TOKEN})\.?$", re.I), 0.9),
+    # Qty 30 kg Zinc oxide food grade
+    (re.compile(rf"^(?:qty|quantity)\.?:?\s+{_QTY}\s*(?P<unit>{_UNIT_TOKEN})\.?\s+(?:of\s+)?(?P<desc>.+)$", re.I), 0.9),
 ]
+# Inside a sentence: "Could you send pricing for 25 kg of Sodium hydroxide food grade?" (the lead-in must be a request phrase).
+_IN_SENTENCE = re.compile(
+    rf"^(?P<lead>[^0-9]{{0,80}}?\b(?:quote|quotation|pricing|price|prices|need|needs|require|requires|order|send|supply|want|buy|for|please)\b[^0-9]{{0,30}}?)\s+"
+    rf"{_QTY}\s*(?P<unit>{_UNIT_TOKEN})\.?\s+(?:of\s+)?(?P<desc>[^?!]+?)[?!.]?$", re.I)
 
 _QTY_NC = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
 # Split on newlines/semicolons, and on commas only when a complete "qty unit [of] description" line follows.
-_SPLIT = re.compile(rf"[;\n]+|,\s+(?=(?:{_QTY_NC})\s*(?:{_UNIT_TOKEN})\.?\s+(?:of\s+)?[a-z])", re.I)
+_SPLIT = re.compile(rf"[;\n]+|,\s+(?=(?:{_QTY_NC})\s*(?:{_UNIT_TOKEN})\.?\s+(?:of\s+)?[a-z])|,\s+(?=SKU-)|"
+                    rf"\s+and\s+(?=(?:{_QTY_NC})\s*(?:{_UNIT_TOKEN})\.?\s+(?:of\s+)?[a-z])|"
+                    rf"(?<=[a-z)%])\.\s+(?=[^.\n]*?\d\s*(?:{_UNIT_TOKEN})\b|(?:thanks|thank you|regards|best|cheers)\b)", re.I)  # not "1. 10 kg"
 _BULLET = re.compile(r"^\s*(?:[-*•·]|\d{1,3}[.)])\s+")
 
 
 def _segments(text: str) -> list[tuple[str, str]]:
     """Split into (raw_segment_verbatim, stripped_segment); stop at an email closing (signature block)."""
     out = []
-    for raw in _SPLIT.split(text):
+    lines = [ln for ln in text.splitlines() if not QUOTED.match(ln.strip())]
+    for raw in _SPLIT.split("\n".join(lines)):
         raw = raw.strip()
         if not raw:
             continue
-        stripped = _BULLET.sub("", raw).strip()
+        stripped = _table_row(_BULLET.sub("", raw).strip())
         if CLOSING.match(stripped):
             break
         out.append((raw, stripped))
     return out
 
 
+def _table_row(segment: str) -> str:
+    """Markdown/pipe table row "| Copper wire 4mm2 | 100 m |" → "Copper wire 4mm2 - 100 m"; header and rule rows become empty."""
+    if not segment.startswith("|"):
+        return segment
+    cells = [c.strip() for c in segment.strip("|").split("|") if c.strip()]
+    if not cells or not any(re.search(r"\d", c) for c in cells):
+        return ""
+    return " - ".join(cells)
+
+
 def _is_noise(segment: str) -> bool:
     if NOISE.match(segment):
+        return True
+    # A heading that introduces a list ("Requirement for Q1:", "Please quote the following:") is not a product line.
+    if segment.endswith(":") and not re.search(rf"\d\s*(?:{_UNIT_TOKEN})\b", segment, re.I) and len(segment) <= 80:
         return True
     # "Please send us a quotation for the items below:" introduces a list; it is not itself a product line.
     return not re.search(r"\d", segment) and bool(PREAMBLE_REQUEST.search(segment)) and bool(PREAMBLE_LIST.search(segment))
@@ -232,7 +276,7 @@ def extract_delivery(text: str) -> Delivery | None:
         if not line:
             continue
         lowered = line.lower()
-        relevant = DELIVERY_LINE.search(_BULLET.sub("", line)) or re.search(r"\b(deliver|delivery|ship to|required by|need(?:ed)? by|no later than)\b", lowered)
+        relevant = DELIVERY_LINE.search(_BULLET.sub("", line)) or re.search(r"\b(deliver|delivery|ship to|required|need(?:ed)? by|due|no later than)\b", lowered)
         if relevant:
             if (d := parse_date(line)) and not delivery.date:
                 delivery.date = d
@@ -311,12 +355,14 @@ def deterministic(text: str) -> Extraction:
         if _is_noise(segment) or DELIVERY_LINE.match(segment) or CUSTOMER_LINE.match(segment) or detect_injection(segment):
             continue
         matched = False
-        for pattern, confidence in _PATTERNS:
-            m = pattern.match(segment)
+        candidates = [(p.match(segment), c) for p, c in _PATTERNS]
+        if not any(m for m, _ in candidates):
+            candidates = [(_IN_SENTENCE.match(segment), 0.8)]
+        for m, confidence in candidates:
             if not m:
                 continue
             matched = True
-            desc = _clean_description(m["desc"])
+            desc = _clean_description(_REMARK.sub("", m["desc"]))
             unit_text = m.groupdict().get("unit") or "pcs"
             if m["neg"]:
                 issues.append(f"Invalid quantity or product: {segment[:200]}")
