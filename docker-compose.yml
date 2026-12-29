@@ -1,6 +1,8 @@
 # Local infrastructure. `docker compose up -d db redis` for development dependencies;
 # `docker compose up --build` for API + PostgreSQL (pgvector) + Redis.
-# `docker compose --profile full up --build` adds the Temporal dev server (UI on :8233) and the fulfillment worker.
+# `docker compose --profile full up --build` adds the Temporal dev server (UI on :8233), the fulfillment worker and the
+# mock ERP/CRM services (local stand-ins). Point the API at them with FORGE_ERP_URL=http://mock-erp:8101 and
+# FORGE_CRM_URL=http://mock-crm:8102 in .env.
 name: forgeai
 services:
   db:
@@ -30,6 +32,10 @@ services:
       REDIS_URL: redis://redis:6379/0
       FORGE_SEED: ${FORGE_SEED:-demo}
       TEMPORAL_ADDRESS: ${TEMPORAL_ADDRESS:-}
+      FORGE_ERP_URL: ${FORGE_ERP_URL:-}
+      FORGE_ERP_API_KEY: ${FORGE_ERP_API_KEY:-}
+      FORGE_CRM_URL: ${FORGE_CRM_URL:-}
+      FORGE_CRM_API_KEY: ${FORGE_CRM_API_KEY:-}
     ports: ["127.0.0.1:8000:8000"]
     depends_on:
       db: {condition: service_healthy}
@@ -57,6 +63,33 @@ services:
     depends_on:
       db: {condition: service_healthy}
       temporal: {condition: service_healthy}
+  mock-erp:
+    profiles: [full]
+    build: .
+    command: ["python", "-m", "uvicorn", "mock_services.erp:app", "--host", "0.0.0.0", "--port", "8101"]
+    environment:
+      MOCK_ERP_API_KEY: ${FORGE_ERP_API_KEY:-mock-erp-dev-key}
+      MOCK_STATE_DIR: /data
+    volumes: [mockdata:/data]
+    ports: ["127.0.0.1:8101:8101"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8101/health', timeout=3)"]
+      interval: 10s
+      retries: 10
+  mock-crm:
+    profiles: [full]
+    build: .
+    command: ["python", "-m", "uvicorn", "mock_services.crm:app", "--host", "0.0.0.0", "--port", "8102"]
+    environment:
+      MOCK_CRM_API_KEY: ${FORGE_CRM_API_KEY:-mock-crm-dev-key}
+      MOCK_STATE_DIR: /data
+    volumes: [mockdata:/data]
+    ports: ["127.0.0.1:8102:8102"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8102/health', timeout=3)"]
+      interval: 10s
+      retries: 10
 volumes:
+  mockdata:
   temporal:
   pgdata:
