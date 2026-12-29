@@ -375,3 +375,12 @@ test("analytics: bookings vs recognized revenue; manager delivers an order", asy
   await expect(page.getByText("Recognized revenue", { exact: true })).toBeVisible();
   await expect(page.getByText("Recognized gross profit")).toHaveCount(0);
 });
+
+test("errors show a request reference that matches the API's X-Request-ID", async ({ page }) => {
+  await signIn(page, /Demo tenant · Sales representative/);
+  const response = page.waitForResponse((r) => r.url().includes("/api/quotes/does-not-exist") && r.status() === 404);
+  await page.goto("/quotes/does-not-exist");
+  const rid = (await response).headers()["x-request-id"];
+  expect(rid).toMatch(/^[0-9a-f]{32}$/);
+  await expect(page.getByText(`Reference ${rid}`)).toBeVisible();
+});

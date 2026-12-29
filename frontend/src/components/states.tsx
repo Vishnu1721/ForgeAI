@@ -3,6 +3,7 @@
 import { AlertTriangle, Inbox, Loader2, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ApiError } from "@/lib/api";
 
 export function LoadingState({ rows = 4, label = "Loading" }: { rows?: number; label?: string }) {
   return (
@@ -41,6 +42,11 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
       <AlertTriangle className="mb-3 size-8 text-destructive" aria-hidden />
       <p className="font-medium">Unable to load data</p>
       <p className="mt-1 max-w-md text-sm text-muted-foreground">{message}</p>
+      {error instanceof ApiError && error.requestId && (
+        <p className="mt-1 font-mono text-xs text-muted-foreground" title="Quote this reference when reporting the problem">
+          Reference {error.requestId}
+        </p>
+      )}
       {onRetry && (
         <Button variant="outline" size="sm" className="mt-4" onClick={onRetry}>
           <RefreshCw /> Retry

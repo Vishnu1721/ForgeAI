@@ -9,11 +9,18 @@ import { getAccessToken, onUnauthorized } from "./session";
 export class ApiError extends Error {
   status: number;
   detail: unknown;
-  constructor(status: number, detail: unknown) {
+  /** Correlation id of the failed request: shown to users and searchable in the server logs and traces. */
+  requestId?: string;
+  constructor(status: number, detail: unknown, requestId?: string) {
     super(typeof detail === "string" ? detail : detailMessage(detail) || `Request failed (${status})`);
     this.status = status;
     this.detail = detail;
+    this.requestId = requestId;
   }
+}
+
+function newRequestId(): string {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID().replaceAll("-", "") : `${Date.now().toString(16)}${Math.random().toString(16).slice(2, 18)}`;
 }
 
 function detailMessage(detail: unknown): string {
@@ -55,6 +62,7 @@ async function request(path: string, init: RequestInit = {}, retry = true): Prom
   const token = getAccessToken();
   if (token) headers.set("Authorization", `Bearer ${token}`);
   if (init.body && !(init.body instanceof FormData)) headers.set("Content-Type", "application/json");
+  headers.set("X-Request-ID", newRequestId());
   const res = await fetch(`/api${path}`, { ...init, headers, credentials: "same-origin" });
   if (res.status === 401 && retry) {
     const refreshed = await onUnauthorized();
@@ -68,7 +76,7 @@ async function request(path: string, init: RequestInit = {}, retry = true): Prom
     } catch {
       /* non-JSON error body */
     }
-    throw new ApiError(res.status, detail);
+    throw new ApiError(res.status, detail, res.headers.get("X-Request-ID") ?? headers.get("X-Request-ID") ?? undefined);
   }
   return res;
 }

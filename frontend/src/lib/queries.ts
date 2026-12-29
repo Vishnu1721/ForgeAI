@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { apiGet, apiList, apiPost, type ListParams } from "./api";
+import { ApiError, apiGet, apiList, apiPost, type ListParams } from "./api";
 import { readSession, subscribeSession } from "./session";
 import type {
   AnalyticsSummary,
@@ -87,7 +87,8 @@ export function useApiMutation<TVars, TResult = unknown>(
       (opts.invalidate ?? []).forEach((key) => qc.invalidateQueries({ queryKey: [key] }));
       if (opts.success) toast.success(typeof opts.success === "function" ? opts.success(result) : opts.success);
     },
-    onError: (error: Error) => toast.error(error.message),
+    onError: (error: Error) =>
+      toast.error(error.message, error instanceof ApiError && error.requestId ? { description: `Reference ${error.requestId}` } : undefined),
   });
 }
 
