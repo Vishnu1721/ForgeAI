@@ -312,3 +312,25 @@ def test_generated_datasets_match_the_demo_seed_identifiers():
     assert all(i["standard_cost"]["amount"].count(".") == 1 for i in erp_data["items"])
     assert {"C1", "C9101"} <= {a["external_code"] for a in crm_data["accounts"]}
     assert mock_erp.create_app().state.store.data is not mock_erp.create_app().state.store.data  # independent state
+
+
+def test_erp_shipment_and_delivery_events_drive_revenue_recognition(systems):
+    order_id = other_order(qty=3)
+    assert sync.run("erp", ["orders"])[0]["status"] == "succeeded"
+    with session_scope() as session:
+        number = session.get(m.Order, order_id).external_ref
+    shipped, delivered = "2026-11-02T08:00:00+00:00", "2026-11-05T15:30:00+00:00"
+    assert systems["erp"].post(f"/_admin/sales-orders/{number}/status", json={"status": "shipped", "at": shipped}).status_code == 200
+    run = sync.run("erp", ["order_status"])[0]
+    assert run["status"] == "succeeded" and run["stats"]["shipped"] >= 1
+    systems["erp"].post(f"/_admin/sales-orders/{number}/status", json={"status": "delivered", "at": delivered})
+    assert sync.run("erp", ["order_status"])[0]["stats"]["delivered"] >= 1
+    with session_scope() as session:
+        o = session.get(m.Order, order_id)
+        assert o.status == "delivered"
+        assert o.shipped_at.isoformat().startswith("2026-11-02T08:00") and o.delivered_at.isoformat().startswith("2026-11-05T15:30")
+    again = sync.run("erp", ["order_status"])[0]["stats"]  # idempotent replay
+    assert again["delivered"] == 0 and again["shipped"] == 0 and again["rejected"] == 0
+    # A transferred order can no longer be cancelled locally.
+    r = client.post(f"/api/orders/{order_id}/cancel", headers=manager_headers())
+    assert r.status_code == 409
