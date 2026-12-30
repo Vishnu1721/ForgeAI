@@ -61,7 +61,7 @@
   --secondary: oklch(0.96 0.01 250);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.958 0.008 250);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: oklch(0.49 0.015 250);
   --accent: oklch(0.945 0.025 250);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -119,6 +119,12 @@
 }
 
 @layer base {
+  /* The navy rail is a separate surface: use light secondary text there,
+     including the mobile sidebar, instead of the light-canvas muted token. */
+  [data-sidebar="sidebar"] {
+    --muted-foreground: color-mix(in oklab, var(--sidebar-foreground) 85%, var(--sidebar));
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
