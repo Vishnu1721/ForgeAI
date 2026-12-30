@@ -20,6 +20,51 @@ open http://localhost:3000  # choose a demo role on the sign-in page
 
 No API keys are needed. Set `OPENAI_API_KEY` to enable LLM extraction and assistant planning; without it, deterministic paths are used. To run without Docker, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+
+## Product design and screenshots
+
+ForgeAI is organized around a sales representative's day: an incoming request, an evidence-backed extraction review, an explainable quotation, an approval decision, and tracked fulfillment. The **new Next.js workspace runs at http://localhost:3000**; the original FastAPI demo screen at :8000 is retained for backward compatibility.
+
+The visual system uses a collapsible navigation rail, responsive content grids, status badges, actionable tables, approval confirmations, and role-aware views. Sales representatives can work with products and quote totals, while restricted internal cost and margin details remain unavailable to unauthorized roles. Read [Product design](docs/DESIGN.md) for page layout, user journeys, information hierarchy, interaction design, and acceptance criteria.
+
+### Screenshots: input → processing → output
+
+The screenshots should be **actual, reproducible browser captures**, not design mockups. Run the screenshot capture after the new frontend is running, and commit only scrubbed synthetic-data images. The README refers to `docs/screenshots/`; see [Screenshot capture guide](docs/SCREENSHOTS.md) for the exact pages, sample inputs, privacy checks, and capture workflow.
+
+| Stage | View | Evidence |
+|---|---|---|
+| **Input** | [RFQ processing workspace](docs/SCREENSHOTS.md#required-captures) | Customer selection, pasted/email RFQ, document upload, extraction and clarification |
+| **Processing** | [Evidence and match explanations](docs/SCREENSHOTS.md#required-captures) | Matched SKUs, source excerpts, specification validation, price waterfall |
+| **Output** | [Quotation details and downloadable PDF](docs/SCREENSHOTS.md#required-captures) | Line items, quote version, human approval, customer-safe PDF |
+| **UI** | [Overview and analytics](docs/SCREENSHOTS.md#required-captures) | Navigation, real KPI cards, status charts, fulfillment |
+
+<!-- ForgeAI actual screenshot gallery: insert image links only after capture and review. -->
+<!-- Example: ![RFQ processing input](docs/screenshots/02-rfq-input.png) -->
+
+### Architecture at a glance
+
+```mermaid
+flowchart TB
+  Customer["Customer RFQ<br/>email · PDF · spreadsheet · text"] --> Web["Next.js sales workspace"]
+  Web --> API["FastAPI · JWT/RBAC · tenant-scoped API"]
+  API --> RFQ["LangGraph RFQ pipeline"]
+  RFQ --> Extract["Evidence-backed extraction<br/>LLM optional"]
+  Extract --> Match["Hybrid product search<br/>SKU / fuzzy / vectors"]
+  Match --> Pricing["Deterministic pricing<br/>contracts · discounts · stock"]
+  Pricing --> Approve{"Human approval"}
+  Approve -->|Approve| Fulfill["Temporal or inline fulfillment"]
+  Approve -->|Clarify| Customer
+  Fulfill --> PDF["Immutable quotation PDF"]
+  Fulfill --> Email["Local Mailpit / simulated outbox"]
+  Fulfill --> Order["Order · ship · deliver"]
+  API --> DB[("PostgreSQL + pgvector<br/>or SQLite")]
+  API --> MCP["Permission-checked MCP tools"]
+  API --> ERP["Mock ERP & CRM adapters"]
+  Fulfill --> DB
+```
+
+For deployment topology, data stores, trust boundaries and fallback modes, see [Architecture](docs/ARCHITECTURE.md). For the exact example RFQ and observed output, see [Demo scenarios](docs/DEMO.md).
+
 ## What it does
 
 - **RFQ intake.** Email (with attachments), PDF, XLSX, CSV or text. Every extracted line is backed by verbatim evidence. Missing or ambiguous quantities, units, specs, customers and delivery details become clarification questions; they're never guessed. Prompt-injection attempts are flagged for human review.
