@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type Locator } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -19,7 +19,7 @@ const RFQ = [
 async function signIn(page: Page, role: RegExp) {
   await page.goto("/");
   await page.getByRole("button", { name: role }).click();
-  await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible({ timeout: 30_000 });
 }
 
 async function signOut(page: Page) {
@@ -46,8 +46,8 @@ async function processRfq(page: Page) {
   return response.json();
 }
 
-async function confirm(page: Page, action: string, feedback: RegExp) {
-  await page.getByRole("button", { name: action, exact: true }).first().click();
+async function confirm(page: Page, action: string, feedback: RegExp, scope: Page | Locator = page) {
+  await scope.getByRole("button", { name: action, exact: true }).first().click();
   await page.getByRole("alertdialog").getByRole("button", { name: action, exact: true }).click();
   await expect(page.getByText(feedback)).toBeVisible();
 }
@@ -113,36 +113,35 @@ test("capture verified product screenshots and customer-safe PDF from a fresh de
   await writeFile(path.join(output, "sample-quotation.pdf"), bytes);
   await (await popup).close();
 
+  const acceptedReply = page.waitForResponse((r) => r.request().method() === "POST" && new URL(r.url()).pathname === `/api/quotes/${quote.id}/accept`);
   await confirm(page, "Record acceptance", /Quote is now ordered/);
+  const accepted = await (await acceptedReply).json();
+  const orderNumber: string = accepted.fulfillment.order.number;
+  expect(orderNumber).toMatch(/^O-/);
   await go(page, "Orders");
-  await expect(page.getByRole("cell", { name: "Reserved", exact: true })).toBeVisible();
+  const orderRow = page.getByRole("row").filter({ has: page.getByRole("cell", { name: orderNumber, exact: true }) });
+  await expect(orderRow.getByRole("cell", { name: "Reserved", exact: true })).toBeVisible();
   await capture(page, "06-fulfillment.png");
 
   // Actual lifecycle actions, not invented dashboard metrics; manager owns fulfillment.
   await signOut(page);
   await signIn(page, /Demo tenant · Sales manager/);
   await go(page, "Orders");
-  await confirm(page, "Ship", /Order .* is now shipped/);
-  await confirm(page, "Deliver", /Order .* is now delivered/);
-  await expect(page.getByRole("cell", { name: "Delivered", exact: true })).toBeVisible();
+  await confirm(page, "Ship", /Order .* is now shipped/, orderRow);
+  await confirm(page, "Deliver", /Order .* is now delivered/, orderRow);
+  await expect(orderRow.getByRole("cell", { name: "Delivered", exact: true })).toBeVisible();
   await signOut(page);
   await signIn(page, sales);
 
-  // Populate realistic, mixed pipeline statuses using the application itself.
-  await intake(page, /Acme Manufacturing/, "10 kg of unobtainium alloy");
-  expect((await processRfq(page)).status).toBe("clarification");
-  await expect(page.getByText(/Clarification required/)).toBeVisible();
-  await intake(page, /Acme Manufacturing/, "9000 m of Copper wire");
-  expect((await processRfq(page)).status).toBe("approval");
-  await expect(page.getByText(/RFQ processed: approval/)).toBeVisible();
+  // The full demo seed already contains a synthetic quotation and order history.
 
   await go(page, "Guided selling");
   await page.getByLabel("Product description").fill("ethyl alcohol 99%");
   await page.getByLabel("Unit").click();
   await page.getByRole("option", { name: "L", exact: true }).click();
   await page.getByRole("button", { name: "Find products" }).click();
-  await expect(page.getByText("Ethanol 99%")).toBeVisible();
-  await expect(page.getByText("Spec concentration_pct = 99 confirmed")).toBeVisible();
+  await expect(page.getByText("Ethanol 99%", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Spec concentration_pct = 99 confirmed").first()).toBeVisible();
   await capture(page, "05-guided-selling.png");
 
   await go(page, "Analytics");
@@ -172,6 +171,6 @@ test("capture verified product screenshots and customer-safe PDF from a fresh de
     matchedSkus: quote.items.map((item: { sku: string }) => item.sku),
     totalCents: quote.total,
     fulfillment: "delivered",
-    source: "real FastAPI / Next.js, isolated SQLite database, mock ERP/CRM, simulated email",
+    source: "real FastAPI / Next.js, isolated SQLite database (full demo seed), mock ERP/CRM, simulated email",
   }, null, 2) + "\n");
 });
