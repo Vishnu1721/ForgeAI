@@ -18,7 +18,7 @@ open http://localhost:3000  # choose a demo role on the sign-in page
 ./scripts/start.sh stop
 ```
 
-No API keys are needed. Set `OPENAI_API_KEY` to enable LLM extraction and assistant planning; without it, deterministic paths are used. To run without Docker, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+No API keys are needed. Set `OPENAI_API_KEY` for OpenAI or select `FORGE_LLM_PROVIDER=groq` and set `GROQ_API_KEY` for Groq (default model `openai/gpt-oss-120b`); without the selected key, deterministic paths are used. See [live provider verification](docs/LIVE_LLM_VERIFICATION.md) for the opt-in synthetic demo. To run without Docker, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Product design and screenshots
 

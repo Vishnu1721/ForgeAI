@@ -108,11 +108,11 @@ def extract(state: QuoteState) -> dict[str, Any]:
     t = time.perf_counter()
     extracted, mode = extract_request(state["request"]["text"])
     llm = extracted.meta.get("llm")
-    calls = [{"tool": "openai.chat.completions", "status": "ok", "duration_ms": llm.get("latency_ms"),
+    calls = [{"tool": f"{llm.get('provider', mode)}.chat.completions", "status": "ok", "duration_ms": llm.get("latency_ms"),
               "tokens": (llm.get("prompt_tokens") or 0) + (llm.get("completion_tokens") or 0)}] if llm else []
     if mode == "deterministic_fallback":
-        calls.append({"tool": "openai.chat.completions", "status": "error", "error": extracted.meta.get("llm_error")})
-    calls.append({"tool": "deterministic_parser" if mode != "openai" else "evidence_verifier", "status": "ok"})
+        calls.append({"tool": f"{extracted.meta.get('llm_provider', 'openai')}.chat.completions", "status": "error", "error": extracted.meta.get("llm_error")})
+    calls.append({"tool": "evidence_verifier" if mode in ("openai", "groq") else "deterministic_parser", "status": "ok"})
     _record(state, "extract", t, f"{len(extracted.items)} lines, {len(extracted.issues)} issues, mode={mode}", tool_calls=calls)
     return {"extraction": extracted.model_dump(), "mode": mode, "issues": list(extracted.issues), "questions": list(extracted.questions),
             "warnings": list(extracted.warnings)}

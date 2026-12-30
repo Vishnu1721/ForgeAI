@@ -3,8 +3,8 @@
 Two extractors produce the same validated schema:
 
 * ``deterministic`` is a rule-based parser that needs no credentials and is always available.
-* ``extract_request`` uses OpenAI structured outputs when ``OPENAI_API_KEY`` is set. It falls back to the
-  deterministic parser on any LLM failure.
+* ``extract_request`` uses strict structured outputs from the selected OpenAI or Groq provider, when its key is set.
+  It falls back to the deterministic parser on any LLM failure.
 
 Invariants (enforced in code, not left to the model):
 * Every extracted line carries verbatim evidence from the request. Lines whose description, quantity or unit
@@ -471,7 +471,10 @@ class LLMClient(Protocol):
 
 
 class OpenAIChatClient:
-    """Minimal OpenAI Chat Completions client with structured outputs, timeouts and retry/backoff."""
+    """OpenAI-compatible Chat Completions client with structured outputs, timeouts and retry/backoff."""
+
+    provider = "openai"
+    endpoint = "https://api.openai.com/v1/chat/completions"
 
     def __init__(self, api_key: str, model: str, timeout: float = 25.0, max_attempts: int = 3):
         self.api_key, self.model, self.timeout, self.max_attempts = api_key, model, timeout, max_attempts
@@ -481,7 +484,7 @@ class OpenAIChatClient:
         from forgeai.observability import metrics, tracing
 
         started = time.perf_counter()
-        with tracing.span("llm.chat", **{"gen_ai.system": "openai", "gen_ai.operation.name": "chat", "gen_ai.request.model": self.model,
+        with tracing.span("llm.chat", **{"gen_ai.system": self.provider, "gen_ai.operation.name": "chat", "gen_ai.request.model": self.model,
                                           "forgeai.purpose": name}) as span:
             try:
                 result, meta = self._structured(system, user, schema, name)
@@ -504,12 +507,14 @@ class OpenAIChatClient:
         payload = {"model": self.model, "temperature": 0, "max_completion_tokens": 4000,
                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
                    "response_format": {"type": "json_schema", "json_schema": {"name": name, "strict": True, "schema": schema}}}
+        if self.provider == "groq" and self.model.startswith("openai/gpt-oss-"):
+            payload["reasoning_effort"] = "low"
         body = json.dumps(payload).encode()
         last: Exception | None = None
         for attempt in range(self.max_attempts):
             started = time.perf_counter()
             try:
-                req = urllib.request.Request("https://api.openai.com/v1/chat/completions", body,
+                req = urllib.request.Request(self.endpoint, body,
                                              {"Authorization": "Bearer " + self.api_key, "Content-Type": "application/json"})
                 with urllib.request.urlopen(req, timeout=self.timeout) as response:
                     data = json.load(response)
@@ -517,7 +522,7 @@ class OpenAIChatClient:
                 if choice.get("finish_reason") != "stop" or choice["message"].get("refusal"):
                     raise ValueError("Incomplete or refused extraction")
                 usage = data.get("usage", {})
-                meta = {"model": data.get("model", self.model), "latency_ms": round((time.perf_counter() - started) * 1000, 1),
+                meta = {"provider": self.provider, "model": data.get("model", self.model), "latency_ms": round((time.perf_counter() - started) * 1000, 1),
                         "prompt_tokens": usage.get("prompt_tokens"), "completion_tokens": usage.get("completion_tokens"), "attempts": attempt + 1}
                 return json.loads(choice["message"]["content"]), meta
             except urllib.error.HTTPError as exc:
@@ -528,6 +533,13 @@ class OpenAIChatClient:
                 last = exc
             time.sleep(min(8.0, 0.5 * 2 ** attempt))
         raise RuntimeError(f"LLM request failed: {type(last).__name__ if last else 'unknown'}")
+
+
+class GroqChatClient(OpenAIChatClient):
+    """Groq-hosted strict structured outputs; only the Groq credential reaches this endpoint."""
+
+    provider = "groq"
+    endpoint = "https://api.groq.com/openai/v1/chat/completions"
 
 
 _client_override: LLMClient | None = None
@@ -542,10 +554,14 @@ def set_llm_client(client: LLMClient | None) -> None:
 def get_llm_client() -> LLMClient | None:
     if _client_override is not None:
         return _client_override
+    provider = os.getenv("FORGE_LLM_PROVIDER", "openai").strip().lower()
+    if provider == "groq":
+        key = os.getenv("GROQ_API_KEY")
+        return GroqChatClient(key, os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b") if key else None
+    if provider != "openai":
+        raise ValueError("FORGE_LLM_PROVIDER must be openai or groq")
     key = os.getenv("OPENAI_API_KEY")
-    if not key:
-        return None
-    return OpenAIChatClient(key, os.getenv("OPENAI_MODEL", "gpt-4o-mini"))
+    return OpenAIChatClient(key, os.getenv("OPENAI_MODEL") or "gpt-4o-mini") if key else None
 
 
 def _tokens(s: str) -> set[str]:
@@ -616,14 +632,16 @@ def extract_request(text: str, client: LLMClient | None = None) -> tuple[Extract
     client = client or get_llm_client()
     if client is None:
         return deterministic(text), "deterministic"
+    provider = getattr(client, "provider", "openai")
     try:
         result = _llm_extract(text, client)
     except Exception as exc:  # any LLM failure: fall back to the deterministic parser, never fail the RFQ
         fallback = deterministic(text)
         fallback.warnings.append(f"LLM extraction unavailable ({type(exc).__name__}); deterministic parser used")
         fallback.meta["llm_error"] = type(exc).__name__
+        fallback.meta["llm_provider"] = provider
         return fallback, "deterministic_fallback"
-    return _finish(result, text), "openai"
+    return _finish(result, text), provider
 
 
 def as_of(value: str | None) -> date | None:
