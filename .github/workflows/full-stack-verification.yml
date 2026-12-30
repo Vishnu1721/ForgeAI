@@ -1,0 +1,57 @@
+name: Full Stack Verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/full-stack-verification.yml'
+      - 'scripts/verify_full_stack.py'
+      - 'scripts/start.sh'
+      - 'docker-compose.yml'
+      - 'Dockerfile'
+      - 'forgeai/fulfillment/**'
+      - 'forgeai/cache.py'
+      - 'forgeai/documents/**'
+      - 'forgeai/api/quotes.py'
+      - 'forgeai/api/analytics_api.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/full-stack-verification.yml'
+      - 'scripts/verify_full_stack.py'
+      - 'scripts/start.sh'
+      - 'docker-compose.yml'
+      - 'Dockerfile'
+      - 'forgeai/fulfillment/**'
+      - 'forgeai/cache.py'
+      - 'forgeai/documents/**'
+      - 'forgeai/api/quotes.py'
+      - 'forgeai/api/analytics_api.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: full-stack-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  full-stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      COMPOSE_PROJECT_NAME: forgeai-full-ci
+      OPENAI_API_KEY: ''
+      FORGE_SEED: demo
+      FORGE_EMAIL_MODE: smtp
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Start the actual full Docker Compose stack
+        run: ./scripts/start.sh full
+      - name: Verify PostgreSQL, Redis, Temporal, Mailpit and revenue lifecycle
+        run: python scripts/verify_full_stack.py --confirm-isolated-demo
+      - name: Capture diagnostics on failure
+        if: failure()
+        run: docker compose --profile full logs --no-color --tail 200
+      - name: Remove isolated CI containers and volumes
+        if: always()
+        run: docker compose --profile full down --volumes --remove-orphans
