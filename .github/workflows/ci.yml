@@ -124,6 +124,18 @@ jobs:
         working-directory: frontend
         env:
           FORGE_PYTHON: python
+      - name: Capture real demo screenshots and verified PDF
+        run: npx playwright test --config=playwright.screenshots.config.ts
+        working-directory: frontend
+        env:
+          FORGE_PYTHON: python
+      - uses: actions/upload-artifact@v7
+        if: success()
+        with:
+          name: forgeai-demo-screenshots
+          path: frontend/test-results/demo-screenshots/
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
