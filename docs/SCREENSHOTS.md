@@ -1,71 +1,43 @@
-# Capturing ForgeAI UI, input and output screenshots
+# Reproducing the verified ForgeAI demo screenshots
 
-> **Status:** Screenshot assets are not yet committed. This guide is the capture checklist. Do **not** substitute imagined UI artwork or claim that examples are screenshots.
+The files in [screenshots/](screenshots/) are genuine browser captures and a generated PDF from the synthetic demo, captured on Linux Chromium by [the Playwright screenshot suite](../frontend/screenshots/demo.spec.ts). It starts the production Next.js build, a real FastAPI API and local mock ERP/CRM using an isolated SQLite database with the full synthetic demo seed. No API keys are required. Email is simulated; nothing is sent to a real customer.
 
-## Start the actual application
+## Capture locally
 
-Run the checked-out feature branch with a local Docker stack:
+From the repository root, using Python 3.12 and Node.js 24:
 
 ```sh
-./scripts/start.sh
-open http://localhost:3000
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+cd frontend
+npm ci
+npx playwright install chromium
+npm run build
+FORGE_PYTHON="$(cd .. && pwd)/.venv/bin/python" npx playwright test --config=playwright.screenshots.config.ts
 ```
 
-For the full workflow with Mailpit and Temporal, use `./scripts/start.sh full`. The legacy page at http://localhost:8000 is **not** the Next.js UI.
+The suite starts and stops its own servers on loopback (default ports 8765, 3765, 8775 and 8776). Ensure these ports are free. Its database is unique to the process and does not touch a development or production database. It saves files under `frontend/test-results/demo-screenshots/`; The dedicated CI demo-capture job also uploads them as the `forgeai-demo-screenshots` artifact. The checked-in files came from [this successful capture job](https://github.com/Vishnu1721/ForgeAI/actions/runs/52659819188) on commit `882476c935d4a4bbbebb139f08d9b50d6449067b`.
 
-## Required captures
+## Captures
 
-| File under `docs/screenshots/` | Route/view | Visible proof |
-|---|---|---|
-| `01-overview.png` | Overview | Sidebar, live KPI cards, quote status chart |
-| `02-rfq-input.png` | Processing workspace | Customer selection and the source RFQ |
-| `03-extraction-review.png` | RFQ review or quotation detail | Evidence-backed extracted quantities, source snippets and clarification |
-| `04-quote-output.png` | Quotation detail | SKUs, quantities, totals, status, approval; do not show privileged data to the sales role |
-| `05-guided-selling.png` | Guided selling | Specification-safe suggestions, stock, price estimate |
-| `06-fulfillment.png` | Orders or outbox | Simulated email / order lifecycle with labels |
-| `07-analytics.png` | Analytics | Bookings vs recognized revenue charts |
-| `08-mobile.png` | 390×844 responsive view | Accessible navigation and usable workflow |
+| File | What is visible |
+|---|---|
+| [01-overview.png](screenshots/01-overview.png) | Live KPI cards, mixed workflow statuses, pending approvals and recent quotes |
+| [02-rfq-input.png](screenshots/02-rfq-input.png) | Customer and source RFQ |
+| [03-extraction-review.png](screenshots/03-extraction-review.png) | Extracted quantities, units, specifications and source evidence |
+| [04-quote-output.png](screenshots/04-quote-output.png) | Sent quotation, line items and total |
+| [05-guided-selling.png](screenshots/05-guided-selling.png) | Compatible product candidates and specification checks |
+| [06-fulfillment.png](screenshots/06-fulfillment.png) | Accepted order and reserved inventory |
+| [07-analytics.png](screenshots/07-analytics.png) | Booked orders versus recognized revenue after delivery |
+| [08-mobile.png](screenshots/08-mobile.png) | Responsive quotation list at 390×844 (table scrolls horizontally) |
+| [sample-quotation.pdf](screenshots/sample-quotation.pdf) | Actual generated quotation PDF, verified HTTP 200 and PDF signature |
+| [capture-summary.json](screenshots/capture-summary.json) | Exact RFQ input, matched SKUs, quote total and resulting lifecycle |
 
-### Reproducible example input
+The primary RFQ is the Midwest Chemicals (C2) scenario from [DEMO.md](DEMO.md). The capture asserts `review` status, exact matched SKUs `SKU-1063` and `SKU-1138`, and a quote total of **$340.70**. The representative approves the ordinary review quote, sends it into the simulated outbox and accepts it; a manager ships and delivers it. The full demo seed supplies the synthetic historical quotations and orders shown in the dashboard; only the captured new order is shipped and delivered during the walkthrough. All screenshots are taken as the sales representative. The fulfillment screenshot captures the reservation stage; delivery is verified in the scenario and recorded in the capture summary. The extraction panel's rightmost columns are reached by scrolling.
 
-Use the **Midwest Chemicals (C2)** demo customer, fresh synthetic seed data and this example from [DEMO.md](DEMO.md):
+## Updating images
 
-```text
-Hi team,
+Capture from a fresh run, inspect each image and the PDF for readability and unintended personal data or credentials, then copy the verified files to `docs/screenshots/`. Keep the README captions synchronized with the actual results. Do not replace real screenshots with mockups or edit captured values. The screenshot test checks expected results, PDF signature, role visibility, and mobile viewport overflow.
 
-Please quote:
-- 75 kg Potassium chloride food grade
-- 140 m Tinned copper wire 6mm2
-
-Delivery to Plant 2 by 2027-03-15.
-
-Thanks,
-Sam
-```
-
-The [demo walkthrough](DEMO.md) reports a review-status quote with two matched items, **SKU-1063** and **SKU-1138**, and a **$340.70** total on its recorded seed data. Re-run and check current results before annotating screenshots: prices can change with policies and seed data.
-
-## Capture, privacy and repository rules
-
-1. Use the same demo role and synthetic tenant throughout. Avoid real customer names, addresses, emails, tokens, or browser account menus.
-2. Capture **actual application output** with a browser or Playwright screenshot; crop to the application region or use `page.screenshot({path:'docs/screenshots/01-overview.png',fullPage:true})`.
-3. Generate screenshot files on a local machine that can reach `localhost:3000`; the GitHub connector cannot access your local app.
-4. Review images visually for secrets and personal data before committing.
-5. Keep PNG images reasonably sized and descriptive. Don't embed full-page screenshots so tall they're unreadable; also include focused crops for input, extraction and output.
-6. Commit screenshots and README references in a feature branch; open a PR and get review before merge. Do not commit a placeholder path as if it were an existing screenshot.
-
-After capture, replace the README gallery placeholders with these image references:
-
-```markdown
-![ForgeAI overview with live KPI cards and quote status chart](docs/screenshots/01-overview.png)
-![Industrial RFQ text input and selected demo customer](docs/screenshots/02-rfq-input.png)
-![Evidence-backed extracted product lines](docs/screenshots/03-extraction-review.png)
-![Approved quotation output and line items](docs/screenshots/04-quote-output.png)
-```
-
-## Acceptance
-
-- Images correspond to the current merged UI and API behavior.
-- At least four genuine screenshots present **input → extraction → quotation output → overview UI**.
-- A Mermaid system architecture diagram renders in README.
-- Screenshot alt text and captions explain what the user is seeing.
+The browser suite confirms the local demo and deterministic workflow, not a public deployment or live vendor integrations. Appearance can vary slightly by OS, Chromium version and current dates.

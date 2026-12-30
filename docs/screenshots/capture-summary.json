@@ -1,0 +1,13 @@
+{
+  "mode": "deterministic",
+  "customer": "Midwest Chemicals (C2)",
+  "input": "Hi team,\n\nPlease quote:\n- 75 kg Potassium chloride food grade\n- 140 m Tinned copper wire 6mm2\n\nDelivery to Plant 2 by 2027-03-15.\n\nThanks,\nSam",
+  "draftStatus": "review",
+  "matchedSkus": [
+    "SKU-1063",
+    "SKU-1138"
+  ],
+  "totalCents": 34070,
+  "fulfillment": "delivered",
+  "source": "real FastAPI / Next.js, isolated SQLite database (full demo seed), mock ERP/CRM, simulated email"
+}
