@@ -56,7 +56,10 @@ Every setting is an environment variable; `.env.example` documents each one. The
 | `JWT_SECRET` | ephemeral in development | 32+ random characters; required in production |
 | `FORGE_SEED` | `minimal` (compose: `demo`) | `none` in production |
 | `FORGE_DEMO_AUTH` | `true` | Demo bearer tokens; must be `false` in production |
-| `OPENAI_API_KEY` | unset | Optional LLM extraction and assistant planning. Without it, deterministic paths are used. |
+| `FORGE_LLM_PROVIDER` | `openai` | Select `openai` or `groq` for structured extraction and assistant planning. |
+| `OPENAI_API_KEY` | unset | Optional OpenAI credential. Without the selected key, deterministic paths are used. |
+| `GROQ_API_KEY` | unset | Optional Groq credential (never forwarded to OpenAI). |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | Groq model supporting strict structured outputs. |
 | `TEMPORAL_ADDRESS` | unset → inline engine | Compose `full` sets `temporal:7233` |
 | `FORGE_ERP_URL`, `FORGE_CRM_URL` | unset → database is the system of record | Compose `full` points them at the mock services |
 | `FORGE_EMAIL_MODE` | `simulated` (compose `full`: `smtp` to Mailpit) | SMTP is limited to `FORGE_SMTP_ALLOWED_HOSTS` (local hosts) |
@@ -74,7 +77,7 @@ ForgeAI hasn't been deployed to a public environment. This checklist is what the
    docker compose --profile full exec api python -m forgeai.tools.users create --tenant acme --email admin@acme.example --role admin --name "Ada Admin"
    ```
    The second command prompts for a password; set `FORGE_NEW_USER_PASSWORD` to automate it. This flow was verified on the `lite` profile in production mode: the demo token returned 401, `/docs` and `/metrics` returned 404, and the admin login worked.
-3. **Use secrets management.** Keep `JWT_SECRET`, database credentials and `OPENAI_API_KEY` out of files in the repository; `.env` is git-ignored and CI scans the whole history with gitleaks. Change `POSTGRES_PASSWORD` from the compose default.
+3. **Use secrets management.** Keep `JWT_SECRET`, database credentials, `OPENAI_API_KEY` and `GROQ_API_KEY` out of files in the repository; `.env` is git-ignored and CI scans the whole history with gitleaks. Change `POSTGRES_PASSWORD` from the compose default.
 4. **Terminate TLS** in front of `web` (and of `api`, if exposed). Only `web` needs to be public; it proxies `/api`.
 5. **Run migrations as a deploy step.** Run `alembic upgrade head` and set `FORGE_AUTO_MIGRATE=false` when you run several API replicas.
 6. **Use real integrations only through new adapters.** The ERP/CRM adapters speak the mock services' API. Connecting a real ERP or CRM means writing an adapter against its API; none is included.

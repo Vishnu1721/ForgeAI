@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 import uuid
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
@@ -45,11 +46,16 @@ def local_api(base):
     return call
 
 
-def verify(call):
+def verify(call, provider="openai", pace_seconds=0):
+    def pause():
+        if pace_seconds:
+            print(f"Waiting {pace_seconds:g}s for provider rate limits...", flush=True)
+            time.sleep(pace_seconds)
+
     run = uuid.uuid4().hex
     text = "Please quote:\n- 75 kg Potassium chloride food grade\n- 140 m Tinned copper wire 6mm2\nDelivery to Plant 2 by 2027-03-15."
     quote = call("/rfq", {"customer": "C2", "text": text, "source_id": "llm-smoke-" + run, "allow_duplicate": True})
-    check(quote.get("extraction_mode") == "openai", "RFQ did not use OpenAI (missing/invalid key, provider error, or validation fallback)")
+    check(quote.get("extraction_mode") == provider, f"RFQ did not use {provider} (missing/invalid key, provider error, or validation fallback)")
     check(quote.get("status") in ("review", "approval"), "Expected a draft awaiting human approval")
     items = sorted((i["sku"], i["quantity"], i["unit"]) for i in quote.get("items", []))
     check(items == [("SKU-1063", 75, "kg"), ("SKU-1138", 140, "m")], "RFQ lines, units or SKUs differ from expected")
@@ -59,34 +65,42 @@ def verify(call):
     delivery = (quote.get("intelligence") or {}).get("delivery") or {}
     check(delivery.get("date") == "2027-03-15" and delivery.get("location") == "Plant 2",
           "Requested delivery date or destination is incorrect")
-    print(f"PASS live OpenAI extraction: {quote.get('number')} / {len(items)} matched lines")
+    print(f"PASS live {provider} extraction: {quote.get('number')} / {len(items)} matched lines")
+    pause()
     incomplete = call("/rfq", {"customer": "C2", "text": "Please quote Potassium chloride food grade. Quantity to be confirmed.",
                                 "source_id": "llm-incomplete-" + run, "allow_duplicate": True})
-    check(incomplete.get("extraction_mode") == "openai", "Incomplete RFQ used a fallback")
+    check(incomplete.get("extraction_mode") == provider, "Incomplete RFQ used a fallback or unexpected provider")
     check(incomplete.get("status") == "clarification" and not incomplete.get("items"),
           "Missing quantity must not generate a priced product line")
-    print("PASS live OpenAI clarification: no quantity guessed")
+    print(f"PASS live {provider} clarification: no quantity guessed")
+    pause()
     response = call("/assistant/messages", {"message": "Is SKU-1063 in stock?"})
     plan = response.get("plan") or {}
     check(plan.get("source") == "llm" and plan.get("intent") == "stock", "Assistant did not use the validated LLM stock plan")
+    check(plan.get("provider") == provider, "Assistant used an unexpected LLM provider")
     check(any(c.get("tool") == "check_inventory" and c.get("ok") is True for c in response.get("tool_calls", [])),
           "Assistant did not successfully call its inventory MCP tool")
     check(any(c.get("type") == "stock" and c.get("sku") == "SKU-1063" for c in response.get("cards", [])),
           "Assistant stock result does not identify the requested SKU")
     check(not response.get("proposals"), "Read-only stock question must not propose a quotation")
-    print("PASS live OpenAI assistant: validated stock intent and successful read-only MCP tool")
+    print(f"PASS live {provider} assistant: validated stock intent and successful read-only MCP tool")
     print("LIVE LLM SMOKE PASSED. The two RFQs remain unsent demo drafts; no quote approved or sent.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://127.0.0.1:3000", help="Local web proxy or API (loopback only)")
+    parser.add_argument("--provider", choices=("openai", "groq"), default="openai", help="Required actual provider")
+    parser.add_argument("--pace-seconds", type=float, default=None, help="Pause between requests (Groq default: 60s for free-tier limits)")
     parser.add_argument("--confirm-live", action="store_true", help="Opt in to real provider requests (may incur API usage charges)")
     args = parser.parse_args()
     if not args.confirm_live:
-        parser.error("Pass --confirm-live after configuring your own OpenAI key in the local app. This makes up to three logical LLM calls (retry attempts possible).")
+        parser.error("Pass --confirm-live after configuring your own provider key in the local app. This makes up to three logical LLM calls (retry attempts possible).")
+    pace = args.pace_seconds if args.pace_seconds is not None else (60 if args.provider == "groq" else 0)
+    if not 0 <= pace <= 300:
+        parser.error("--pace-seconds must be between 0 and 300")
     try:
-        verify(local_api(args.base_url))
+        verify(local_api(args.base_url), provider=args.provider, pace_seconds=pace)
     except VerificationError as exc:
         parser.exit(1, f"FAIL: {exc}\n")
 

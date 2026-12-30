@@ -2,7 +2,7 @@
 
 Pipeline per message:  plan → validate → execute via MCP tools (caller's permissions) → compose a grounded reply.
 
-* **Planning**: a deterministic parser by default. With ``OPENAI_API_KEY`` (and ``FORGE_ASSISTANT_LLM`` not ``off``) an
+* **Planning**: a deterministic parser by default. With a key for the selected OpenAI or Groq provider (and ``FORGE_ASSISTANT_LLM`` not ``off``) an
   LLM may propose the plan as strict JSON, but only from the user's own message. Every field is validated: customers
   must exist, descriptions and draft lines must be grounded in the message text, quantities are bounded. Anything
   invalid falls back to the deterministic parser.
@@ -182,7 +182,10 @@ def llm_plan(message: str, state: dict[str, Any], customers: list[dict[str, str]
         raw, _meta = client.structured(PLANNER_PROMPT, json.dumps({"message": message, "context": context}), PLAN_SCHEMA, "sales_assistant_plan")
     except Exception:
         return None
-    return validate_llm_plan(raw, message, customers)
+    plan = validate_llm_plan(raw, message, customers)
+    if plan is not None:
+        plan["provider"] = getattr(client, "provider", "openai")
+    return plan
 
 
 def validate_llm_plan(raw: dict[str, Any], message: str, customers: list[dict[str, str]]) -> dict[str, Any] | None:

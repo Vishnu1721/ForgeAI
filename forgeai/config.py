@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     redis_url: str | None = None
     cache_ttl_seconds: int = 300
 
+    forge_llm_provider: str = "openai"
+    groq_api_key: str | None = None
+    groq_model: str = "openai/gpt-oss-120b"
     openai_api_key: str | None = None
     openai_model: str = "gpt-4o-mini"
 
