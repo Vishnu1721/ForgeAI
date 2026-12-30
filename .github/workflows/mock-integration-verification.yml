@@ -1,0 +1,57 @@
+name: Mock Integration Verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mock-integration-verification.yml'
+      - 'scripts/verify_mock_integrations.py'
+      - 'scripts/start.sh'
+      - 'docker-compose.yml'
+      - 'Dockerfile'
+      - 'forgeai/integrations/**'
+      - 'mock_services/**'
+      - 'forgeai/api/integrations.py'
+      - 'forgeai/api/quotes.py'
+      - 'forgeai/api/analytics_api.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mock-integration-verification.yml'
+      - 'scripts/verify_mock_integrations.py'
+      - 'scripts/start.sh'
+      - 'docker-compose.yml'
+      - 'Dockerfile'
+      - 'forgeai/integrations/**'
+      - 'mock_services/**'
+      - 'forgeai/api/integrations.py'
+      - 'forgeai/api/quotes.py'
+      - 'forgeai/api/analytics_api.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mock-integrations-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  mock-integrations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      COMPOSE_PROJECT_NAME: forgeai-integrations-ci
+      OPENAI_API_KEY: ''
+      FORGE_SEED: demo
+      FORGE_EMAIL_MODE: smtp
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Start the actual full Docker Compose stack
+        run: ./scripts/start.sh full
+      - name: Verify actual local HTTP ERP and CRM lifecycle
+        run: python scripts/verify_mock_integrations.py --confirm-isolated-demo
+      - name: Capture diagnostics on failure
+        if: failure()
+        run: docker compose --profile full logs --no-color --tail 200
+      - name: Remove isolated CI containers and volumes
+        if: always()
+        run: docker compose --profile full down --volumes --remove-orphans
