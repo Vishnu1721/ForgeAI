@@ -21,7 +21,14 @@ export function toDate(value: number | string | null | undefined): Date | null {
 
 export function dateTime(value: number | string | null | undefined): string {
   const d = toDate(value);
-  return d ? d.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : "—";
+  if (!d) return "—";
+  // ISO calendar dates are not instants: UTC formatting prevents a day shift west of UTC.
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return d.toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });
+  }
+  return d.toLocaleString("en-US", {
+    year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short",
+  });
 }
 
 export function shortId(id: string) {
@@ -30,4 +37,12 @@ export function shortId(id: string) {
 
 export function titleCase(s: string) {
   return s.replace(/[_-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+/** Legacy persisted Decimal labels may contain scientific notation (e.g. −1E+1%). */
+export function waterfallLabel(label: string): string {
+  return label.replace(/(\d+(?:\.\d+)?[eE][+-]?\d+)(?=%$)/, (raw) => {
+    const n = Number(raw);
+    return Number.isFinite(n) && n >= 0 && n <= 100 ? String(n) : raw;
+  });
 }

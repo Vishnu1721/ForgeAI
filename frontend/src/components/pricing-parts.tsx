@@ -14,7 +14,7 @@ import { ConfirmAction } from "@/components/confirm-action";
 import { StatusBadge } from "@/components/status-badge";
 import { ErrorState, Spinner } from "@/components/states";
 import { apiGet, apiPost } from "@/lib/api";
-import { dateTime, money } from "@/lib/format";
+import { dateTime, money, waterfallLabel } from "@/lib/format";
 import { QUOTE_KEYS, useApiMutation, useCustomers } from "@/lib/queries";
 import type { Quote, QuoteLine, WaterfallStep } from "@/lib/types";
 
@@ -46,7 +46,7 @@ export function Waterfall({ steps, qty }: { steps?: WaterfallStep[]; qty?: numbe
         {steps.map((s, i) => (
           <TableRow key={i}>
             <TableCell>
-              {s.label}
+              {waterfallLabel(s.label)}
               {s.detail ? <span className="block text-xs text-muted-foreground">{s.detail}</span> : null}
             </TableCell>
             <TableCell className="text-right tabular-nums">{i === 0 ? "" : `${s.delta_cents > 0 ? "+" : ""}${money(s.delta_cents)}`}</TableCell>

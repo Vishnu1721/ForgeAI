@@ -204,3 +204,12 @@ def test_contract_from_database_is_applied_and_expires():
     finally:
         with session_scope() as session:
             session.query(m.Contract).filter_by(reference="K-TEST").delete()
+
+
+def test_discount_waterfall_labels_are_plain_percentages():
+    policy = PricingPolicy(volume_tiers=[VolumeTier(min_quantity=100, discount_percent=Decimal("10.00"))])
+    line = price(PRODUCT, 100, {"discount": 10, "discount_tier": "Silver"}, policy)
+    assert line["waterfall"][1]["label"] == "Silver tier −10%"
+    assert line["waterfall"][2]["label"] == "Volume ≥100 −10%"
+    fractional = price(PRODUCT, 1, {"discount": Decimal("2.50")}, policy)
+    assert fractional["waterfall"][1]["label"] == "Customer tier −2.5%"

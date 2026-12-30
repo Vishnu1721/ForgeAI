@@ -61,9 +61,14 @@ def render(ctx: dict[str, Any], *, kind: str = "quotation", watermark: str | Non
     header.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
     meta_rows = [["Customer", f"{customer['name']} ({customer['code']})"], ["Email", customer.get("email") or "—"]]
     if kind == "order_confirmation":
-        meta_rows += [["Order number", order["number"]], ["Order date", order["date"]], ["Quotation", f"{quote['number']} (v{quote['version']})"]]
+        meta_rows += [["Order number", order["number"]], ["Order date (UTC)", order["date"]], ["Quotation", f"{quote['number']} (v{quote['version']})"]]
     else:
-        meta_rows += [["Quotation", quote["number"]], ["Version", str(quote["version"])], ["Date", quote["date"]], ["Valid until", quote["valid_until"]]]
+        meta_rows += [["Quotation", quote["number"]], ["Version", str(quote["version"])], ["Date (UTC)", quote["date"]], ["Valid until", quote["valid_until"]]]
+    # Requested terms are not a promise of delivery; include only recognized, present fields.
+    delivery = ctx.get("delivery") or {}
+    for key, label in (("date", "Requested date"), ("location", "Destination"), ("incoterm", "Requested Incoterm")):
+        if delivery.get(key):
+            meta_rows.append([label, delivery[key]])
     meta = Table([[_p(k, SMALL), _p(v)] for k, v in meta_rows], colWidths=[30 * mm, 150 * mm])
     meta.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 1), ("TOPPADDING", (0, 0), (-1, -1), 1)]))
 
@@ -86,7 +91,7 @@ def render(ctx: dict[str, Any], *, kind: str = "quotation", watermark: str | Non
     if kind == "quotation":
         story += [Spacer(1, 4 * mm), _p("Terms", SMALL), _p(company.get("terms") or "")]
         if quote.get("approved_by"):
-            story += [Spacer(1, 3 * mm), _p(f"Approved by {quote['approved_by']} on {quote['approved_at']}.", SMALL)]
+            story += [Spacer(1, 3 * mm), _p(f"Approved by {quote['approved_by']} on {quote['approved_at']} (UTC).", SMALL)]
     else:
         story += [Spacer(1, 4 * mm), _p("Stock for this order is reserved. Thank you for your business.")]
     story += [Spacer(1, 6 * mm), _p(company.get("signature") or "")]

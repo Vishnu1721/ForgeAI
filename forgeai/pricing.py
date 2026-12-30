@@ -120,10 +120,10 @@ def price(product: dict[str, Any], qty: int, customer: dict[str, Any], policy: P
     combined = 1 - (1 - _pct(tier_pct)) * (1 - _pct(volume_pct))
     capped = combined > _pct(policy.max_discount_percent)
     if tier_pct:
-        unit = step("tier_discount", f"{customer.get('discount_tier') or 'Customer'} tier −{tier_pct.normalize()}%",
+        unit = step("tier_discount", f"{customer.get('discount_tier') or 'Customer'} tier −{format(tier_pct.normalize(), 'f')}%",
                     _cents(Decimal(list_unit) * (1 - _pct(tier_pct))))
     if volume_pct:
-        unit = step("volume_discount", f"Volume ≥{volume.min_quantity:,} −{volume_pct.normalize()}%",
+        unit = step("volume_discount", f"Volume ≥{volume.min_quantity:,} −{format(volume_pct.normalize(), 'f')}%",
                     _cents(Decimal(unit) * (1 - _pct(volume_pct))))
     if capped:
         unit = step("discount_cap", f"Discount capped at {policy.max_discount_percent}%",
