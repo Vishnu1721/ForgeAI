@@ -117,7 +117,7 @@ test("capture verified product screenshots and customer-safe PDF from a fresh de
   await confirm(page, "Record acceptance", /Quote is now ordered/);
   const accepted = await (await acceptedReply).json();
   const orderNumber: string = accepted.fulfillment.order.number;
-  expect(orderNumber).toMatch(/^O-/);
+  expect(orderNumber).toMatch(/^SO-\d{4}-\d{6}$/);
   await go(page, "Orders");
   const orderRow = page.getByRole("row").filter({ has: page.getByRole("cell", { name: orderNumber, exact: true }) });
   await expect(orderRow.getByRole("cell", { name: "Reserved", exact: true })).toBeVisible();
