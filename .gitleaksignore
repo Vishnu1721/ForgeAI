@@ -1,0 +1,3 @@
+# Reviewed false positives only (format: commit:file:rule:line). Never add real credentials here; rotate them instead.
+# Sample JWT (payload {"sub":"1234567890"}, made-up signature) used to test log redaction.
+56eb9760e3f8202a687a10e33784773bdb8ff53f:tests/test_observability.py:jwt:104

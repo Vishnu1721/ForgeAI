@@ -1,8 +1,8 @@
 import argparse
 import json
 from collections import Counter
-from extraction import deterministic, extract_request
-from matching import resolve
+from forgeai.extraction import deterministic, extract_request
+from forgeai.matching import resolve
 
 CASES=[
 ("500 kg of SKU-001; 200 L of SKU-002", [("sku-001",500,"kg"),("sku-002",200,"l")],False),

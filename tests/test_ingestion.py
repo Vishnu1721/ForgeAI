@@ -1,6 +1,6 @@
 import io
 import pytest
-from ingestion import document_text, MAX_BYTES
+from forgeai.ingestion import document_text, MAX_BYTES
 
 def test_csv():
     assert document_text("rfq.csv", b"description,quantity,unit\nSKU-001,500,kg\nSKU-002,200,L") == "500 kg of SKU-001\n200 L of SKU-002"

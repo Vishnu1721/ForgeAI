@@ -43,3 +43,11 @@ dist/
 
 # Logs
 *.log
+
+# LangGraph SQLite checkpoints (development)
+*.checkpoints.sqlite*
+
+# test coverage
+.coverage
+.coverage.*
+htmlcov/
