@@ -7,6 +7,7 @@ import io
 import socket
 import threading
 import uuid
+from datetime import datetime, timedelta, timezone
 from email import policy
 
 import pytest
@@ -253,3 +254,25 @@ def test_simulated_mode_never_opens_a_connection(inline, monkeypatch):
     with session_scope() as session:
         assert session.scalar(select(func.count()).select_from(m.Document).where(m.Document.quote_id == q["id"])) == 1
     assert docs.money(123456) == "$1,234.56"
+
+
+def test_customer_documents_include_requested_delivery_and_explicit_utc(inline):
+    assert docs.utc_date(datetime(2026, 12, 29, 21, tzinfo=timezone(timedelta(hours=-6)))) == "2026-12-30"
+    assert docs.utc_date(datetime(2026, 12, 30, 3)) == "2026-12-30"
+    q = client.post("/api/rfq", json={"customer": "C1", "text": "5 kg of Sodium chloride industrial grade\nDelivery to Plant 2 by 2027-03-15. Incoterms DAP.",
+                                     "source_id": uuid.uuid4().hex, "allow_duplicate": True}, headers=SALES).json()
+    assert q["status"] == "review", q
+    draft = client.get(f"/api/quotes/{q['id']}/pdf", headers=SALES)
+    for value in ("Requested date", "2027-03-15", "Plant 2", "DAP", "Date (UTC)"):
+        assert value in pdf_text(draft.content), value
+    assert client.post(f"/api/quotes/{q['id']}/approve", headers=SALES).status_code == 200
+    assert client.post(f"/api/quotes/{q['id']}/send", headers=SALES).status_code == 200
+    sent = client.get(f"/api/quotes/{q['id']}/pdf", headers=SALES)
+    assert sent.headers["x-document-stored"] == "true"
+    assert "Plant 2" in pdf_text(sent.content) and "(UTC)" in pdf_text(sent.content)
+    assert client.post(f"/api/quotes/{q['id']}/accept", headers=SALES).status_code == 200
+    records = client.get(f"/api/quotes/{q['id']}/documents", headers=SALES).json()
+    confirmation = next(x for x in records if x["kind"] == "order_confirmation")
+    text = pdf_text(client.get(f"/api/documents/{confirmation['id']}", headers=SALES).content)
+    assert "Plant 2" in text and "2027-03-15" in text and "DAP" in text and "Order date (UTC)" in text
+    assert client.get(f"/api/quotes/{q['id']}/pdf", headers=SALES).content == sent.content

@@ -112,6 +112,7 @@ def sample_context() -> dict[str, Any]:
         "customer": {"name": "Sample Customer Ltd", "code": "C0", "email": "buyer@sample.example"},
         "quote": {"number": "Q-2026-000001", "version": 1, "date": "2026-01-15", "valid_until": "2026-02-14", "total": "$1,234.50",
                   "currency": "USD", "approved_by": "manager@sample.example", "approved_at": "2026-01-15"},
+        "delivery": {"date": "2027-03-15", "location": "Plant 2", "incoterm": "DAP"},
         "order": {"number": "SO-2026-000001", "total": "$1,234.50", "date": "2026-01-20"},
         "lines": [{"no": 1, "sku": "SKU-001", "name": "Sample item", "quantity": 10, "unit": "kg", "unit_price": "$123.45", "total": "$1,234.50"}],
         "attachment": "Q-2026-000001-v1.pdf",

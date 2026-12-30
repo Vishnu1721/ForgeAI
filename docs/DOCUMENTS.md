@@ -3,7 +3,7 @@
 ## PDFs (`forgeai/documents/pdf.py`)
 
 * Quotation and order-confirmation PDFs rendered with ReportLab. They contain the header and branding, customer,
-  number, version, date, validity, line table, total, terms, the approval statement and page footers.
+  number, version, date, validity, requested delivery date/destination/Incoterm when supplied, line table, total, terms, the approval statement and page footers. Requested terms are not a delivery commitment. Document issue and approval dates use UTC; calendar validity dates are date-only. The web UI displays timestamps with the browser timezone label and calendar dates without shifting them. Already stored PDFs remain unchanged.
 * **Deterministic.** ReportLab runs with `invariant=1` and no clock values, so the same data gives byte-identical files.
 * **Draft watermark.** Quotes without a human approval render with "DRAFT - NOT APPROVED" and cannot be sent.
 * **Immutable when sent.** Sending stores the exact PDF in `documents` (SHA-256, size, template version), and that file
@@ -29,7 +29,7 @@
 * Defaults live in code; tenants override them through `PUT /api/templates/{kind}` (`policy:write`). Each save bumps a
   version and is audited with before and after values. `DELETE` restores the defaults.
 * Rendering uses a **Jinja2 sandbox** (`ImmutableSandboxedEnvironment`) with `StrictUndefined`. Templates see only a
-  prepared context (`company`, `customer`, `quote`, `lines`, `order`, `attachment`) with money preformatted from cents.
+  prepared context (`company`, `customer`, `quote`, `delivery`, `lines`, `order`, `attachment`) with money preformatted from cents.
   Unknown variables, syntax errors and sandbox escapes (`''.__class__...`) are rejected with 422 before saving.
 * HTML bodies are auto-escaped. Subjects are flattened to one line, which prevents header injection.
 * `POST /api/templates/{kind}/preview` renders unsaved content against a quote or sample data (branding previews return

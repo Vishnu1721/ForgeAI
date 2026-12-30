@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any
 
@@ -58,23 +59,32 @@ def reset_template(session: Session, tid: int, kind: str, actor: str | None, rol
 
 # ---------------------------------------------------------------- context and rendering
 
+def utc_date(value: datetime | None) -> str:
+    if value is None:
+        return ""
+    # SQLite persists timestamps without tzinfo; the application stores them as UTC.
+    value = value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc).date().isoformat()
+
 def context(session: Session, tid: int, q: m.Quote, order: m.Order | None = None) -> dict[str, Any]:
     company = get_template(session, tid, "branding")["content"]
     c = q.customer
     lines = [{"no": i, "sku": x.sku, "name": x.name, "quantity": x.quantity, "unit": x.unit, "unit_price": money(x.unit_price_cents),
               "total": money(x.total_cents)} for i, x in enumerate(q.lines, start=1)]
+    delivery = (q.intelligence or {}).get("delivery") or {}
     ctx = {
         "company": company,
         "customer": {"name": c.name, "code": c.code, "email": c.email or ""},
-        "quote": {"number": q.number or q.id, "version": q.version, "date": (q.created_at.date().isoformat() if q.created_at else ""),
+        "quote": {"number": q.number or q.id, "version": q.version, "date": utc_date(q.created_at),
                   "valid_until": q.valid_until.isoformat() if q.valid_until else "", "total": money(q.total_cents), "currency": "USD",
-                  "approved_by": q.approved_by or "", "approved_at": q.approved_at.date().isoformat() if q.approved_at else ""},
+                  "approved_by": q.approved_by or "", "approved_at": utc_date(q.approved_at)},
+        "delivery": {key: delivery.get(key) for key in ("date", "location", "incoterm")},
         "lines": lines,
         "attachment": quote_filename(q),
     }
     if order is not None:
         ctx["order"] = {"number": order.number or order.id, "total": money(order.total_cents),
-                        "date": order.created_at.date().isoformat() if order.created_at else ""}
+                        "date": utc_date(order.created_at)}
         ctx["attachment"] = f"{order.number or order.id}.pdf"
     return ctx
 
