@@ -169,3 +169,39 @@ jobs:
         run: docker compose --profile lite logs --no-color --tail 200
       - run: ./scripts/start.sh stop
         if: always()
+
+  demo-capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r requirements-dev.txt
+      - run: npm ci && npx playwright install --with-deps chromium && npm run build
+        working-directory: frontend
+      - name: Capture real demo screenshots and verified PDF
+        run: npx playwright test --config=playwright.screenshots.config.ts
+        working-directory: frontend
+        env:
+          FORGE_PYTHON: python
+      - uses: actions/upload-artifact@v7
+        if: success()
+        with:
+          name: forgeai-demo-screenshots
+          path: frontend/test-results/demo-screenshots/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: demo-capture-diagnostics
+          path: frontend/test-results/
+          retention-days: 7
