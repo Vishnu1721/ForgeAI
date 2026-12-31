@@ -594,9 +594,18 @@ def verify_line(item: dict, text: str) -> str | None:
     qty = item.get("quantity")
     if not isinstance(qty, int) or not 0 < qty <= MAX_QUANTITY:
         return "invalid quantity"
-    for m in re.finditer(rf"{_QTY}\s*(?P<unit>{_UNIT_TOKEN}|x)?\b", evidence, re.I):
-        if m["neg"]:
+    # Match in the original request, not an isolated excerpt: an excerpt can
+    # omit a sign or start halfway through a number. A leading list marker is
+    # not a negative sign, but only when it really starts a source line.
+    spans = [(m.start(), m.end()) for m in re.finditer(re.escape(evidence), text)]
+    for m in re.finditer(rf"{_QTY}\s*(?P<unit>{_UNIT_TOKEN}|x)?\b", text, re.I):
+        if not any(start <= m.start("qty") and m.end() <= end for start, end in spans):
             continue
+        if m["neg"]:
+            line_start = text.rfind("\n", 0, m.start("neg")) + 1
+            if not (re.fullmatch(r"-[ \t]+", m["neg"])
+                    and not text[line_start:m.start("neg")].strip(" \t\r")):
+                continue
         unit_text = m["unit"] or ""
         if unit_text.lower() == "x" or not unit_text:
             if unit_text.lower() == "x" and item["unit"] == "pcs" and Decimal(m["qty"].replace(",", "")) == qty:

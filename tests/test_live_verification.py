@@ -62,3 +62,11 @@ def test_groq_probe_requires_groq_on_all_three_requests():
     data[0]["extraction_mode"] = data[1]["extraction_mode"] = "groq"
     data[2]["plan"]["provider"] = "groq"
     run(data, provider="groq")
+
+
+def test_live_probe_reports_clarification_reason():
+    data = fixtures()
+    data[0]["status"] = "clarification"
+    data[0]["issues"] = ["Unverified extraction (quantity and unit not found in evidence)"]
+    with pytest.raises(VerificationError, match="got clarification.*quantity and unit not found in evidence"):
+        run(data)
