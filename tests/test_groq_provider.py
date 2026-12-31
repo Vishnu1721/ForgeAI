@@ -39,6 +39,7 @@ def test_structured_payload_and_provider(monkeypatch, cls, model, endpoint, prov
     def open_request(req, timeout):
         assert req.full_url == endpoint
         assert req.get_header("Authorization") == "Bearer test-provider-credential"
+        assert req.get_header("User-agent") == f"ForgeAI/{extraction.__version__} (industrial quotation API client)"
         payload = json.loads(req.data)
         assert payload["model"] == model
         assert payload["response_format"]["json_schema"]["strict"] is True
@@ -80,3 +81,22 @@ def test_groq_assistant_plan_reports_actual_provider(monkeypatch):
     monkeypatch.setenv("FORGE_ASSISTANT_LLM", "auto")
     plan = llm_plan("Is SKU-1063 in stock?", {}, [])
     assert plan["source"] == "llm" and plan["provider"] == "groq" and plan["sku"] == "SKU-1063"
+
+
+def test_groq_http_denial_preserves_status_without_sensitive_response(monkeypatch):
+    client = GroqChatClient("test-provider-credential", "openai/gpt-oss-120b")
+    attempts = []
+
+    def blocked(req, timeout):
+        attempts.append(req.full_url)
+        raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, io.BytesIO(b"error code: 1010; private response"))
+
+    monkeypatch.setattr(extraction.urllib.request, "urlopen", blocked)
+    monkeypatch.setattr(extraction.time, "sleep", lambda seconds: None)
+    result, mode = extract_request("10 kg of SKU-001", client=client)
+    assert mode == "deterministic_fallback" and result.items[0].quantity == 10
+    assert result.meta["llm_http_status"] == 403 and result.meta["llm_provider"] == "groq"
+    assert "HTTP 403" in result.warnings[-1]
+    assert "private response" not in result.model_dump_json()
+    assert "test-provider-credential" not in result.model_dump_json()
+    assert attempts == [client.endpoint]  # do not retry a provider denial

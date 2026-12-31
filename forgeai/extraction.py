@@ -28,6 +28,8 @@ from typing import Any, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from forgeai import __version__
+
 MAX_QUANTITY = 1_000_000
 CANONICAL_UNITS = {"kg", "l", "m", "pcs"}
 UNIT_ALIASES: dict[str, tuple[str, int]] = {
@@ -470,6 +472,14 @@ class LLMClient(Protocol):
     def structured(self, system: str, user: str, schema: dict, name: str) -> tuple[dict, dict]: ...
 
 
+class LLMHTTPError(RuntimeError):
+    """Provider HTTP failure; retain only the status, never the response body or credentials."""
+
+    def __init__(self, status: int):
+        self.status = status
+        super().__init__(f"LLM request failed: HTTP {status}")
+
+
 class OpenAIChatClient:
     """OpenAI-compatible Chat Completions client with structured outputs, timeouts and retry/backoff."""
 
@@ -515,7 +525,8 @@ class OpenAIChatClient:
             started = time.perf_counter()
             try:
                 req = urllib.request.Request(self.endpoint, body,
-                                             {"Authorization": "Bearer " + self.api_key, "Content-Type": "application/json"})
+                                             {"Authorization": "Bearer " + self.api_key, "Content-Type": "application/json",
+                                              "User-Agent": f"ForgeAI/{__version__} (industrial quotation API client)"})
                 with urllib.request.urlopen(req, timeout=self.timeout) as response:
                     data = json.load(response)
                 choice = data["choices"][0]
@@ -532,6 +543,8 @@ class OpenAIChatClient:
             except (urllib.error.URLError, TimeoutError) as exc:
                 last = exc
             time.sleep(min(8.0, 0.5 * 2 ** attempt))
+        if isinstance(last, urllib.error.HTTPError):
+            raise LLMHTTPError(last.code) from None
         raise RuntimeError(f"LLM request failed: {type(last).__name__ if last else 'unknown'}")
 
 
@@ -637,8 +650,11 @@ def extract_request(text: str, client: LLMClient | None = None) -> tuple[Extract
         result = _llm_extract(text, client)
     except Exception as exc:  # any LLM failure: fall back to the deterministic parser, never fail the RFQ
         fallback = deterministic(text)
-        fallback.warnings.append(f"LLM extraction unavailable ({type(exc).__name__}); deterministic parser used")
+        reason = f"HTTP {exc.status}" if isinstance(exc, LLMHTTPError) else type(exc).__name__
+        fallback.warnings.append(f"LLM extraction unavailable ({reason}); deterministic parser used")
         fallback.meta["llm_error"] = type(exc).__name__
+        if isinstance(exc, LLMHTTPError):
+            fallback.meta["llm_http_status"] = exc.status
         fallback.meta["llm_provider"] = provider
         return fallback, "deterministic_fallback"
     return _finish(result, text), provider

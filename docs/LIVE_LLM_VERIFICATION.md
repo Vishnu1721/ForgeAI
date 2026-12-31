@@ -42,7 +42,7 @@ No key was used to build the probe or run its mock contract tests.
 
 Create a key at [GroqCloud API Keys](https://console.groq.com/keys). The free tier has model-specific request/token limits; check your account's [limits](https://console.groq.com/settings/limits). Stay on the free plan if you do not want usage charges. The default Groq model `openai/gpt-oss-120b` supports strict structured outputs. The assistant still executes the existing MCP tools locally, and product embeddings remain local by default. No OpenAI key is required for this path.
 
-Use a fresh isolated synthetic demo. Stop the normal stack to free its ports without removing its volumes, then enter the key at the hidden prompt:
+Use a fresh isolated synthetic demo. Stop the normal stack to free its ports without removing its volumes, then enter the key at the hidden prompt. Copy the Terminal command first; only copy the actual Groq key after the hidden prompt appears, otherwise copying the command overwrites the key in your clipboard:
 
 ```bash
 ./scripts/start.sh stop
@@ -51,6 +51,8 @@ python3 scripts/verify_live_llm.py --provider groq --base-url http://127.0.0.1:8
 ```
 
 The Groq probe pauses 60 seconds between its three requests to reduce free-tier rate-limit errors (use `--pace-seconds` if needed). It requires two `extraction_mode=groq` responses and a validated Groq assistant plan; a fallback or OpenAI response fails. Only synthetic RFQs go to Groq; do not use real customer data for verification. On account rate limits or unavailable model errors, check the Groq console and retry later; actual provider success is not proven by mocked CI.
+
+If Groq returns HTTP 403 / Cloudflare error 1010, the API edge has denied the client signature before a successful provider response. ForgeAI now sends a descriptive product/version User-Agent rather than the default Python urllib identifier. This does not impersonate a browser or change access controls. If the denial persists, contact Groq support through the GroqCloud console; do not retry indefinitely or report the live test as passed. The extraction fallback warning and agent trace report the HTTP status without recording the provider response body or API key.
 
 When done, remove the container holding the key and return to the normal demo (volumes preserved):
 
