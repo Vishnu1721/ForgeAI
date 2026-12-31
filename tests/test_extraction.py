@@ -1,5 +1,5 @@
 import pytest
-from forgeai.extraction import deterministic, extract_request
+from forgeai.extraction import deterministic, extract_request, verify_line
 
 def test_valid():
     result = deterministic("500 kg of SKU-001; 200 L of SKU-002")
@@ -22,3 +22,23 @@ def test_no_key(monkeypatch):
     result, mode = extract_request("5 liters of SKU-002")
     assert mode=="deterministic"
     assert result.items[0].unit=="l"
+
+
+@pytest.mark.parametrize(("prefix", "evidence_prefix", "valid"), [
+    ("Please quote:\n- ", "- ", True),
+    ("Please quote:\n  -\t", "-\t", True),
+    ("Please quote:\n- ", "", True),
+    ("Please quote:\n* ", "* ", True),
+    ("Please quote:\n1. ", "1. ", True),
+    ("Please quote:\n", "", True),
+    ("Please quote:\n-", "-", False),
+    ("Please quote:\n-", "", False),
+    ("Please quote - ", "- ", False),
+    ("Please quote - ", "", False),
+    ("Please quote 1", "", False),  # cropped 75 from 175
+])
+def test_llm_quantity_evidence_respects_source_context(prefix, evidence_prefix, valid):
+    product_line = "75 kg Potassium chloride food grade"
+    item = {"description": "Potassium chloride food grade", "quantity": 75,
+            "unit": "kg", "evidence": evidence_prefix + product_line}
+    assert (verify_line(item, prefix + product_line) is None) == valid

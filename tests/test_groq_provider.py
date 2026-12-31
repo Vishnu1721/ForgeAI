@@ -100,3 +100,26 @@ def test_groq_http_denial_preserves_status_without_sensitive_response(monkeypatc
     assert "private response" not in result.model_dump_json()
     assert "test-provider-credential" not in result.model_dump_json()
     assert attempts == [client.endpoint]  # do not retry a provider denial
+
+
+def test_groq_bulleted_rfq_preserves_verbatim_evidence(monkeypatch):
+    client = GroqChatClient("test-provider-credential", "openai/gpt-oss-120b", max_attempts=1)
+    first = "- 75 kg Potassium chloride food grade"
+    second = "- 140 m Tinned copper wire 6mm2"
+    delivery = "Delivery to Plant 2 by 2027-03-15."
+    text = f"Please quote:\n{first}\n{second}\n{delivery}"
+    raw = {
+        "items": [
+            {"description": "Potassium chloride food grade", "quantity": 75, "unit": "kg",
+             "original_unit": "kg", "specifications": [], "evidence": first, "confidence": 1.0},
+            {"description": "Tinned copper wire 6mm2", "quantity": 140, "unit": "m",
+             "original_unit": "m", "specifications": [], "evidence": second, "confidence": 1.0},
+        ],
+        "issues": [], "questions": [], "customer": None,
+        "delivery": {"date": "2027-03-15", "location": "Plant 2", "incoterm": None, "evidence": delivery},
+    }
+    monkeypatch.setattr(client, "structured", lambda *args: (raw, {"provider": "groq", "model": client.model}))
+    result, mode = extract_request(text, client=client)
+    assert mode == "groq" and not result.issues
+    assert [(i.quantity, i.unit, i.evidence) for i in result.items] == [(75, "kg", first), (140, "m", second)]
+    assert str(result.delivery.date) == "2027-03-15" and result.delivery.location == "Plant 2"

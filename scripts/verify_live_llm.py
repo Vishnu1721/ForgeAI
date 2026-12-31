@@ -56,7 +56,9 @@ def verify(call, provider="openai", pace_seconds=0):
     text = "Please quote:\n- 75 kg Potassium chloride food grade\n- 140 m Tinned copper wire 6mm2\nDelivery to Plant 2 by 2027-03-15."
     quote = call("/rfq", {"customer": "C2", "text": text, "source_id": "llm-smoke-" + run, "allow_duplicate": True})
     check(quote.get("extraction_mode") == provider, f"RFQ did not use {provider} (missing/invalid key, provider error, or validation fallback)")
-    check(quote.get("status") in ("review", "approval"), "Expected a draft awaiting human approval")
+    check(quote.get("status") in ("review", "approval"),
+          f"Expected a draft awaiting human approval; got {quote.get('status')}, "
+          f"issues={quote.get('issues', [])}")
     items = sorted((i["sku"], i["quantity"], i["unit"]) for i in quote.get("items", []))
     check(items == [("SKU-1063", 75, "kg"), ("SKU-1138", 140, "m")], "RFQ lines, units or SKUs differ from expected")
     evidence = quote.get("extracted_lines", [])
