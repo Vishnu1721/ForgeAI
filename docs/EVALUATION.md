@@ -81,8 +81,26 @@ Safety invariants must hold exactly on both RFQ sets:
 
 Quality floors sit just below the measured values: dev pass rate at least 95% and F1 at least 0.97; held-out pass rate at least 90% and F1 at least 0.92. They catch regressions; they aren't targets.
 
+## Step 11: Live provider benchmark (bounded API run)
+
+The three-request [live smoke probe](LIVE_LLM_VERIFICATION.md) is a prerequisite, not a statistically meaningful evaluation. The separately labelled `eval/live_benchmark.jsonl` runs **ten synthetic cases** (seven RFQs and three assistant turns) through the running demo API. It checks known SKUs, quantities, units, source evidence, delivery, and must-clarify behavior, including an injected instruction. It also checks stock and pricing tool arguments/results and a draft proposal that must remain unconfirmed. The cases are a small curated regression suite, some reused from previous evaluations, not an independent held-out test.
+
+With the live Groq demo from Step 10 still healthy on your Mac, pull the benchmark branch after merging and run from the repository root; **no new API key or container restart is needed**:
+
+```bash
+python3 -m scripts.benchmark_live_llm --provider groq --base-url http://127.0.0.1:8000 --confirm-live
+```
+
+The full suite makes ten logical requests and waits 60 seconds between them by default for Groq (approximately nine minutes of pacing plus API time; retries may consume additional quota). For a six-case check, add `--suite quick`. Only reduce `--pace-seconds` if your provider quota permits; a successful smoke test does not guarantee sufficient quota for the full benchmark. The OpenAI provider is also supported (`--provider openai`, requires a separately configured running demo, and may incur charges).
+
+Reports are written to ignored local `eval/reports/live/` as timestamp-independent unique-run JSON and Markdown pairs. Each records the suite and dataset hash, runner Git commit (not a claim about the running container's commit), planned/attempted/verified/passed counts, exact failure checks, line precision/recall/F1, clarification recall, wrong-product and guessed-line counts, intent/slot accuracy, required tool success, proposal guardrails, and per-case and p50/p95/max API latency by task. Deliberate pacing is excluded from request latency. Undefined metric denominators are null/n/a; latency quantiles from such a small sample are descriptive only.
+
+A fallback or unexpected provider stops the run, records a partial report, and fails the command. Quality metrics include **only provider-verified** responses; completeness and pass rate use the planned case count. Observed safety violations are reported even on fallback responses. Any failed contract or incomplete run exits nonzero. No live benchmark results are published until measured. The scorer, fail-closed provider checks, loopback API restriction, and report output are covered by offline mock contract tests.
+
+Use only the synthetic demo on loopback. The benchmark creates local RFQs and assistant conversations/proposals; it never calls approval, proposal confirmation, send, order or fulfillment endpoints. It sends only labelled synthetic scenario text to the configured provider. It does not read, print, or store credentials, raw provider response bodies, or exception details. Do not use a real customer's database. Run the old in-process `--live` evaluation only if intentionally needed; unlike this benchmark it does not verify provider provenance or pace requests.
+
 ## Limitations
 
-- Deterministic mode only. The `--live` LLM path exists but hasn't been measured, because no API key was available.
+- The historical metrics above are deterministic only. A separate live benchmark is available; do not mix its numbers with the historical measurements.
 - The scenarios are synthetic, written against the synthetic demo catalog, and the held-out set has the same author as the parser. Real customer email will be messier. Before relying on these numbers, label a sample of real RFQs.
 - Latency is measured in-process on SQLite on a laptop, with no network and no LLM.
