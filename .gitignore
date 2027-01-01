@@ -51,3 +51,6 @@ dist/
 .coverage
 .coverage.*
 htmlcov/
+
+# Locally generated opt-in live provider benchmark reports
+/eval/reports/live/

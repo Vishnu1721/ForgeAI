@@ -253,7 +253,9 @@ def main() -> None:
     for key in ("DATABASE_URL", "REDIS_URL", "TEMPORAL_ADDRESS"):
         os.environ.pop(key, None)
     if not args.live:
-        os.environ.pop("OPENAI_API_KEY", None)
+        # Offline evaluation must remain offline even if Groq is configured in the shell.
+        for key in ("OPENAI_API_KEY", "GROQ_API_KEY", "FORGE_LLM_PROVIDER"):
+            os.environ.pop(key, None)
         os.environ["FORGE_ASSISTANT_LLM"] = "off"
     from sqlalchemy import func, select
 

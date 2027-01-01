@@ -140,7 +140,7 @@ For deployment topology, data stores, trust boundaries and fallback modes, see [
 | Demo verification | 1 additional real-browser capture scenario: exact matched SKUs and total, role-safe output, PDF, fulfilled order and 8 screenshots |
 | CI | lint, tests on both databases, evaluation, frontend build, E2E, gitleaks, pip-audit, npm audit, Docker smoke test |
 
-The method, failures and limitations are in [docs/EVALUATION.md](docs/EVALUATION.md).
+The method, failures and limitations are in [docs/EVALUATION.md](docs/EVALUATION.md). After the live provider smoke passes, run the [bounded live benchmark](docs/EVALUATION.md#step-11-live-provider-benchmark-bounded-api-run) against the synthetic demo to measure real provider behavior separately from the deterministic scores.
 
 ```bash
 pip install -r requirements-dev.txt && pytest -q          # backend
@@ -165,7 +165,7 @@ cd frontend && npm ci && npx playwright install chromium && npx playwright test
 ## Limitations
 
 - **Integrations are mocks.** The ERP and CRM are local mock services, and email goes only to local capture. Real systems need new adapters.
-- **The LLM path is barely tested.** It's tested with mocked clients, and the evaluation numbers are for deterministic mode only.
+- **Live LLM results are limited.** The repository includes an opt-in live smoke and bounded benchmark; the historical evaluation numbers above are deterministic only. Run the live benchmark with your configured provider before claiming live accuracy or latency.
 - **The evaluation data is synthetic.** Scenarios were written against a synthetic catalog. Real RFQs will be messier; label a sample of real requests before trusting the numbers.
 - **Some prose isn't parsed.** The deterministic parser misses some phrasings (listed in EVALUATION.md). In those cases it asks for clarification instead of quoting.
 - **No public deployment exists.** It hasn't been deployed publicly or load-tested, and the demo roles and tokens are for local use only (disabled in production).
